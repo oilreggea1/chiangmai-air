@@ -5,7 +5,7 @@ import { tambonRoman } from "@/lib/intl";
 import { condoDirectory, type CondoEntry } from "@/lib/condo-directory";
 import { areaText } from "@/content/areas-intl";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { share, clipTitle, clipDesc } from "@/lib/seo";
 import { Breadcrumbs, CtaBand } from "./Blocks";
 import { areaOfTambon, areaPath, brandOf, factsOf, brandPath, condoPath, directoryPath, type CondoLang } from "./CondoPages";
 import { IconCheck, IconChevron, IconLine, IconPhone, IconPin } from "./Icons";
@@ -162,7 +162,8 @@ export function condoIndexable(c: CondoEntry, lang: CondoLang = "th") {
 
 export function condoDetailMetadata(c: CondoEntry, lang: CondoLang): Metadata {
   const t = T[lang];
-  const title = t.title(name(lang, c), tn(lang, c.t)), description = t.desc(name(lang, c), tn(lang, c.t));
+  const title = clipTitle(t.title(name(lang, c), tn(lang, c.t)), 62);
+  const description = clipDesc(t.desc(name(lang, c), tn(lang, c.t)));
   return {
     title: { absolute: title },
     description,

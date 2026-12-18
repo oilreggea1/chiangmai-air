@@ -17,6 +17,9 @@ export const article: Article = {
     "หมอกควันเชียงใหม่ แอร์", "แผ่นกรองแอร์ PM2.5",
   ],
   relatedService: "lang-air",
+  relatedPrice: { href: "/pm25", label: "ดูรายละเอียดแพ็กเกจ PM2.5" },
+  relatedCases: ["mueang-samsung-wash-2569-05", "haier-outdoor-coil-wash-2569-05"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
   related: ["lang-air-boi-kae-nai", "air-mai-yen-sa-het", "hong-plod-fun-chiangmai"],
   blocks: [
     {
@@ -157,6 +160,10 @@ export const article: Article = {
         "เมื่อเริ่มมีกลิ่นอับ แปลว่าต้องถอดล้าง ไม่ใช่การฉีดผ่านหน้ากาก",
         "ห้องปลอดฝุ่นต้องมีครบสามอย่าง ปิดห้องสนิท แอร์สะอาด และเครื่องฟอกอากาศ",
       ],
+    },
+    {
+      type: "p",
+      text: "ผมรับงานล้างแอร์รับมือฝุ่น PM2.5 ครบทั้ง 7 อำเภอในเชียงใหม่ (เมืองเชียงใหม่ สันทราย สันกำแพง สารภี ดอยสะเก็ด หางดง และแม่ออน) ตามรายชื่อตำบลที่ให้บริการ โดยไม่มีค่าเดินทางเพิ่มครับ",
     },
     {
       type: "cta",

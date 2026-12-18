@@ -13,6 +13,10 @@ export const article: IntlArticle = {
   excerpt: "空调有风不冷可能有很多原因，从您 2 分钟内就能自己解决的小问题，到压缩机老化都有可能。我逐一说明每个原因，并告诉您如何判断自己的情况最可能是哪一种。",
   keywords: ["清迈空调不制冷", "空调只出风不冷", "空调不制冷的原因", "空调制冷变差怎么办", "空调不冷需要加冷媒吗"],
   relatedService: "som-air",
+  relatedPrice: { href: "/zh/repair", label: "查看空调维修价目表" },
+  relatedCases: ["mueang-sharp-gauge-check-wash-2569-05", "mueang-samsung-wash-2569-05"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["air-tat-boi", "pm25-lang-air-chiangmai", "nam-ya-r32-r410a-r22"],
   blocks: [
     {
       type: "p",
@@ -241,6 +245,10 @@ export const article: IntlArticle = {
         "发现结冰时，请立即关机，不要继续硬开。",
         "洗了还是不冷，说明需要实际测量，而不是再洗一次。",
       ],
+    },
+    {
+      type: "p",
+      text: "空调不制冷检测、清洗与维修服务覆盖清迈全部 7 个服务区（Mueang Chiang Mai、San Sai、San Kamphaeng、Saraphi、Doi Saket、Hang Dong 与 Mae On）的指定街道，不另收路费。",
     },
     {
       type: "cta",

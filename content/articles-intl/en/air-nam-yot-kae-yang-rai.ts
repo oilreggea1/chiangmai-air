@@ -3,7 +3,7 @@ import { p, btu } from "@/lib/site";
 
 export const article: IntlArticle = {
   slug: "air-nam-yot-kae-yang-rai",
-  title: "Aircon Dripping Water Indoors? Causes and Fixes, Blocked Drain Line",
+  title: "Aircon Dripping Water: Causes and Fixes",
   h1: "Aircon dripping water: what causes it and how to fix it, starting with the blocked drain line I find most often",
   description:
     "Water dripping from an aircon onto the floor or furniture: every cause from a blocked drain line and a frozen coil to a unit mounted off level and worn pipe insulation, with checks you can do yourself and how to prevent it.",
@@ -15,6 +15,9 @@ export const article: IntlArticle = {
     "Water dripping from an aircon should not be ignored. It soaks into ceilings, grows mould on walls, and in older wooden houses it can swell the timber for good. Finding the cause and fixing it works far better than catching the drips in a bucket.",
   keywords: ["aircon dripping water", "aircon leaking water inside", "blocked aircon drain line", "aircon drain cleaning", "aircon technician Chiang Mai"],
   relatedService: "lang-air",
+  relatedCases: ["mueang-sharp-gauge-check-wash-2569-05", "air-drain-hose-sediment", "mueang-samsung-wash-2569-05", "air-drain-tray-clean-result"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["air-men-ap-chuea-ra", "air-mai-yen-sa-het", "lang-air-boi-kae-nai"],
   blocks: [
     {
       type: "p",
@@ -173,6 +176,10 @@ export const article: IntlArticle = {
     {
       type: "p",
       text: `Where algae and mould have built up heavily in the drain tray and blower wheel, which is common in units that have not been cleaned for a long time, I recommend the Premium Full Wash, a 100% strip-down clean at ${p.wash.premium} THB, because it reaches the blower wheel and drain tray directly; it carries a 60-day drip warranty. Jobs that need a repair or new parts, such as a drain line with the wrong slope that has to be rerun, or pipe insulation that has to be replaced, depend on the model and the parts used. I always give you the full price before I start. There is a ${p.repair.diagnostic} THB diagnostic charge, which I take off the repair bill if you go ahead with me.`,
+    },
+    {
+      type: "p",
+      text: "Drain-line flushing and leak repair cover all 7 service districts in Chiang Mai (Mueang Chiang Mai, San Sai, San Kamphaeng, Saraphi, Doi Saket, Hang Dong, and Mae On) with no extra travel surcharge.",
     },
     {
       type: "cta",

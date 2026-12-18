@@ -18,6 +18,9 @@ export const article: Article = {
     "ซ่อมแอร์ เชียงใหม่", "แอร์เย็นน้อยลง แก้ยังไง", "แอร์ไม่เย็น ต้องเติมน้ำยาไหม",
   ],
   relatedService: "som-air",
+  relatedPrice: { href: "/price/repair", label: "ดูตารางราคาซ่อมแอร์" },
+  relatedCases: ["mueang-sharp-gauge-check-wash-2569-05", "mueang-samsung-wash-2569-05"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
   related: ["air-tat-boi", "pm25-lang-air-chiangmai", "nam-ya-r32-r410a-r22"],
   blocks: [
     {
@@ -247,6 +250,10 @@ export const article: Article = {
         "เมื่อพบน้ำแข็งเกาะ ให้ปิดเครื่องทันทีและไม่ควรฝืนใช้งานต่อ",
         "ล้างแล้วยังไม่เย็น แสดงว่าต้องวัดค่าจริง ไม่ใช่การล้างซ้ำ",
       ],
+    },
+    {
+      type: "p",
+      text: "ผมรับตรวจเช็ค ล้าง และซ่อมแอร์ไม่เย็นครบทั้ง 7 อำเภอในเชียงใหม่ (เมืองเชียงใหม่ สันทราย สันกำแพง สารภี ดอยสะเก็ด หางดง และแม่ออน) โดยไม่มีค่าเดินทางเพิ่มครับ",
     },
     {
       type: "cta",

@@ -3,7 +3,7 @@ import { p } from "@/lib/site";
 
 export const article: IntlArticle = {
   slug: "air-tat-boi",
-  title: "Aircon Keeps Cutting Out or Won't Start? Reading the Blinking Light",
+  title: "AC Cutting Out or Blinking Light: Fixes",
   h1: "Aircon keeps cutting out, won't switch on, or the light is blinking: the usual causes, and how to read the blink code",
   description:
     "Why an air conditioner keeps stopping, refuses to start, or shows a blinking light, and how to count the blinks to look up the error code in the manual for your model.",

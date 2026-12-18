@@ -60,6 +60,10 @@ const langAirWashOptions = [
 ];
 
 const langAirReelIds = ["3177769309038728", "1284322489799860", "1748747562375875", "1336389494094369"];
+const DISTRICT_HUB_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"] as const;
+const districtHubs = DISTRICT_HUB_SLUGS.map((slug) => areas.find((a) => a.slug === slug)).filter(
+  (a): a is (typeof areas)[number] => Boolean(a),
+);
 /** คลิปงานซ่อมจริง (29 ก.ย. 2569) หน้าซ่อมเดิมไม่มีคลิปเลย */
 const repairReelIds = ["3663347230638937", "1151370080220641"];
 /** คลิปล้างแอร์แขวนในร้านและสำนักงาน */
@@ -456,6 +460,35 @@ export default async function ServicePage({ params }: Props) {
               ราคาทั้งสามแบบเป็นราคาที่ชำระจริง ไม่มีค่าเดินทางเพิ่มในพื้นที่บริการ
               และผมแจ้งราคาก่อนเริ่มงานทุกครั้ง หากพบรายการที่ต้องทำเพิ่มหน้างาน ผมจะแจ้งและขอความเห็นชอบก่อนดำเนินการ
             </p>
+
+            <div className="card mt-8 overflow-hidden border-brand-200">
+              <div className="border-b border-brand-100 bg-brand-50 px-5 py-4 sm:px-6">
+                <h3 className="text-lg font-bold text-ink">แพ็กคู่ ล้างเครื่องซักผ้า + ล้างแอร์ 1 เครื่อง</h3>
+                <p className="mt-1 text-sm text-ink-soft">
+                  ล้างแอร์และถอดล้างถังเครื่องซักผ้าพร้อมกันในนัดเดียว รับประกันงานช่างและน้ำหยด 30 วัน ไม่มีค่าเดินทางทั้ง {coverage.length} อำเภอ
+                </p>
+              </div>
+              <ul className="divide-y divide-slate-100">
+                <li className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6">
+                  <span className="text-[15px] text-ink-soft">ฝาบน + ล้างแอร์ 1 เครื่อง ({btu.washStd} BTU)</span>
+                  <strong className="shrink-0 font-bold text-brand-700">{p.promo99.topLoadBundle} บาท</strong>
+                </li>
+                <li className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6">
+                  <span className="text-[15px] text-ink-soft">ฝาหน้า + ล้างแอร์ 1 เครื่อง ({btu.washStd} BTU)</span>
+                  <strong className="shrink-0 font-bold text-brand-700">{p.promo99.frontLoadBundle} บาท</strong>
+                </li>
+              </ul>
+              <div className="flex flex-wrap gap-4 border-t border-slate-100 px-5 py-4 text-sm sm:px-6">
+                <Link href="/price/washing-machine" className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline">
+                  ดูราคาล้างเครื่องซักผ้าและแพ็กคู่
+                  <IconChevron className="h-4 w-4" />
+                </Link>
+                <Link href="/service/lang-washing-machine" className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline">
+                  รายละเอียดล้างเครื่องซักผ้า
+                  <IconChevron className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
       )}
@@ -763,10 +796,30 @@ export default async function ServicePage({ params }: Props) {
                 <span>เครื่องฝาหน้า</span><strong>เริ่ม 1,299 บาท</strong>
               </div>
             </div>
-            <a href={site.lineUrl2} target="_blank" rel="noopener" className="btn-line mt-7 px-6 py-3.5" data-cta="washer-price-line">
-              <IconLine className="h-5 w-5" />
-              ส่งรูปเครื่องทาง LINE {site.lineId2}
-            </a>
+            <div className="card mt-6 overflow-hidden border-brand-200 bg-white">
+              <div className="border-b border-brand-100 bg-brand-50 px-5 py-3.5">
+                <h3 className="text-base font-bold text-ink">แพ็กคู่ ล้างเครื่องซักผ้า + ล้างแอร์ 1 เครื่อง</h3>
+                <p className="mt-1 text-xs text-ink-soft">
+                  ทำพร้อมกันในนัดเดียว รับประกันงานช่างและน้ำหยด 30 วัน ไม่มีค่าเดินทางทั้ง {coverage.length} อำเภอ
+                </p>
+              </div>
+              <div className="grid grid-cols-2 border-b border-slate-100 px-5 py-3.5">
+                <span>ฝาบน + แอร์ 1 เครื่อง ({btu.washStd} BTU)</span><strong>{p.promo99.topLoadBundle} บาท</strong>
+              </div>
+              <div className="grid grid-cols-2 px-5 py-3.5">
+                <span>ฝาหน้า + แอร์ 1 เครื่อง ({btu.washStd} BTU)</span><strong>{p.promo99.frontLoadBundle} บาท</strong>
+              </div>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <a href={site.lineUrl2} target="_blank" rel="noopener" className="btn-line px-6 py-3.5" data-cta="washer-price-line">
+                <IconLine className="h-5 w-5" />
+                ส่งรูปเครื่องทาง LINE {site.lineId2}
+              </a>
+              <Link href="/price/washing-machine" className="btn-ghost">
+                ดูตารางราคาล้างเครื่องซักผ้าทั้งหมด
+                <IconChevron className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </section>
       )}
@@ -888,6 +941,25 @@ export default async function ServicePage({ params }: Props) {
           <p className="lead mt-3 max-w-2xl">
             ผมรับงาน{s.name}ทั่วเชียงใหม่ เลือกพื้นที่ของคุณเพื่อดูรายละเอียดและระยะเวลาเข้าหน้างาน
           </p>
+          {(s.slug === "som-air" || s.slug === "tid-tang-air" || s.slug === "yai-air" || s.slug.startsWith("lang-washing-machine")) && (
+            <div className="mt-6 rounded-2xl border border-brand-100 bg-brand-50/60 p-5">
+              <p className="text-sm font-bold text-ink">
+                พื้นที่หลัก {districtHubs.length} อำเภอ (ไม่มีค่าเดินทางเพิ่ม)
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {districtHubs.map((d) => (
+                  <li key={d.slug}>
+                    <Link
+                      href={`/area/${d.slug}`}
+                      className="inline-block rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:bg-brand-100"
+                    >
+                      {s.name}{d.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {areas.map((a) => (
               <li key={a.slug}>

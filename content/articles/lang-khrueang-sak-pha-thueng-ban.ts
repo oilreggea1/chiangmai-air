@@ -28,6 +28,8 @@ export const article: Article = {
   ],
   relatedService: "lang-washing-machine",
   relatedPrice: { href: "/price/washing-machine", label: "ดูตารางราคาล้างเครื่องซักผ้า" },
+  relatedCases: ["mueang-lg-frontload-2569-08", "hangdong-electrolux-frontload-2569-07"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
   related: ["chek-chang-lang-khrueang-sak-pha", "rakha-lang-thang-sak-pha", "lang-khrueang-sak-pha-boi-kae-nai"],
   blocks: [
     {
@@ -98,7 +100,7 @@ export const article: Article = {
       type: "ul",
       items: [
         `เครื่องฝาบนเริ่ม ${p.washer.topLoad} บาทตามความจุ เครื่องฝาหน้าเริ่ม ${p.washer.frontLoad} บาท`,
-        "รวมค่าเดินทางแล้วทุกตำบลในเขตบริการ ไม่มีค่าน้ำมันหรือค่าขึ้นบ้านเพิ่ม",
+        "รวมค่าเดินทางทั้ง 7 อำเภอในเชียงใหม่ (เมืองเชียงใหม่ สันทราย สันกำแพง สารภี ดอยสะเก็ด หางดง และแม่ออน) ไม่มีค่าเดินทางเพิ่ม",
         "รวมการล้างช่องใส่น้ำยา ตัวกรองเศษผ้า และก้นถังชั้นนอก ไม่คิดแยกรายชิ้น",
         "รับประกันงาน 30 วัน ชำระหลังงานเสร็จและตรวจรับแล้ว ไม่มีมัดจำ",
       ],

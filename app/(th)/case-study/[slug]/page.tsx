@@ -6,7 +6,7 @@ import { Breadcrumbs, CtaBand } from "@/components/Blocks";
 import { IconCheck, IconChevron } from "@/components/Icons";
 import { breadcrumbSchema, jsonLd, PERSON_ID } from "@/lib/schema";
 import { lastmodIso, SRC } from "@/lib/lastmod";
-import { clipDesc, share } from "@/lib/seo";
+import { clipDesc, clipTitle, share } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getWorkCase, workCases } from "@/lib/work-cases";
 import { jobs, jobPhotoCount } from "@/lib/jobs";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   /** ถ้าหัวเรื่องมีชื่อพื้นที่อยู่แล้ว ใช้วันที่แทน กันชื่อซ้ำ เช่น "ที่หางดง หางดง เชียงใหม่" */
   const place = zone.replace(/^(ต\.|อ\.)/, "").split(" ")[0].replace(/^(ต\.|อ\.)/, "");
   const tail = zone && !head.includes(place) ? zone : item.recorded;
-  const metaTitle = head.length >= 46 ? head : `${head} ${tail}`.slice(0, 60).trim();
+  const metaTitle = clipTitle(head.length >= 46 ? head : `${head} ${tail}`, 60);
   return {
     title: { absolute: metaTitle },
     description: clipDesc(description),

@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { site, heroPhotos, p, coverage } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { clipDesc, share } from "@/lib/seo";
+import { areaText } from "@/content/areas-intl";
 import { IconPhone, IconLine, IconCheck, IconChevron, IconWrench, IconShield, IconClock, IconPin } from "@/components/Icons";
 import { RecentJobs } from "@/components/RecentJobs";
 
@@ -13,8 +14,9 @@ import { RecentJobs } from "@/components/RecentJobs";
  * ราคาดึงจาก p เท่านั้น เนื้อหาแปลจากฝั่งไทย ห้ามรับปากเกินที่ฝั่งไทยเขียนไว้
  */
 const title = "清迈空调维修 | Pro Fresh Care 上门检测报价";
-const description =
-  `清迈空调维修，Arm 本人上门。检测费 ${p.repair.diagnostic} 泰铢，决定维修则抵扣。先测压力和电流给您看再报价。`;
+const description = clipDesc(
+  `清迈空调维修，Arm 本人上门。检测费 ${p.repair.diagnostic} 泰铢，决定维修则抵扣。先测压力和电流给您看再报价。`,
+);
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -66,6 +68,8 @@ const includes = [
   "不值得修的时候直说，不劝您花这笔钱",
   "需要报销可以开具公司抬头的增值税发票",
 ];
+
+const DISTRICT_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"] as const;
 
 export default function ZhRepairPage() {
   return (
@@ -190,6 +194,18 @@ export default function ZhRepairPage() {
             清迈市区（Mueang Chiang Mai）和 San Sai 县全部乡都接，包括尼曼路、古城、Santitham 和 Mae Jo 湄州一带；
             Hang Dong 县只接北部靠近市区的乡。范围内价格一致，不加收车费。
           </p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {DISTRICT_SLUGS.map((slug) => (
+              <li key={slug}>
+                <Link
+                  href={`/zh/areas/${slug}`}
+                  className="inline-block rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:bg-brand-50"
+                >
+                  {areaText("zh-CN", slug)?.name ?? slug}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/zh/areas" className="btn-ghost">
               <IconPin className="h-4 w-4" />

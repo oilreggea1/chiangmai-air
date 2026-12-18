@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site, pricing, p } from "@/lib/site";
+import { site, pricing, p, btu } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { clipDesc, share } from "@/lib/seo";
 import { PriceCalculator } from "@/components/PriceCalculator";
 import { calcRows } from "@/lib/calc-rows";
 import { PaymentBox } from "@/components/PaymentBox";
 import { IconPhone, IconLine, IconCheck, IconChevron } from "@/components/Icons";
 
 const title = "Aircon Cleaning Prices in Chiang Mai | Pro Fresh Care";
-const description =
-  `Published prices in Chiang Mai: wall-unit clean ${p.wash.std} THB (${p.wash.stdBulk} for 3+), strip-down ${p.wash.premium} THB, installation from ${p.install.small} THB.`;
+const description = clipDesc(
+  `Published prices in Chiang Mai: wall-unit clean ${p.wash.std} THB (${p.wash.stdBulk} for 3+), strip-down ${p.wash.premium} THB, installation from ${p.install.small} THB, washer + AC combo ${p.promo99.topLoadBundle} THB.`,
+);
 
 export const metadata: Metadata = {
   // absolute กันไม่ให้ template ภาษาไทยจาก layout มาต่อท้าย
@@ -139,6 +140,7 @@ export default function EnPricingPage() {
               "Refrigerant measured in front of you. If it is not low, I tell you and I do not top it up.",
               "The old part shown to you whenever something is replaced.",
               "Every clean includes a disinfectant spray. Warranty against drips is 30 days after a standard clean and 60 days after a full strip-down clean, 30 days on repairs, and up to 1 year on a new installation.",
+              `Combo washer + 1 wall AC (${btu.washStd} BTU) in one visit: top loader + AC ${p.promo99.topLoadBundle} THB · front loader + AC ${p.promo99.frontLoadBundle} THB, 30-day warranty.`,
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <IconCheck className="mt-1 h-5 w-5 shrink-0 text-mint" />
@@ -167,7 +169,7 @@ export default function EnPricingPage() {
               <IconChevron className="h-4 w-4" />
             </Link>
             <Link href="/en/service-terms" className="btn-ghost">
-              What's included and warranty
+              What&apos;s included and warranty
               <IconChevron className="h-4 w-4" />
             </Link>
             <Link href="/en/areas" className="btn-ghost">

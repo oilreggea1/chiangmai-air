@@ -24,6 +24,10 @@ export const article: IntlArticle = {
     "清迈洗衣机上门清洗",
   ],
   relatedService: "lang-washing-machine",
+  relatedPrice: { href: "/zh/washing-machine", label: "查看洗衣机拆洗价目表" },
+  relatedCases: ["mueang-lg-frontload-2569-08", "hangdong-electrolux-frontload-2569-07"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["chek-chang-lang-khrueang-sak-pha", "rakha-lang-thang-sak-pha", "lang-khrueang-sak-pha-boi-kae-nai"],
   blocks: [
     {
       type: "p",
@@ -123,7 +127,7 @@ export const article: IntlArticle = {
       type: "ul",
       items: [
         `波轮按容量 ${p.washer.topLoad} 泰铢起，滚筒 ${p.washer.frontLoad} 泰铢起。`,
-        "服务范围内所有街区都已包含交通费，不另收油费或上楼费。",
+        "清迈全部 7 个服务区（Mueang Chiang Mai、San Sai、San Kamphaeng、Saraphi、Doi Saket、Hang Dong 与 Mae On）的覆盖街道都已包含交通费，不另收油费或上楼费。",
         "已包含清洗洗衣粉盒、线屑过滤网和外桶底部，不按件另外收费。",
         "工作享有 30 天保修。完工并经您验收后再付款，不收订金。",
       ],

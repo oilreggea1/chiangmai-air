@@ -1,4 +1,4 @@
-import { site, p, btu } from "@/lib/site";
+import { site, p, btu, coverage, coverageTotal } from "@/lib/site";
 
 /**
  * llms.txt — ไฟล์ที่ ChatGPT / Perplexity / Google AI อ่านเพื่อสรุปข้อมูลธุรกิจ
@@ -35,7 +35,7 @@ function body() {
 - LINE งานเครื่องซักผ้า: ${site.lineId2}
 - เวลาทำการ: ${site.daysLabel} ${site.hours} ${site.sundayNote}
 - ที่ตั้ง: ${site.address.street} ${site.address.subDistrict} ${site.address.district} จ.${site.address.province} ${site.address.postalCode}
-- พื้นที่หลัก: อำเภอเมืองเชียงใหม่และสันทราย ครบทุกตำบล รวมถึงหางดงฝั่งเหนือ (สันผักหวาน บ้านแหวน หนองควาย หางดง) และสันกำแพง ต้นเปา บ่อสร้าง สารภี ดอยสะเก็ด ในระยะบริการ
+- พื้นที่ให้บริการ (${coverage.length} อำเภอ ${coverageTotal} ตำบล ไม่มีค่าเดินทางเพิ่ม): ${coverage.map((c) => `${c.amphoe} (${c.tambons.join(", ")})`).join(" · ")}
 
 ## คำตอบและหน้าหลัก
 
@@ -80,6 +80,7 @@ function body() {
 - แพ็กเกจรับมือฝุ่น PM2.5 หนึ่งห้องหนึ่งเครื่อง: เริ่ม ${p.pm25} บาท
 - ล้างเครื่องซักผ้าฝาบน: เริ่ม ${p.washer.topLoad} บาท (15.1–19 กก. ${p.washer.topLoadMid} บาท; มากกว่า 19 กก. ${p.washer.topLoadBig} บาท)
 - ล้างเครื่องซักผ้าฝาหน้า: เริ่ม ${p.washer.frontLoad} บาท
+- แพ็กคู่ล้างเครื่องซักผ้า + ล้างแอร์ติดผนัง ${btu.washStd} BTU 1 เครื่อง (รับประกัน 30 วัน): ฝาบน + แอร์ ${p.promo99.topLoadBundle} บาท; ฝาหน้า + แอร์ ${p.promo99.frontLoadBundle} บาท
 - กรณีต้องขนเครื่องซักผ้าออกไปล้างนอกสถานที่: เพิ่ม ${p.washer.offsiteSurcharge} บาท
 
 ราคาแอร์แขวนและแอร์ 4 ทิศทางเป็นราคาเริ่มต้น ค่าบริการจริงขึ้นกับขนาดเครื่องและความสูงของหน้างาน แจ้งราคาก่อนเริ่มงานทุกครั้ง

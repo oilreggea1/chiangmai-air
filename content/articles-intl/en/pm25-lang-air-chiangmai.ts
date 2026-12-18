@@ -17,6 +17,10 @@ export const article: IntlArticle = {
     "smoke haze season aircon", "aircon filter for PM2.5",
   ],
   relatedService: "lang-air",
+  relatedPrice: { href: "/en/pricing", label: "View AC cleaning & strip-down prices" },
+  relatedCases: ["mueang-samsung-wash-2569-05", "haier-outdoor-coil-wash-2569-05"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["lang-air-boi-kae-nai", "air-mai-yen-sa-het", "hong-plod-fun-chiangmai"],
   blocks: [
     {
       type: "p",
@@ -156,6 +160,10 @@ export const article: IntlArticle = {
         "Once a musty smell starts, it needs a strip-down clean, not a spray through the front cover.",
         "A dust-free room needs all three: a sealed room, a clean aircon and an air purifier.",
       ],
+    },
+    {
+      type: "p",
+      text: "I cover all 7 service districts in Chiang Mai (Mueang Chiang Mai, San Sai, San Kamphaeng, Saraphi, Doi Saket, Hang Dong, and Mae On) with no extra travel fee.",
     },
     {
       type: "cta",

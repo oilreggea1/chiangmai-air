@@ -8,7 +8,7 @@ import { caseRelatedJob } from "@/lib/case-related-job";
 import { getJob } from "@/lib/job-stories";
 import { breadcrumbSchema, jsonLd, PERSON_ID } from "@/lib/schema";
 import { lastmodIso, SRC } from "@/lib/lastmod";
-import { share } from "@/lib/seo";
+import { share, clipTitle, clipDesc } from "@/lib/seo";
 import { caseText, type IntlLang } from "@/content/cases-intl";
 import { IconCheck, IconChevron, IconLine } from "./Icons";
 
@@ -71,11 +71,13 @@ const sorted = () => [...workCases].sort((a, b) => (b.date ?? "").localeCompare(
 
 export function intlCaseHubMetadata(lang: IntlLang): Metadata {
   const t = T[lang];
+  const title = clipTitle(t.hubTitle, 62);
+  const description = clipDesc(t.hubDesc);
   return {
-    title: { absolute: t.hubTitle },
-    description: t.hubDesc,
+    title: { absolute: title },
+    description,
     alternates: { canonical: t.base, languages: langs() },
-    ...share({ title: t.hubTitle, description: t.hubDesc, path: t.base, locale: t.locale, image: workCases[0].images[0] }),
+    ...share({ title, description, path: t.base, locale: t.locale, image: workCases[0].images[0] }),
   };
 }
 
@@ -138,13 +140,14 @@ export function intlCaseMetadata(c: WorkCase, lang: IntlLang): Metadata {
   const shortHead = headOf(c.slug);
   const dup = workCases.some((w) => w.slug !== c.slug && headOf(w.slug) === shortHead);
   const head = dup ? ct.title.trim() : shortHead;
-  const title = lang === "en" ? (head.length > 44 ? head : `${head} | Chiang Mai`) : `${head}｜清迈`;
-  const description = ct.finding.length > 158 ? `${ct.finding.slice(0, ct.finding.lastIndexOf(" ", 155))}…` : ct.finding;
+  const rawTitle = lang === "en" ? (head.length > 44 ? head : `${head} | Chiang Mai`) : `${head}｜清迈`;
+  const title = clipTitle(rawTitle, 60);
+  const description = clipDesc(ct.finding);
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: `${t.base}/${c.slug}`, languages: langs(c.slug) },
-    ...share({ title: ct.title, description, path: `${t.base}/${c.slug}`, locale: t.locale, image: { src: c.images[0].src, alt: ct.alts[0] ?? ct.title } }),
+    ...share({ title, description, path: `${t.base}/${c.slug}`, locale: t.locale, image: { src: c.images[0].src, alt: ct.alts[0] ?? ct.title } }),
   };
 }
 

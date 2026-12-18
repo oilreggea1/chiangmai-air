@@ -85,8 +85,18 @@ const shortDate = (iso: string) => {
 export function jobMeta(job: Job): { title: string; description: string } {
   const same = jobs.filter((j) => j.summary === job.summary && j.date === job.date);
   const nth = same.length > 1 ? ` ชุดที่ ${same.findIndex((j) => j.id === job.id) + 1}` : "";
-  const head = job.summary.length > 44 ? job.summary.slice(0, job.summary.lastIndexOf(" ", 44)) : job.summary;
-  const title = `${head} ${shortDate(job.date)}${nth}`;
+  const tail = ` ${shortDate(job.date)}${nth}`;
+  // หน้า /kon-lang/[id] ต่อท้ายด้วย " | รูปงานจริง" (13 ตัวอักษร) จึงต้องคุม title ให้ไม่เกิน 52 ตัวอักษร (รวม <= 65)
+  const maxHead = Math.max(16, 52 - tail.length);
+  let head = job.summary;
+  if (head.length > maxHead) {
+    const cut = head.slice(0, maxHead);
+    const at = cut.lastIndexOf(" ");
+    head = (at > maxHead * 0.4 ? cut.slice(0, at) : cut)
+      .replace(/[\s,，、·–\-:]+$/, "")
+      .replace(/\s+\d+$/, "");
+  }
+  const title = `${head}${tail}`;
   const counts = [`ก่อน${job.verb} ${job.before.length} รูป`, job.during.length ? `ระหว่าง${job.verb} ${job.during.length} รูป` : "", `หลัง${job.verb} ${job.after.length} รูป`].filter(Boolean).join(" ");
   const description = `${job.summary} ${thaiDate(job.date)}${nth} รูปจากหน้างานจริงในเชียงใหม่ ${counts}`;
   return { title, description };

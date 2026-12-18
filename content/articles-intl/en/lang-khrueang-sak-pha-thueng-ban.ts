@@ -24,6 +24,10 @@ export const article: IntlArticle = {
     "washing machine cleaning at home Chiang Mai",
   ],
   relatedService: "lang-washing-machine",
+  relatedPrice: { href: "/en/washing-machine", label: "View washing machine cleaning prices" },
+  relatedCases: ["mueang-lg-frontload-2569-08", "hangdong-electrolux-frontload-2569-07"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["chek-chang-lang-khrueang-sak-pha", "rakha-lang-thang-sak-pha", "lang-khrueang-sak-pha-boi-kae-nai"],
   blocks: [
     {
       type: "p",
@@ -129,7 +133,7 @@ export const article: IntlArticle = {
       type: "ul",
       items: [
         `Top loaders from ${p.washer.topLoad} THB depending on capacity, front loaders from ${p.washer.frontLoad} THB.`,
-        "Travel is included for every sub-district in my service area, with no fuel charge or charge for going upstairs.",
+        "Travel is included across all 7 Chiang Mai districts (Mueang Chiang Mai, San Sai, San Kamphaeng, Saraphi, Doi Saket, Hang Dong, and Mae On), with no fuel charge or charge for going upstairs.",
         "Cleaning the detergent drawer, the lint filter and the bottom of the outer tub is included, not charged per item.",
         "30-day warranty on the work. Payment after the job is finished and you have checked it, with no deposit.",
       ],

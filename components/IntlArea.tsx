@@ -1,14 +1,82 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { site, areas, pricing, workingPhotos, p } from "@/lib/site";
+import { site, areas, pricing, workingPhotos, p, coverage, areaForTambon } from "@/lib/site";
 import { workCases } from "@/lib/work-cases";
-import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { areaServiceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
+import { clipDesc, clipTitle, share } from "@/lib/seo";
+import { tambonRoman } from "@/lib/intl";
+import { intlArticles } from "@/content/articles-intl";
 import { areaText, areaTexts, type IntlLang } from "@/content/areas-intl";
 import { caseText } from "@/content/cases-intl";
-import { condosInArea } from "./CondoPages";
+import { condosInDistrict } from "./CondoPages";
 import { IconCheck, IconChevron, IconClock, IconLine, IconPhone, IconPin } from "./Icons";
+
+const PARENT_DISTRICT: Record<string, string> = {
+  "mueang-chiang-mai": "mueang-chiang-mai",
+  "nong-pa-khrang": "mueang-chiang-mai",
+  "wat-ket": "mueang-chiang-mai",
+  "chang-khlan": "mueang-chiang-mai",
+  "pa-daet": "mueang-chiang-mai",
+  nimman: "mueang-chiang-mai",
+  "mae-hia": "mueang-chiang-mai",
+  suthep: "mueang-chiang-mai",
+  "phra-sing": "mueang-chiang-mai",
+  "si-phum": "mueang-chiang-mai",
+  "hai-ya": "mueang-chiang-mai",
+  "chang-moi": "mueang-chiang-mai",
+  "pa-tan": "mueang-chiang-mai",
+  "san-phi-suea": "mueang-chiang-mai",
+  "tha-sala": "mueang-chiang-mai",
+  "nong-hoi": "mueang-chiang-mai",
+  "fa-ham": "mueang-chiang-mai",
+  "chang-phueak": "mueang-chiang-mai",
+  "san-sai": "san-sai",
+  "san-phra-net": "san-sai",
+  "san-sai-luang": "san-sai",
+  "san-sai-noi": "san-sai",
+  "san-na-meng": "san-sai",
+  "san-pa-pao": "san-sai",
+  "nong-chom": "san-sai",
+  "nong-han": "san-sai",
+  "pa-phai": "san-sai",
+  "nong-yaeng": "san-sai",
+  "mueang-len": "san-sai",
+  "mae-faek": "san-sai",
+  "mae-faek-mai": "san-sai",
+  "san-kamphaeng": "san-kamphaeng",
+  "ton-pao": "san-kamphaeng",
+  "san-klang": "san-kamphaeng",
+  "sai-mun": "san-kamphaeng",
+  "buak-khang": "san-kamphaeng",
+  "chae-chang": "san-kamphaeng",
+  "mae-pu-kha": "san-kamphaeng",
+  saraphi: "saraphi",
+  "yang-noeng": "saraphi",
+  "tha-wang-tan": "saraphi",
+  "nong-phueng": "saraphi",
+  "nong-faek": "saraphi",
+  "pa-bong": "saraphi",
+  "chai-sathan": "saraphi",
+  "chom-phu": "saraphi",
+  "doi-saket": "doi-saket",
+  "san-pu-loei": "doi-saket",
+  "talat-yai": "doi-saket",
+  "mae-khue": "doi-saket",
+  "samran-rat": "doi-saket",
+  "mae-hoi-ngoen": "doi-saket",
+  "hang-dong": "hang-dong",
+  "san-phak-wan": "hang-dong",
+  "ban-waen": "hang-dong",
+  "nong-khwai": "hang-dong",
+  "mae-on": "mae-on",
+};
+
+function parentDistrictSlug(slug: string): string {
+  return PARENT_DISTRICT[slug] ?? slug;
+}
+
+const placeEn = (n: string) => (n.includes("Chiang Mai") ? n : `${n}, Chiang Mai`);
 
 /**
  * หน้าพื้นที่ฉบับอังกฤษ/จีน /en/areas/[slug] และ /zh/areas/[slug] (29 ก.ย. 2569)
@@ -19,12 +87,15 @@ import { IconCheck, IconChevron, IconClock, IconLine, IconPhone, IconPin } from 
 const T = {
   en: {
     base: "/en/areas", home: "/en", homeName: "English", hub: "Areas", locale: "en_US",
-    title: (n: string) => `Aircon Technician in ${n}, Chiang Mai: Cleaning & Repair`,
-    shortTitle: (n: string) => `Aircon Technician ${n}, Chiang Mai`,
+    title: (n: string) => `Aircon Technician in ${placeEn(n)}: Cleaning & Repair`,
+    shortTitle: (n: string) => `Aircon Technician ${placeEn(n)}`,
     desc: (n: string, f: string) => `Aircon cleaning ${p.wash.std} THB, or ${p.wash.stdBulk} THB each for three or more. Repair, installation and washing machine cleaning at home in ${f}. No travel fee.`,
     h1: (n: string) => `Aircon technician in ${n}: cleaning, repair and installation at home`,
     lead: (f: string) => `I clean, repair, install and relocate aircon units and clean washing machines in ${f}. You get the price before I start, and there is no travel fee.`,
     call: "Call", line: "Check a slot on LINE", hours: "Mon–Sat 8am–6pm · outside hours by arrangement, extra fee",
+    spokesH: (f: string) => `Sub-districts covered in ${f}`,
+    spokesLead: (count: number) => `${count} sub-districts covered with no travel fee. Select a sub-district for local details.`,
+    parentHubLabel: "Parent district hub:",
     localH: (n: string) => `What is different about aircon work in ${n}`,
     casesH: (n: string) => `Real jobs in ${n}`, casesLead: "How the units looked when I arrived and when I finished, from jobs in this area.", readCase: "Read the report",
     howH: "How I work here",
@@ -34,6 +105,14 @@ const T = {
     ],
     base_: "I am based in San Kamphaeng", baseHome: "which is in this same district, so I can reach jobs here fastest.", baseAway: (f: string) => `and work in ${f} regularly.`, landmarks: "Landmarks in this area:",
     priceH: (n: string) => `Prices in ${n}`, priceLead: "The same price in every area I cover, with no travel fee.", allPrices: "See all prices and conditions",
+    svcLinks: [
+      { href: "/en/repair", label: "AC repair details" },
+      { href: "/en/installation", label: "Installation & relocation" },
+      { href: "/en/washing-machine", label: "Washing machine & combo" },
+    ],
+    guidesH: "Aircon & washer guides for this area",
+    guidesLead: (n: string) => `Practical aircon and washing machine guides relevant to homes and weather in ${n}.`,
+    readGuide: "Read the guide",
     faqH: (n: string) => `Common questions about aircon service in ${n}`,
     faqs: (n: string, f: string) => [
       { q: `How soon can you come to ${n}?`, a: "Usually within 24 hours, and the same day if I have a slot free. The exception is February to April, when the whole province is busy, so it is best to check a slot in advance by phone or LINE." },
@@ -42,8 +121,8 @@ const T = {
     ],
     othersH: "Other areas I cover", ctaH: (n: string) => `Book an aircon technician in ${n}`,
     cta: (f: string, home: boolean) => home ? `I am based in ${f}. Send me the details and I will check my next free slot.` : `I work in ${f} regularly. Send me the details and I will check my next free slot.`,
-    thai: "อ่านหน้านี้เป็นภาษาไทย",
-    alt: (n: string) => `Aircon technician at work in a customer's home in ${n}, Chiang Mai`,
+    thai: "อ่านฉบับภาษาไทย",
+    alt: (n: string) => `Aircon technician at work in a customer's home in ${placeEn(n)}`,
   },
   "zh-CN": {
     base: "/zh/areas", home: "/zh", homeName: "中文", hub: "服务区域", locale: "zh_CN",
@@ -53,6 +132,9 @@ const T = {
     h1: (n: string) => `${n} 空调技师：上门清洗、维修、安装`,
     lead: (f: string) => `我在 ${f} 提供空调清洗、维修、安装、移机和洗衣机清洗服务。开工前先报价，不收路费。`,
     call: "致电", line: "用 LINE 查空档", hours: "周一至周六 8:00–18:00 · 营业时间外可预约，另收费",
+    spokesH: (f: string) => `${f}服务的下属街区`,
+    spokesLead: (count: number) => `覆盖以下 ${count} 个街区，不收路费。点击查看各街区详情。`,
+    parentHubLabel: "所属县区汇总：",
     localH: (n: string) => `${n} 的空调工作有什么不同`,
     casesH: (n: string) => `${n} 的真实案例`, casesLead: "来自这一带的工作：我到达时和完工后机器的样子。", readCase: "阅读报告",
     howH: "我在这里的工作方式",
@@ -62,6 +144,14 @@ const T = {
     ],
     base_: "我的店在 San Kamphaeng", baseHome: "就在同一个县，所以这里的工作我到得最快。", baseAway: (f: string) => `，经常在 ${f} 接工作。`, landmarks: "这一带的地标：",
     priceH: (n: string) => `${n} 的价格`, priceLead: "服务范围内所有地区同一价格，不收路费。", allPrices: "查看全部价格和条件",
+    svcLinks: [
+      { href: "/zh/repair", label: "空调维修详情" },
+      { href: "/zh/installation", label: "空调安装与移机" },
+      { href: "/zh/washing-machine", label: "洗衣机清洗与组合套餐" },
+    ],
+    guidesH: "本区域空调与洗衣机实用指南",
+    guidesLead: (n: string) => `适合 ${n} 住宅类型与季节灰尘情况的实用保养指南。`,
+    readGuide: "阅读全文",
     faqH: (n: string) => `关于 ${n} 空调服务的常见问题`,
     faqs: (n: string, f: string) => [
       { q: `在 ${n} 叫技师，多久能上门？`, a: "一般 24 小时内，有空档当天就能上门。二月到四月全省都很忙，建议提前用电话或 LINE 查询空档。" },
@@ -70,7 +160,7 @@ const T = {
     ],
     othersH: "其他服务区域", ctaH: (n: string) => `预约 ${n} 空调技师`,
     cta: (f: string, home: boolean) => home ? `我的店就在 ${f}，把情况发给我，我帮您查最近的空档。` : `我经常在 ${f} 接工作，把情况发给我，我帮您查最近的空档。`,
-    thai: "อ่านหน้านี้เป็นภาษาไทย",
+    thai: "อ่านฉบับภาษาไทย",
     alt: (n: string) => `清迈 ${n} 空调技师在客户家中上门清洗空调`,
   },
 } as const;
@@ -90,8 +180,9 @@ export function intlAreaMetadata(slug: string, lang: IntlLang): Metadata {
   const x = areaText(lang, slug);
   if (!x) return {};
   const full = t.title(x.name);
-  const title = lang === "en" && full.length > 62 ? t.shortTitle(x.name) : full;
-  const description = t.desc(x.name, x.full);
+  const rawTitle = lang === "en" && full.length > 62 ? t.shortTitle(x.name) : full;
+  const title = clipTitle(rawTitle, 62);
+  const description = clipDesc(t.desc(x.name, x.full));
   return {
     title: { absolute: title },
     description,
@@ -119,8 +210,29 @@ export function IntlAreaView({ slug, lang }: { slug: string; lang: IntlLang }) {
     .slice(0, 4);
 
   const faqs = [...x.faqs, ...t.faqs(x.name, x.full)];
-  const condos = condosInArea(a.full, a.name);
-  const groups = pricing.filter((g) => g.icon === "snow" || g.group.startsWith("ซ่อม"));
+  const condos = condosInDistrict(a);
+  const isDistrictHub = a.full.startsWith("อ.");
+  const cov = isDistrictHub ? coverage.find((c) => c.amphoe === a.full) : undefined;
+  const parentSlug = parentDistrictSlug(slug);
+  const parentText = !isDistrictHub ? areaText(lang, parentSlug) : undefined;
+  const tambonSpokes = cov
+    ? cov.tambons.map((tb) => ({
+        label: tambonRoman[tb] ?? tb,
+        target: areaForTambon(tb, cov.amphoe),
+      }))
+    : [];
+  const linkedSpokeSlugs = new Set(tambonSpokes.map((s) => s.target?.slug).filter(Boolean));
+  const extraSpokes = isDistrictHub
+    ? areas
+        .filter((o) => o.slug !== slug && parentDistrictSlug(o.slug) === slug && !linkedSpokeSlugs.has(o.slug) && areaTexts(lang)[o.slug])
+        .map((o) => ({ slug: o.slug, label: areaTexts(lang)[o.slug].name }))
+    : [];
+  const allGuides = intlArticles(lang);
+  const matchedGuides = allGuides.filter(
+    (art) => art.relatedDistricts?.includes(slug) || art.relatedDistricts?.includes(parentSlug),
+  );
+  const areaGuides = (matchedGuides.length > 0 ? matchedGuides : allGuides).slice(0, 4);
+  const groups = pricing;
   const others = areas.filter((o) => o.slug !== slug && areaTexts(lang)[o.slug]);
   const trail = [
     { name: "หน้าแรก", path: "/" },
@@ -132,6 +244,7 @@ export function IntlAreaView({ slug, lang }: { slug: string; lang: IntlLang }) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(areaServiceSchema({ lang, slug, areaName: x.name, areaFull: x.full }))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(trail))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(faqs))} />
 
@@ -165,12 +278,57 @@ export function IntlAreaView({ slug, lang }: { slug: string; lang: IntlLang }) {
                 {t.thai}
               </Link>
             </p>
+            {parentText && (
+              <p className="mt-2 text-sm text-ink-soft">
+                {t.parentHubLabel}{" "}
+                <Link href={`${t.base}/${parentSlug}`} className="font-semibold text-brand-700 hover:underline">
+                  {parentText.name}
+                </Link>
+              </p>
+            )}
           </div>
           <div className="overflow-hidden rounded-3xl shadow-lift ring-1 ring-slate-200">
             <Image src={photo.src} alt={t.alt(x.name)} width={900} height={1200} priority sizes="(max-width: 1024px) 100vw, 45vw" className="h-[22rem] w-full object-cover sm:h-[26rem]" />
           </div>
         </section>
       </div>
+
+      {isDistrictHub && tambonSpokes.length > 0 && (
+        <section className="section pb-4" lang={lang}>
+          <div className="wrap max-w-4xl">
+            <h2 className="h2">{t.spokesH(x.full)}</h2>
+            <p className="lead mt-3">{t.spokesLead(tambonSpokes.length)}</p>
+            <ul className="mt-6 flex flex-wrap gap-2.5">
+              {tambonSpokes.map(({ label, target }) => (
+                <li key={label}>
+                  {target && target.slug !== slug && areaTexts(lang)[target.slug] ? (
+                    <Link
+                      href={`${t.base}/${target.slug}`}
+                      className="inline-block rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 transition-colors hover:border-brand-400 hover:bg-brand-50"
+                    >
+                      {label}
+                    </Link>
+                  ) : (
+                    <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-ink">
+                      {label}
+                    </span>
+                  )}
+                </li>
+              ))}
+              {extraSpokes.map((sp) => (
+                <li key={sp.slug}>
+                  <Link
+                    href={`${t.base}/${sp.slug}`}
+                    className="inline-block rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 transition-colors hover:border-brand-400 hover:bg-brand-50"
+                  >
+                    {sp.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {x.lead && (
         <section className="section" lang={lang}>
@@ -274,11 +432,17 @@ export function IntlAreaView({ slug, lang }: { slug: string; lang: IntlLang }) {
               </div>
             ))}
           </div>
-          <div className="mt-6 text-center">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link href={pricingPath} className="btn-ghost" data-cta={`${lang}-area-price`}>
               {t.allPrices}
               <IconChevron className="h-4 w-4" />
             </Link>
+            {t.svcLinks.map((sl) => (
+              <Link key={sl.href} href={sl.href} className="btn-ghost">
+                {sl.label}
+                <IconChevron className="h-4 w-4" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -296,6 +460,32 @@ export function IntlAreaView({ slug, lang }: { slug: string; lang: IntlLang }) {
           </div>
         </div>
       </section>
+
+      {areaGuides.length > 0 && (
+        <section className="section" lang={lang}>
+          <div className="wrap">
+            <h2 className="h2">{t.guidesH}</h2>
+            <p className="lead mt-3 max-w-2xl">{t.guidesLead(x.name)}</p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {areaGuides.map((g) => (
+                <Link
+                  key={g.slug}
+                  href={`${lang === "en" ? "/en/blog" : "/zh/blog"}/${g.slug}`}
+                  className="card group flex flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                >
+                  <span className="text-xs font-semibold text-brand-600">{g.category}</span>
+                  <h3 className="mt-2 font-bold leading-7 group-hover:text-brand-700">{g.h1}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{g.excerpt}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                    {t.readGuide}
+                    <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section" lang={lang}>
         <div className="wrap">

@@ -36,6 +36,9 @@ export const article: Article = {
     "ค่าแรงติดตั้งแอร์",
   ],
   relatedService: "tid-tang-air",
+  relatedPrice: { href: "/price/air-install", label: "ดูราคาแอร์ใหม่พร้อมติดตั้ง" },
+  relatedCases: ["saraphi-daikin-install-2569-05", "midea-chione-install-2569-06"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
   related: ["khamnuan-btu", "inverter-vs-thammada", "yai-air-tong-ru-arai"],
   blocks: [
     {
@@ -132,6 +135,10 @@ export const article: Article = {
       text: "คำถามห้าข้อนี้ตอบได้ทางโทรศัพท์ทั้งหมดโดยไม่ต้องรอให้ช่างเข้าหน้างาน ระยะท่อและการรับประกันเป็นสองข้อที่ควรได้คำตอบชัดเจนก่อนนัดหมาย เพราะเป็นส่วนที่ทำให้ยอดรวมเปลี่ยนแปลงได้มากที่สุด",
     },
 
+    {
+      type: "p",
+      text: "ผมรับติดตั้งแอร์ครอบคลุมทั้ง 7 อำเภอในเชียงใหม่ (เมืองเชียงใหม่ สันทราย สันกำแพง สารภี ดอยสะเก็ด หางดง และแม่ออน) ตามรายชื่อตำบลที่ให้บริการ โดยไม่มีค่าเดินทางเพิ่มครับ",
+    },
     {
       type: "cta",
       text: `แจ้งขนาด BTU ขนาดห้อง และตำแหน่งที่จะวางคอยล์ร้อนเข้ามาได้ ผมสรุปยอดรวมค่าติดตั้งให้ทราบก่อนนัด ค่าติดตั้ง ${btu.installSmall} BTU อยู่ที่ ${p.install.small} บาท และ ${btu.installLarge} BTU อยู่ที่ ${p.install.large} บาท`,

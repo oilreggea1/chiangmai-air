@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { site, heroPhotos, p } from "@/lib/site";
+import { site, heroPhotos, p, btu, coverage } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
-import { IconPhone, IconLine, IconCheck, IconChevron, IconWasher, IconClock } from "@/components/Icons";
+import { clipDesc, share } from "@/lib/seo";
+import { areaText } from "@/content/areas-intl";
+import { IconPhone, IconLine, IconCheck, IconChevron, IconWasher, IconClock, IconPin } from "@/components/Icons";
 import { IntlReels, intlReelSets, reelsByIds } from "@/components/ReelsShowcase";
 import { RecentJobs } from "@/components/RecentJobs";
 
@@ -15,8 +16,9 @@ import { RecentJobs } from "@/components/RecentJobs";
  * ภาพก่อน–หลังใช้เฉพาะคู่ที่ยืนยันแล้วว่าเป็นเครื่องเดียวกัน (lib/work-cases.ts) ไม่มีมือในภาพ
  */
 const title = "Washing Machine Drum Cleaning in Chiang Mai | Pro Fresh Care";
-const description =
-  `Washing machine deep clean in Chiang Mai: drum out, every part washed. Top loaders from ${p.washer.topLoad} THB, front loaders from ${p.washer.frontLoad} THB.`;
+const description = clipDesc(
+  `Washing machine deep clean in Chiang Mai: drum out, every part washed. Top loaders from ${p.washer.topLoad} THB, front loaders from ${p.washer.frontLoad} THB.`,
+);
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -98,6 +100,8 @@ const pairs = [
   },
 ];
 
+const DISTRICT_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"] as const;
+
 export default function EnWashingMachinePage() {
   return (
     <>
@@ -175,6 +179,21 @@ export default function EnWashingMachinePage() {
             <IconClock className="h-5 w-5 text-brand-600" />
             About 3 hours per machine · 30-day warranty on the work
           </p>
+
+          <div className="card mt-8 overflow-hidden border-brand-200">
+            <div className="border-b border-brand-100 bg-brand-50 px-5 py-4 sm:px-6">
+              <h3 className="text-lg font-bold text-ink">Combo: washing machine + 1 wall AC</h3>
+              <p className="mt-1 text-sm text-ink-soft">
+                Done together in one visit. 30-day warranty on workmanship and against water dripping. No travel fee across all {coverage.length} districts.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 border-b border-slate-100 px-5 py-4">
+              <span>Top-load washer + 1 wall AC ({btu.washStd} BTU)</span><strong>{p.promo99.topLoadBundle} THB</strong>
+            </div>
+            <div className="grid grid-cols-2 px-5 py-4">
+              <span>Front-load washer + 1 wall AC ({btu.washStd} BTU)</span><strong>{p.promo99.frontLoadBundle} THB</strong>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -249,6 +268,30 @@ export default function EnWashingMachinePage() {
               ))}
             </ol>
           </div>
+        </div>
+      </section>
+
+      <section className="section" lang="en">
+        <div className="wrap max-w-4xl">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            <IconPin className="h-5 w-5 text-brand-500" />
+            Service areas: {DISTRICT_SLUGS.length} Chiang Mai districts
+          </h2>
+          <p className="mt-2 text-sm text-ink-soft">
+            Same published prices across all {coverage.length} districts I cover, with no travel fee.
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {DISTRICT_SLUGS.map((slug) => (
+              <li key={slug}>
+                <Link
+                  href={`/en/areas/${slug}`}
+                  className="inline-block rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:bg-brand-50"
+                >
+                  {areaText("en", slug)?.name ?? slug}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

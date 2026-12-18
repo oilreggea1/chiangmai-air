@@ -19,6 +19,7 @@ export const article: Article = {
   ],
   relatedCases: ["mueang-sharp-gauge-check-wash-2569-05", "air-drain-hose-sediment", "mueang-samsung-wash-2569-05", "air-drain-tray-clean-result"],
   relatedService: "som-air",
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
   related: ["air-men-ap-chuea-ra", "air-mai-yen-sa-het", "lang-air-boi-kae-nai"],
   blocks: [
     {
@@ -221,6 +222,10 @@ export const article: Article = {
     {
       type: "p",
       text: `กรณีที่มีตะไคร่และเชื้อราสะสมหนักในถาดรับน้ำและใบพัด ซึ่งพบบ่อยในเครื่องที่ไม่ได้ล้างมานาน ผมจะแนะนำ Premium Full Wash แบบถอดล้าง 100% ที่ ${p.wash.premium}.- เพราะเข้าถึงใบพัดกรงกระรอกและถาดรับน้ำได้โดยตรง และรับประกันน้ำหยด 60 วัน ส่วนงานที่ต้องซ่อมหรือเปลี่ยนอะไหล่ เช่น ท่อที่ลาดย้อนและต้องเดินใหม่ หรือฉนวนท่อที่ต้องหุ้มใหม่ ราคาขึ้นกับรุ่นและอะไหล่ที่ใช้ ผมแจ้งราคาทั้งหมดก่อนลงมือเสมอครับ และมีค่าตรวจเช็ควินิจฉัยอาการ ${p.repair.diagnostic}.- ซึ่งหักคืนให้จากค่าซ่อมหากคุณตัดสินใจซ่อมกับผม`,
+    },
+    {
+      type: "p",
+      text: "ผมรับแก้ปัญหาแอร์น้ำหยดและล้างท่อน้ำทิ้งครบทั้ง 7 อำเภอในเชียงใหม่ (เมืองเชียงใหม่ สันทราย สันกำแพง สารภี ดอยสะเก็ด หางดง และแม่ออน) โดยไม่มีค่าเดินทางเพิ่มครับ",
     },
     {
       type: "cta",

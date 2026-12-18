@@ -54,6 +54,8 @@ export type Article = {
    * จึงผูกหลักฐานจากหน้างานจริงที่มีแค่ร้านเราเข้าไป เลือกจากชื่อและสิ่งที่พบในเคสเท่านั้น ห้ามเดาเคสที่ไม่เกี่ยว
    */
   relatedCases?: string[];
+  /** slug พื้นที่ (อำเภอหรือตำบลใน areas ของ lib/site.ts) ที่บทความนี้เชื่อมต่อไปหา */
+  relatedDistricts?: string[];
 };
 
 /**
@@ -74,7 +76,11 @@ export type IntlArticle = {
   keywords: string[];
   blocks: Block[];
   faqs: { q: string; a: string }[];
+  related?: string[];
   relatedService?: string;
+  relatedPrice?: { href: string; label: string };
+  relatedCases?: string[];
+  relatedDistricts?: string[];
 };
 
 /**

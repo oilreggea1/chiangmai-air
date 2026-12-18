@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site, p, services, coverage } from "@/lib/site";
+import { site, p, btu, services, coverage, areas } from "@/lib/site";
 import { faqSchema, breadcrumbSchema, videoSchema, jsonLd } from "@/lib/schema";
 import { share, clipDesc } from "@/lib/seo";
-import { IconChevron, IconCheck, IconShield, IconWasher } from "@/components/Icons";
+import { IconChevron, IconCheck, IconShield, IconWasher, IconPin, IconLine } from "@/components/Icons";
 import { CtaBand, FaqList, Breadcrumbs, CheckList } from "@/components/Blocks";
 import { reels } from "@/components/ReelsShowcase";
 import { ReelCard } from "@/components/ReelCard";
@@ -108,6 +108,11 @@ const faqs = [
   },
 ];
 
+const DISTRICT_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"] as const;
+const districtHubs = DISTRICT_SLUGS.map((s) => areas.find((a) => a.slug === s)).filter(
+  (a): a is (typeof areas)[number] => Boolean(a),
+);
+
 /**
  * คลิปที่ขึ้นหน้าราคา — เลือกคลิปที่เห็นขั้นตอนถอดล้างจริง
  * เพราะคำถามที่ตามมาหลังเห็นราคาคือ "ราคานี้ได้อะไรบ้าง"
@@ -209,6 +214,35 @@ export default function WashingMachinePricePage() {
               ผมจะแจ้งและขอความเห็นชอบก่อนดำเนินการ และหากคุณไม่ประสงค์ทำต่อ สามารถจบงานได้โดยไม่มีค่าใช้จ่ายส่วนนั้น
             </p>
           </div>
+
+          <div className="card mt-8 overflow-hidden border-brand-200">
+            <div className="border-b border-brand-100 bg-brand-50 px-5 py-4 sm:px-6">
+              <h2 className="text-lg font-bold text-ink">แพ็กคู่ ล้างเครื่องซักผ้า + ล้างแอร์ 1 เครื่อง</h2>
+              <p className="mt-1 text-sm text-ink-soft">
+                ทำพร้อมกันในนัดเดียว รับประกันงานช่างและน้ำหยด 30 วัน ไม่มีค่าเดินทางทั้ง {coverage.length} อำเภอ
+              </p>
+            </div>
+            <ul className="divide-y divide-slate-100">
+              <li className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6">
+                <span className="text-[15px] text-ink-soft">ล้างเครื่องซักผ้าฝาบน + ล้างแอร์ 1 เครื่อง ({btu.washStd} BTU)</span>
+                <strong className="shrink-0 text-lg font-extrabold text-brand-700">{p.promo99.topLoadBundle} บาท</strong>
+              </li>
+              <li className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6">
+                <span className="text-[15px] text-ink-soft">ล้างเครื่องซักผ้าฝาหน้า + ล้างแอร์ 1 เครื่อง ({btu.washStd} BTU)</span>
+                <strong className="shrink-0 text-lg font-extrabold text-brand-700">{p.promo99.frontLoadBundle} บาท</strong>
+              </li>
+            </ul>
+            <div className="flex flex-wrap items-center gap-4 border-t border-slate-100 px-5 py-4 sm:px-6">
+              <a href={site.lineUrl2} target="_blank" rel="noopener" className="btn-line" data-cta="wm-price-combo-line">
+                <IconLine className="h-4 w-4" />
+                นัดแพ็กคู่ทาง LINE {site.lineId2}
+              </a>
+              <Link href="/service/lang-air" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
+                รายละเอียดล้างแอร์
+                <IconChevron className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -274,6 +308,30 @@ export default function WashingMachinePricePage() {
           </div>
         </section>
       )}
+
+      <section className="section bg-sand">
+        <div className="wrap max-w-4xl">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            <IconPin className="h-5 w-5 text-brand-500" />
+            พื้นที่ให้บริการล้างเครื่องซักผ้าทั้ง {districtHubs.length} อำเภอ
+          </h2>
+          <p className="mt-2 text-sm text-ink-soft">
+            ครอบคลุมทั้ง {coverage.length} อำเภอในเขตบริการของเชียงใหม่ ราคาเดียวกัน ไม่มีค่าเดินทางเพิ่ม
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {districtHubs.map((d) => (
+              <li key={d.slug}>
+                <Link
+                  href={`/area/${d.slug}`}
+                  className="inline-block rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:bg-brand-50"
+                >
+                  {d.full}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section">
         <div className="wrap max-w-3xl">

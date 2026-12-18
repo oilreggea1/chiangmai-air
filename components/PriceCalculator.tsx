@@ -66,6 +66,10 @@ export type CalcRow = {
   key: string;
   label: string;
   hint: string;
+  /** ป้ายกำกับสั้น เช่น "แพ็กคู่" / "Combo" */
+  badge?: string;
+  /** หน่วยที่ใช้ในข้อความ LINE (ค่าเริ่มต้นคือ "เครื่อง") */
+  unitTh?: string;
   /** ชื่อไทยของแถว ใช้ในข้อความ LINE จากหน้าอังกฤษ/จีน (แอดมินอ่านไทย) */
   labelTh?: string;
   /** ชื่อสั้นที่โชว์ในแถว (แท็บบอกประเภทเครื่องอยู่แล้ว) ส่วน label เต็มใช้ในข้อความ LINE */
@@ -109,7 +113,7 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
       // ข้อความ LINE เป็นภาษาไทยเสมอ แม้ลูกค้ากดจากหน้าอังกฤษ/จีน (เจ้าของสั่ง 29 ก.ย. 2569 ให้แอดมินอ่านได้ทันที)
       const th = S.th;
       const thMoney = uLo === uHi ? `${fmt(uLo * q)} ${th.baht}` : `${fmt(uLo * q)}–${fmt(uHi * q)} ${th.baht}`;
-      lines.push(`- ${r.labelTh ?? r.label} ${q} ${th.unit} ≈ ${r.from ? th.from : ""}${thMoney}`);
+      lines.push(`- ${r.labelTh ?? r.label} ${q} ${r.unitTh ?? th.unit} ≈ ${r.from ? th.from : ""}${thMoney}`);
     }
     return { lo, hi, from, units, lines, items };
   }, [qty, rows, t]);
@@ -161,7 +165,14 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
           return (
             <li key={r.key} className="flex items-center justify-between gap-2 py-2.5">
               <div className="min-w-0 flex-1">
-                <p className="text-[14px] leading-6 font-semibold text-ink sm:text-[15px]">{r.short ?? r.label}</p>
+                <p className="text-[14px] leading-6 font-semibold text-ink sm:text-[15px]">
+                  {r.short ?? r.label}
+                  {r.badge && (
+                    <span className="ml-2 inline-block rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">
+                      {r.badge}
+                    </span>
+                  )}
+                </p>
                 <p className="text-[13px] leading-5 text-ink-soft">{price}{r.hint && <> · {r.hint}</>}</p>
               </div>
               <div className="flex shrink-0 items-center" role="group" aria-label={t.qtyAria(r.label)}>

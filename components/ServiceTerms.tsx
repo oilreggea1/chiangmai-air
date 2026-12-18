@@ -42,6 +42,7 @@ function rows(l: TermsLang): Row[] {
       { name: "Installation", price: `${btu.installSmall} BTU ${b(p.install.small)} · ${btu.installLarge} BTU ${b(p.install.large)}`, includes: "Mounting bracket, insulated pipe up to 4 m, trunking, full vacuum, cooling and leak test", warranty: "1 year if the unit is bought from us · 6 months for your own unit" },
       { name: "Relocation / removal", price: `Move ${b(p.install.relocate)} · removal only ${b(p.install.removeOnly)}`, includes: "Refrigerant pumped back first, old wall hole sealed, standard-length parts, vacuum and test at the new spot", warranty: "30 days on refrigerant leaks at the new pipe joints and water dripping" },
       { name: "Washing machine drum clean", price: `Top loader from ${b(p.washer.topLoad)} · front loader from ${b(p.washer.frontLoad)}`, includes: "Drum and parts taken out and washed, about 3 hours per machine", warranty: "30 days" },
+      { name: "Combo: washer + 1 wall AC", price: `Top loader + AC ${b(p.promo99.topLoadBundle)} · front loader + AC ${b(p.promo99.frontLoadBundle)}`, includes: `Full washer drum disassembly + standard ${btu.washStd} BTU AC clean with disinfectant spray in one visit; no travel fee across ${area} districts`, warranty: "30 days against water dripping and workmanship" },
       { name: "Used aircon", price: "Quoted per model", includes: "Checked and tested before handover", warranty: "1 month on the unit" },
     ];
   if (l === "zh")
@@ -55,6 +56,7 @@ function rows(l: TermsLang): Row[] {
       { name: "安装", price: `${btu.installSmall} BTU ${b(p.install.small)} · ${btu.installLarge} BTU ${b(p.install.large)}`, includes: "支架、4 米以内保温铜管、线槽、完整抽真空、制冷与漏点测试", warranty: "在本店购机 1 年 · 自备机 6 个月" },
       { name: "移机 / 拆机", price: `移机 ${b(p.install.relocate)} · 仅拆机 ${b(p.install.removeOnly)}`, includes: "先回收冷媒、封补旧墙洞、标准长度配件、新位置抽真空并测试", warranty: "30 天，新接管口漏冷媒及滴水" },
       { name: "洗衣机拆洗", price: `波轮式 ${b(p.washer.topLoad)} 起 · 滚筒式 ${b(p.washer.frontLoad)} 起`, includes: "拆出内桶和部件清洗，每台约 3 小时", warranty: "30 天" },
+      { name: "洗衣机 + 1 台壁挂空调组合套餐", price: `波轮式 + 空调 ${b(p.promo99.topLoadBundle)} · 滚筒式 + 空调 ${b(p.promo99.frontLoadBundle)}`, includes: `同次上门完成洗衣机拆桶清洗 + ${btu.washStd} BTU 壁挂空调标准清洗及消毒，${area} 个县内不收路费`, warranty: "滴水及施工保修 30 天" },
       { name: "二手空调", price: "按型号报价", includes: "交付前检查并试机", warranty: "整机保修 1 个月" },
     ];
   return [
@@ -67,6 +69,7 @@ function rows(l: TermsLang): Row[] {
     { name: "ติดตั้งแอร์", price: `${btu.installSmall} BTU ${b(p.install.small)} · ${btu.installLarge} BTU ${b(p.install.large)}`, includes: "ขาแขวน ท่อน้ำยาหุ้มฉนวนไม่เกิน 4 เมตร รางครอบ แวคคั่มระบบ ทดสอบความเย็นและรอยรั่ว", warranty: "ซื้อเครื่องกับร้าน 1 ปี · เครื่องของลูกค้า 6 เดือน" },
     { name: "ย้ายแอร์ / ถอดแอร์", price: `ถอดและติดตั้งที่ใหม่ ${b(p.install.relocate)} · ถอดอย่างเดียว ${b(p.install.removeOnly)}`, includes: "เก็บน้ำยากลับเข้าเครื่องก่อนถอด อุดรูผนังเดิม อุปกรณ์ระยะมาตรฐาน แวคคั่มและทดสอบที่จุดใหม่", warranty: "30 วัน กรณีน้ำยารั่วที่จุดต่อท่อใหม่หรือน้ำหยด" },
     { name: "ล้างเครื่องซักผ้า", price: `ฝาบนเริ่ม ${b(p.washer.topLoad)} · ฝาหน้าเริ่ม ${b(p.washer.frontLoad)}`, includes: "ถอดถังและชิ้นส่วนออกมาล้าง ใช้เวลาประมาณ 3 ชั่วโมงต่อเครื่อง", warranty: "30 วัน" },
+    { name: "แพ็กคู่ ล้างเครื่องซักผ้า + ล้างแอร์ 1 เครื่อง", price: `ฝาบน + แอร์ ${b(p.promo99.topLoadBundle)} · ฝาหน้า + แอร์ ${b(p.promo99.frontLoadBundle)}`, includes: `ถอดล้างถังเครื่องซักผ้า + ล้างแอร์ติดผนัง ${btu.washStd} BTU พร้อมฉีดน้ำยาฆ่าเชื้อในนัดเดียว ไม่มีค่าเดินทางทั้ง ${area} อำเภอ`, warranty: "น้ำหยดและงานช่าง 30 วัน" },
     { name: "แอร์มือสอง", price: "แจ้งราคาตามรุ่น", includes: "ตรวจสภาพและทดสอบก่อนส่งมอบ", warranty: "ตัวเครื่อง 1 เดือน" },
   ];
 }
@@ -75,7 +78,7 @@ const area = `${coverage.length}`;
 
 const T = {
   th: {
-    title: "ล้างแอร์ ซ่อม ติดตั้ง รวมอะไรบ้าง ประกันกี่วัน ค่าเดินทาง | เงื่อนไขบริการ",
+    title: "ล้างแอร์ ซ่อม ติดตั้ง รวมอะไรบ้าง ประกันกี่วัน | เงื่อนไข",
     desc: `ตารางเงื่อนไขบริการของ${site.name}: ราคา รายการที่รวมในค่าบริการ ระยะรับประกัน ค่าใช้จ่ายที่อาจเพิ่ม และไม่มีค่าเดินทางใน ${area} อำเภอ ${coverageTotal} ตำบลของเชียงใหม่`,
     crumbs: [{ name: "หน้าแรก", path: "/" }, { name: "เงื่อนไขบริการ", path: PATH.th }],
     eyebrow: "ข้อมูลจากผู้ให้บริการโดยตรง",
@@ -105,7 +108,7 @@ const T = {
     asks: [
       { q: "ราคานี้รวมค่าเดินทางแล้วหรือไม่?", a: `รวมแล้ว ไม่มีค่าเดินทางเพิ่มในพื้นที่บริการ ${area} อำเภอ ${coverageTotal} ตำบล` },
       { q: "ล้างแอร์แบบมาตรฐานรวมการฉีดน้ำยาฆ่าเชื้อหรือไม่?", a: "รวม ฉีดน้ำยาฆ่าเชื้อให้ทุกเครื่อง ทั้งแบบมาตรฐานและแบบถอดล้าง" },
-      { q: "รับประกันกี่วัน ครอบคลุมอะไร?", a: "งานล้างมาตรฐานรับประกันน้ำหยด 30 วัน ถอดล้าง 60 วัน งานซ่อม 30 วัน งานย้ายแอร์ 30 วันกรณีน้ำยารั่วที่จุดต่อท่อใหม่หรือน้ำหยด งานเติมน้ำยา 30 วันกรณีอาการเดิมกลับมาหรือน้ำหยด งานติดตั้ง 1 ปีเมื่อซื้อเครื่องกับร้าน และ 6 เดือนสำหรับเครื่องของลูกค้า" },
+      { q: "รับประกันกี่วัน ครอบคลุมอะไร?", a: "งานล้างมาตรฐานรับประกันน้ำหยด 30 วัน ถอดล้าง 60 วัน งานซ่อม 30 วัน งานย้ายแอร์ 30 วันกรณีน้ำยารั่วที่จุดต่อท่อใหม่หรือน้ำหยด งานเติมน้ำยา 30 วันกรณีอาการเดิมกลับมาหรือน้ำหยด แพ็กคู่ล้างเครื่องซักผ้าและแอร์ 30 วันกรณีน้ำหยดหรือเกิดจากงานช่าง งานติดตั้ง 1 ปีเมื่อซื้อเครื่องกับร้าน และ 6 เดือนสำหรับเครื่องของลูกค้า" },
       { q: "ถ้าต้องเติมน้ำยา คิดอย่างไร?", a: `วัดแรงดันให้ดูก่อน หากพร่องจริงคิดปอนด์ละ ${p.repair.refrigerantPerLb} บาท ถ้าไม่พร่องจะไม่เติม` },
       { q: "ค่าตรวจเช็คงานซ่อมคิดอย่างไร?", a: `ค่าตรวจเช็ค ${p.repair.diagnostic} บาท หักคืนเต็มจำนวนเมื่อตัดสินใจซ่อม` },
       { q: "ออกใบกำกับภาษีได้หรือไม่?", a: `ได้ ออกใบกำกับภาษีเต็มรูปในนาม ${site.legalName}` },
@@ -115,7 +118,7 @@ const T = {
     call: "โทร",
   },
   en: {
-    title: "What's Included, Warranty and Travel Fees | Aircon Service Terms, Chiang Mai",
+    title: "Aircon Service Terms, Warranty & Travel Fees | Pro Fresh Care",
     desc: `Service terms in one table: price, what each job includes, warranty, extra costs that can apply, and no travel fee across ${area} districts and ${coverageTotal} sub-districts of Chiang Mai.`,
     crumbs: [{ name: "หน้าแรก", path: "/" }, { name: "English", path: "/en" }, { name: "Service terms", path: PATH.en }],
     eyebrow: "Straight from the provider",
@@ -145,7 +148,7 @@ const T = {
     asks: [
       { q: "Is travel included in the price?", a: `Yes. No travel fee inside the service area of ${area} districts and ${coverageTotal} sub-districts.` },
       { q: "Does a standard clean include disinfectant?", a: "Yes, every unit is sprayed with disinfectant, on both the standard clean and the strip-down." },
-      { q: "How long is the warranty and what does it cover?", a: "Standard clean: 30 days against water dripping. Strip-down: 60 days. Repairs: 30 days. Relocation: 30 days on refrigerant leaks at the new pipe joints and water dripping. Refrigerant top-up: 30 days if the same symptom returns or water drips. Installation: 1 year if you buy the unit from us, 6 months for your own unit." },
+      { q: "How long is the warranty and what does it cover?", a: "Standard clean: 30 days against water dripping. Strip-down: 60 days. Repairs: 30 days. Relocation: 30 days on refrigerant leaks at the new pipe joints and water dripping. Refrigerant top-up: 30 days if the same symptom returns or water drips. Washer + AC combo: 30 days against water dripping and on workmanship. Installation: 1 year if you buy the unit from us, 6 months for your own unit." },
       { q: "How is a refrigerant top-up charged?", a: `The pressure is measured in front of you first. If it is genuinely low it is ${p.repair.refrigerantPerLb} THB per lb; if not, nothing is added.` },
       { q: "How is the repair diagnostic charged?", a: `${p.repair.diagnostic} THB, credited back in full if you go ahead with the repair.` },
       { q: "Can you issue a tax invoice?", a: "Yes, a full VAT tax invoice in the company name." },
@@ -185,7 +188,7 @@ const T = {
     asks: [
       { q: "价格包含路费吗？", a: `包含。服务范围 ${area} 个县 ${coverageTotal} 个分区内不另收路费。` },
       { q: "标准清洗包含消毒吗？", a: "包含，标准清洗和深度拆洗每台都喷消毒剂。" },
-      { q: "保修多久，保什么？", a: "标准清洗滴水保修 30 天，深度拆洗 60 天，维修 30 天，移机 30 天（新接管口漏冷媒及滴水），补充冷媒 30 天（原症状复发或滴水），安装在本店购机 1 年、自备机 6 个月。" },
+      { q: "保修多久，保什么？", a: "标准清洗滴水保修 30 天，深度拆洗 60 天，维修 30 天，移机 30 天（新接管口漏冷媒及滴水），补充冷媒 30 天（原症状复发或滴水），洗衣机加空调组合套餐保修 30 天（滴水及施工），安装在本店购机 1 年、自备机 6 个月。" },
       { q: "补充冷媒怎么收费？", a: `先当面测压力，确实不足才按每磅 ${p.repair.refrigerantPerLb} 泰铢收费，不缺不加。` },
       { q: "维修检测费怎么算？", a: `检测费 ${p.repair.diagnostic} 泰铢，决定维修则全额抵扣。` },
       { q: "能开发票吗？", a: "可以，开具公司名义的增值税正式发票。" },

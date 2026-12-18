@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { site, heroPhotos, p, coverage } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { clipDesc, share } from "@/lib/seo";
+import { areaText } from "@/content/areas-intl";
 import { IconPhone, IconLine, IconCheck, IconChevron, IconWrench, IconShield, IconClock, IconPin } from "@/components/Icons";
 import { RecentJobs } from "@/components/RecentJobs";
 
@@ -17,8 +18,9 @@ import { RecentJobs } from "@/components/RecentJobs";
  * ราคาดึงจาก p เท่านั้น ห้ามพิมพ์ตัวเลขซ้ำ · เนื้อหาแปลจาก /service/som-air ห้ามรับปากเกินฝั่งไทย
  */
 const title = "Air Conditioner Repair in Chiang Mai | Pro Fresh Care";
-const description =
-  `AC repair in Chiang Mai by Arm. ${p.repair.diagnostic} THB diagnostic, credited if you go ahead. Gauge and current readings shown before any quote. Mon–Sat 8am–6pm.`;
+const description = clipDesc(
+  `AC repair in Chiang Mai by Arm. ${p.repair.diagnostic} THB diagnostic, credited if you go ahead. Gauge and current readings shown before any quote. Mon–Sat 8am–6pm.`,
+);
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -114,6 +116,8 @@ const includes = [
   "A straight answer when a repair is not worth the money",
   "Receipt in the company name if you need one",
 ];
+
+const DISTRICT_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"] as const;
 
 export default function EnRepairPage() {
   return (
@@ -240,6 +244,18 @@ export default function EnRepairPage() {
             and San Sai are covered in full, including Nimman, the old city, Santitham and the Mae Jo area, plus northern Hang Dong.
             The price is the same everywhere I cover, with no travel surcharge.
           </p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {DISTRICT_SLUGS.map((slug) => (
+              <li key={slug}>
+                <Link
+                  href={`/en/areas/${slug}`}
+                  className="inline-block rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:bg-brand-50"
+                >
+                  {areaText("en", slug)?.name ?? slug}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/en/areas" className="btn-ghost">
               <IconPin className="h-4 w-4" />

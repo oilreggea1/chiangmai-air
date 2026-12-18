@@ -18,6 +18,9 @@ export const article: Article = {
     "ค่าซ่อมแอร์ แพงไหม", "ค่าแรงช่างแอร์ เชียงใหม่", "เปลี่ยนคาปาซิเตอร์แอร์ ราคา",
   ],
   relatedService: "som-air",
+  relatedPrice: { href: "/price/repair", label: "ดูตารางราคาซ่อมแอร์แต่ละอาการ" },
+  relatedCases: ["mueang-sharp-gauge-check-wash-2569-05", "tha-wang-tan-lg-relocate-2569-06"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
   related: ["air-mai-yen-sa-het", "nam-ya-r32-r410a-r22", "som-rue-sue-mai"],
   blocks: [
     {
@@ -182,6 +185,10 @@ export const article: Article = {
         { title: "ทดสอบให้ดูก่อนเก็บอุปกรณ์", detail: "เปิดเครื่องวัดอุณหภูมิลมออกอีกครั้งโดยให้คุณดูไปพร้อมกัน แล้วส่งคืนชิ้นส่วนเดิมที่ถอดออกมาให้ตรวจสอบ" },
         { title: "รับบิลและเงื่อนไขรับประกัน", detail: "ระบุว่าเปลี่ยนอะไหล่ใดไปบ้าง และรับประกันถึงเมื่อใด กรณีเป็นร้านค้าควรขอใบเสร็จในนามบริษัทไว้ด้วย" },
       ],
+    },
+    {
+      type: "p",
+      text: "ผมรับตรวจเช็คและซ่อมแอร์ครบทั้ง 7 อำเภอในเชียงใหม่ (เมืองเชียงใหม่ สันทราย สันกำแพง สารภี ดอยสะเก็ด หางดง และแม่ออน) โดยไม่มีค่าเดินทางเพิ่มครับ",
     },
     {
       type: "cta",

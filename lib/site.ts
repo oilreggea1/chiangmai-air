@@ -64,16 +64,15 @@ export const p = {
     /** ย้ายแอร์ ถอดจากที่เดิมและติดตั้งที่ใหม่ */
     relocate: "3,500",
   },
-  /** โปรแพ็กคู่ตามแคมเปญ — ล้างถังเครื่องซักผ้า + ล้างแอร์ 1 เครื่อง (9,000–18,000 BTU)
-   *  เจ้าของกำหนด 30 ส.ค. 69 สำหรับรอบ 9.9 (6–10 ก.ย. 2569)
-   *  สถานะตอนนี้: ไม่ได้แสดงบนเว็บ ถอดแบนเนอร์ออกแล้ว 13 ก.ย. 2569 หลังโปรหมดเขต
-   *  เก็บตัวเลขไว้เป็นฐานของรอบถัดไป ถ้าจะเปิดใหม่ต้องยืนยันราคากับเจ้าของก่อนทุกครั้ง */
+  /** แพ็กคู่บริการล้างเครื่องซักผ้า + ล้างแอร์ติดผนัง 1 เครื่อง (9,000–18,000 BTU) รับประกัน 30 วัน
+   *  แสดงเฉพาะราคาจริงที่ยืนยันแล้ว (topLoadBundle / frontLoadBundle)
+   *  ส่วน topLoadNormal / frontLoadNormal เป็นตัวเลขโปสเตอร์รอบ 9.9 เดิม เก็บไว้เพื่ออ้างอิงภายในเท่านั้น ห้ามแสดงบนเว็บ */
   promo99: {
     topLoadBundle: "1,399",
-    /** ราคาปกติรวมตามโปสเตอร์ของเจ้าของ (ฝาบน) */
+    /** ตัวเลขโปสเตอร์รอบ 9.9 เดิม (ฝาบน) — เก็บไว้อ้างอิงภายใน ไม่แสดงบนเว็บ */
     topLoadNormal: "1,700",
     frontLoadBundle: "1,699",
-    /** ราคาปกติรวมตามโปสเตอร์ของเจ้าของ (ฝาหน้า) */
+    /** ตัวเลขโปสเตอร์รอบ 9.9 เดิม (ฝาหน้า) — เก็บไว้อ้างอิงภายใน ไม่แสดงบนเว็บ */
     frontLoadNormal: "2,000",
   },
   washer: {
@@ -471,7 +470,7 @@ export const services: Service[] = [
     slug: "khai-air",
     name: "ขายแอร์ใหม่และมือสอง",
     h1: "ร้านแอร์เชียงใหม่ ขายแอร์มือสองและแอร์ใหม่ พร้อมติดตั้งและรับเทิร์นเครื่องเก่า",
-    title: `ร้านแอร์ เชียงใหม่ ขายแอร์ใหม่และแอร์มือสอง พร้อมติดตั้ง เริ่ม ${p.install.small} บาท`,
+    title: `ร้านแอร์ เชียงใหม่ ขายแอร์ใหม่-มือสอง ติดตั้งเริ่ม ${p.install.small} บาท`,
     description:
       `ร้านขายแอร์มือสองและแอร์ใหม่ในเชียงใหม่ โทร 065-365-7673 มือสองสภาพดีรับประกัน 1 เดือน พร้อมติดตั้งเริ่ม ${p.install.small} บาท รับเทิร์นแอร์เก่า แจ้งรุ่นหรืองบประมาณที่ตั้งไว้ ผมเสนอตัวเลือกให้ทาง LINE`,
     icon: "install",
@@ -1831,6 +1830,23 @@ export const pricing = [
     note: "เครื่องฝาหน้าถอดประกอบซับซ้อนกว่าฝาบน จึงคิดคนละอัตรา ค่าขนออกไปล้างนอกสถานที่ใช้กับทั้งสองแบบ",
     noteEn: "Front loaders are more involved to strip down than top loaders, so they are priced separately. The off-site surcharge applies to both types when there is no room to work at your place.",
     noteZh: "前开式拆装比上开式复杂，因此单独计价。现场没有空间施工时，两种机型都适用搬离清洗加收费用。",
+  },
+  {
+    group: "แพ็กคู่ ล้างเครื่องซักผ้า + ล้างแอร์",
+    groupEn: "Combo: washing machine + aircon clean",
+    groupZh: "组合套餐：洗衣机 + 空调清洗",
+    hrefEn: "/en/washing-machine",
+    hrefEnLabel: "Washing machine and combo details in English",
+    icon: "washer",
+    href: "/price/washing-machine",
+    hrefLabel: "ราคาล้างเครื่องซักผ้าและแพ็กคู่",
+    items: [
+      { label: `ล้างเครื่องซักผ้าฝาบน + ล้างแอร์ 1 เครื่อง (${btu.washStd} BTU)`, labelEn: `Top-load washer + 1 wall AC (${btu.washStd} BTU)`, labelZh: `上开式洗衣机 + 1 台壁挂空调（${btu.washStd} BTU）`, price: `${p.promo99.topLoadBundle}.-`, priceEn: `${p.promo99.topLoadBundle} THB`, priceZh: `${p.promo99.topLoadBundle} 泰铢`, highlight: true },
+      { label: `ล้างเครื่องซักผ้าฝาหน้า + ล้างแอร์ 1 เครื่อง (${btu.washStd} BTU)`, labelEn: `Front-load washer + 1 wall AC (${btu.washStd} BTU)`, labelZh: `前开式洗衣机 + 1 台壁挂空调（${btu.washStd} BTU）`, price: `${p.promo99.frontLoadBundle}.-`, priceEn: `${p.promo99.frontLoadBundle} THB`, priceZh: `${p.promo99.frontLoadBundle} 泰铢`, highlight: true },
+    ],
+    note: `ทำพร้อมกันในนัดเดียว รับประกันงานช่างและน้ำหยด 30 วัน ไม่มีค่าเดินทางทั้ง ${coverage.length} อำเภอ`,
+    noteEn: `Done together in one visit. 30-day warranty on workmanship and against water dripping. No travel fee across all ${coverage.length} districts.`,
+    noteZh: `同次上门完成。施工及滴水保修 30 天，${coverage.length} 个县内不收路费。`,
   },
 ];
 

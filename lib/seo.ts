@@ -112,3 +112,29 @@ export function clipDesc(s: string, max = 155): string {
   const at = Math.max(cut.lastIndexOf(" "), cut.lastIndexOf("，"), cut.lastIndexOf(","));
   return (at > max * 0.4 ? cut.slice(0, at) : cut).replace(/[\s,，、·–-]+$/, "");
 }
+
+/**
+ * ตัดหัวข้อหน้า (<title>) ให้ไม่เกินขีดจำกัด (ค่าเริ่มต้น 60 ตัวอักษร เพื่อให้อยู่ในกรอบ 65 ตัวอักษร)
+ * รองรับการส่ง suffix (เช่น " | Pro Fresh Care") โดยหักความยาวของ suffix ออกจากงบประมาณก่อนตัด
+ * ตัดบนขอบเขตคำและลบเครื่องหมายวรรคตอนหรือขีดที่ค้างปลายประโยคออก
+ */
+export function clipTitle(s: string, max = 60, suffix = ""): string {
+  const clean = s.trim();
+  const limit = suffix ? Math.max(10, max - suffix.length) : max;
+  if (clean.length <= limit) return `${clean}${suffix}`;
+  const cut = clean.slice(0, limit);
+  const at = Math.max(
+    cut.lastIndexOf(" "),
+    cut.lastIndexOf("·"),
+    cut.lastIndexOf("–"),
+    cut.lastIndexOf("-"),
+    cut.lastIndexOf("|"),
+    cut.lastIndexOf(","),
+    cut.lastIndexOf("，"),
+    cut.lastIndexOf("、"),
+  );
+  const body = (at > limit * 0.4 ? cut.slice(0, at) : cut)
+    .replace(/[\s,，、·–\-:|/([（「【]+$/, "")
+    .trim();
+  return `${body || cut.trim()}${suffix}`;
+}

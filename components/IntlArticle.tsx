@@ -3,11 +3,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/lib/site";
 import type { IntlArticle } from "@/lib/content-types";
-import { intlArticles, type IntlLang } from "@/content/articles-intl";
+import { intlArticles, getIntlArticle, type IntlLang } from "@/content/articles-intl";
+import { areaText } from "@/content/areas-intl";
+import { workCases } from "@/lib/work-cases";
+import { caseText } from "@/content/cases-intl";
 import { faqSchema, breadcrumbSchema, jsonLd, PERSON_ID } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { clipDesc, clipTitle, share } from "@/lib/seo";
 import ArticleBody, { TableOfContents } from "./ArticleBody";
-import { IconClock, IconChevron, IconEngineer, IconLine } from "./Icons";
+import { IconClock, IconChevron, IconEngineer, IconLine, IconPin } from "./Icons";
 import { intlDate } from "@/lib/intl";
 
 /**
@@ -26,6 +29,11 @@ const T = {
     faq: "Frequently asked questions", more: "More guides", intent: "Want a technician to check this?",
     line: "Send a photo or clip on LINE", locale: "en_US", inLang: "en",
     svc: { "som-air": ["/en/repair", "AC repair in Chiang Mai"], "lang-air": ["/en/pricing", "Aircon cleaning prices"], "lang-air-khwaen-cassette": ["/en/pricing", "Cassette and suspended aircon cleaning prices"], "lang-washing-machine": ["/en/washing-machine", "Washing machine cleaning"], "tid-tang-air": ["/en/installation", "Aircon installation"], "yai-air": ["/en/installation", "Installation and relocation"] } as Record<string, [string, string]>,
+    areaBase: "/en/areas", caseBase: "/en/case-study",
+    areasH: "Service areas covered",
+    areasLead: "Same published prices across these areas in Chiang Mai, with no travel fee.",
+    casesH: "Real jobs related to this guide",
+    casesLead: "Reports from real jobs in Chiang Mai with before and after photos.",
     read_more: "Read the guide",
   },
   "zh-CN": {
@@ -38,6 +46,11 @@ const T = {
     faq: "常见问题", more: "更多文章", intent: "需要技师上门检查？",
     line: "用 LINE 发照片或视频", locale: "zh_CN", inLang: "zh-CN",
     svc: { "som-air": ["/zh/repair", "清迈空调维修"], "lang-air": ["/zh/pricing", "空调清洗价格"], "lang-air-khwaen-cassette": ["/zh/pricing", "嵌入式与吊顶式空调清洗价格"], "lang-washing-machine": ["/zh/washing-machine", "洗衣机清洗"], "tid-tang-air": ["/zh/installation", "空调安装"], "yai-air": ["/zh/installation", "安装与移机"] } as Record<string, [string, string]>,
+    areaBase: "/zh/areas", caseBase: "/zh/case-study",
+    areasH: "相关服务区域",
+    areasLead: "以下清迈服务区域采用统一公开价格，不另收路费。",
+    casesH: "与本指南相关的真实案例",
+    casesLead: "清迈现场实拍案例报告，附施工前后照片。",
     read_more: "阅读全文",
   },
 } as const;
@@ -51,11 +64,13 @@ const langs = (slug?: string) => ({
 
 export function intlBlogHubMetadata(lang: IntlLang): Metadata {
   const t = T[lang];
+  const title = clipTitle(t.hubTitle, 64);
+  const description = clipDesc(t.hubDesc);
   return {
-    title: { absolute: t.hubTitle },
-    description: t.hubDesc,
+    title: { absolute: title },
+    description,
     alternates: { canonical: t.base, languages: langs() },
-    ...share({ title: t.hubTitle, description: t.hubDesc, path: t.base, locale: t.locale }),
+    ...share({ title, description, path: t.base, locale: t.locale }),
   };
 }
 
@@ -101,21 +116,69 @@ export function IntlBlogHub({ lang }: { lang: IntlLang }) {
   );
 }
 
+const PRICE_PATH_MAP: Record<IntlLang, Record<string, string>> = {
+  en: {
+    "/price": "/en/pricing",
+    "/price/repair": "/en/repair",
+    "/price/air-install": "/en/installation",
+    "/price/washing-machine": "/en/washing-machine",
+    "/pm25": "/en/pricing",
+  },
+  "zh-CN": {
+    "/price": "/zh/pricing",
+    "/price/repair": "/zh/repair",
+    "/price/air-install": "/zh/installation",
+    "/price/washing-machine": "/zh/washing-machine",
+    "/pm25": "/zh/pricing",
+  },
+};
+
 export function intlArticleMetadata(a: IntlArticle, lang: IntlLang): Metadata {
   const t = T[lang];
+  const title = clipTitle(a.title, 64);
+  const description = clipDesc(a.description);
   return {
-    title: { absolute: a.title },
-    description: a.description,
+    title: { absolute: title },
+    description,
     keywords: a.keywords,
     alternates: { canonical: `${t.base}/${a.slug}`, languages: langs(a.slug) },
-    ...share({ title: a.title, description: a.description, path: `${t.base}/${a.slug}`, locale: t.locale, publishedTime: a.updated, modifiedTime: a.updated, image: a.image }),
+    ...share({ title, description, path: `${t.base}/${a.slug}`, locale: t.locale, publishedTime: a.updated, modifiedTime: a.updated, image: a.image }),
   };
 }
 
 export function IntlArticleView({ a, lang }: { a: IntlArticle; lang: IntlLang }) {
   const t = T[lang];
-  const others = intlArticles(lang).filter((x) => x.slug !== a.slug).slice(0, 4);
+  const matchedRelated = (a.related ?? [])
+    .map((s) => getIntlArticle(lang, s))
+    .filter((x): x is IntlArticle => Boolean(x))
+    .filter((x) => x.slug !== a.slug);
+  const others =
+    matchedRelated.length > 0
+      ? matchedRelated
+      : intlArticles(lang).filter((x) => x.slug !== a.slug).slice(0, 4);
   const svc = a.relatedService ? t.svc[a.relatedService] : undefined;
+  const priceLink = a.relatedPrice
+    ? {
+        href:
+          a.relatedPrice.href.startsWith("/en") || a.relatedPrice.href.startsWith("/zh")
+            ? a.relatedPrice.href
+            : PRICE_PATH_MAP[lang][a.relatedPrice.href] ?? (lang === "en" ? "/en/pricing" : "/zh/pricing"),
+        label: a.relatedPrice.label,
+      }
+    : undefined;
+  const relatedCases = (a.relatedCases ?? [])
+    .map((s) => {
+      const item = workCases.find((w) => w.slug === s);
+      const ct = item ? caseText(lang, item.slug) : undefined;
+      return item && ct ? { item, ct } : undefined;
+    })
+    .filter((x): x is { item: (typeof workCases)[number]; ct: NonNullable<ReturnType<typeof caseText>> } => Boolean(x));
+  const relatedDistricts = (a.relatedDistricts ?? [])
+    .map((s) => {
+      const at = areaText(lang, s);
+      return at ? { slug: s, name: at.name } : undefined;
+    })
+    .filter((x): x is { slug: string; name: string } => Boolean(x));
   const isWasher = a.relatedService === "lang-washing-machine";
   const trail = [
     { name: "หน้าแรก", path: "/" },
@@ -133,7 +196,7 @@ export function IntlArticleView({ a, lang }: { a: IntlArticle; lang: IntlLang })
           "@context": "https://schema.org",
           "@type": "BlogPosting",
           headline: a.title,
-          description: a.description,
+          description: clipDesc(a.description),
           url: `${site.url}${t.base}/${a.slug}`,
           mainEntityOfPage: { "@type": "WebPage", "@id": `${site.url}${t.base}/${a.slug}` },
           datePublished: a.updated,
@@ -177,15 +240,23 @@ export function IntlArticleView({ a, lang }: { a: IntlArticle; lang: IntlLang })
         <TableOfContents blocks={a.blocks} lang={lang} />
       </div>
 
-      {svc && (
+      {(svc || priceLink) && (
         <section className="wrap max-w-3xl pt-5" lang={lang}>
           <div className="card flex flex-col gap-4 border-brand-200 bg-brand-50/70 p-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-lg font-bold">{t.intent}</p>
-            <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-              <Link href={svc[0]} className="btn-ghost">
-                {svc[1]}
-                <IconChevron className="h-4 w-4" />
-              </Link>
+            <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:flex-wrap">
+              {svc && (
+                <Link href={svc[0]} className="btn-ghost">
+                  {svc[1]}
+                  <IconChevron className="h-4 w-4" />
+                </Link>
+              )}
+              {priceLink && (
+                <Link href={priceLink.href} className="btn-ghost" data-cta={`${lang}-article-related-price`}>
+                  {priceLink.label}
+                  <IconChevron className="h-4 w-4" />
+                </Link>
+              )}
               <a href={isWasher ? site.lineUrl2 : site.lineUrl} target="_blank" rel="noopener" className="btn-line" data-cta={`${lang}-article-intent-line`}>
                 <IconLine className="h-5 w-5" />
                 {t.line}
@@ -198,6 +269,51 @@ export function IntlArticleView({ a, lang }: { a: IntlArticle; lang: IntlLang })
       <article className="wrap max-w-3xl pt-8 pb-10" lang={lang}>
         <ArticleBody blocks={a.blocks} lang={lang} lineUrl={isWasher ? site.lineUrl2 : site.lineUrl} lineId={isWasher ? site.lineId2 : site.lineId} />
       </article>
+
+      {relatedCases.length > 0 && (
+        <section className="wrap max-w-5xl pb-10" lang={lang}>
+          <h2 className="h2">{t.casesH}</h2>
+          <p className="lead mt-3">{t.casesLead}</p>
+          <ul className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {relatedCases.map(({ item, ct }) => (
+              <li key={item.slug}>
+                <Link href={`${t.caseBase}/${item.slug}`} className="card group flex h-full flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift">
+                  <Image src={item.images[0].src} alt={ct.alts[0] ?? ct.title} width={720} height={540} sizes="(max-width: 640px) 100vw, 25vw" className="aspect-[4/3] w-full object-cover" />
+                  <div className="flex flex-1 flex-col p-5">
+                    <span className="text-xs font-bold text-brand-600">{ct.service}{item.date ? ` · ${ct.recorded}` : ""}</span>
+                    <h3 className="mt-2 font-bold leading-7 group-hover:text-brand-700">{ct.title}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{ct.finding}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {relatedDistricts.length > 0 && (
+        <section className="wrap max-w-3xl pb-10" lang={lang}>
+          <div className="card p-6">
+            <h2 className="flex items-center gap-2 text-lg font-bold">
+              <IconPin className="h-5 w-5 text-brand-500" />
+              {t.areasH}
+            </h2>
+            <p className="mt-2 text-sm text-ink-soft">{t.areasLead}</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {relatedDistricts.map((d) => (
+                <li key={d.slug}>
+                  <Link
+                    href={`${t.areaBase}/${d.slug}`}
+                    className="inline-block rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:bg-brand-50"
+                  >
+                    {d.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {a.faqs.length > 0 && (
         <section className="section bg-sand" lang={lang}>

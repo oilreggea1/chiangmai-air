@@ -16,6 +16,10 @@ export const article: IntlArticle = {
   excerpt: "一般公布的空调安装价格，通常是标准管长内的人工费。让实际总价和预想不同的，是管道长度和室外机的摆放位置。我把一张安装账单里有哪些项目逐一列出来。",
   keywords: ["清迈空调安装费", "空调安装价格", "空调安装费包含什么", "空调加长管费用", "网购空调安装"],
   relatedService: "tid-tang-air",
+  relatedPrice: { href: "/zh/installation", label: "查看空调安装价格表" },
+  relatedCases: ["saraphi-daikin-install-2569-05", "midea-chione-install-2569-06"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["khamnuan-btu", "inverter-vs-thammada", "yai-air-tong-ru-arai"],
   blocks: [
     {
       type: "p",
@@ -108,6 +112,10 @@ export const article: IntlArticle = {
       text: "这五个问题都可以在电话里得到答复，不必等技师到现场。管道长度和保修是预约前最应该得到明确答复的两项，因为它们对总价的影响最大。",
     },
 
+    {
+      type: "p",
+      text: "上门安装服务覆盖清迈全部 7 个服务区（Mueang Chiang Mai、San Sai、San Kamphaeng、Saraphi、Doi Saket、Hang Dong 与 Mae On）的指定街道，不另收路费。",
+    },
     {
       type: "cta",
       text: `告诉我 BTU 大小、房间面积和室外机的摆放位置，我会在预约前把安装总价告诉您。${btu.installSmall} BTU 的安装费为 ${p.install.small} 泰铢，${btu.installLarge} BTU 为 ${p.install.large} 泰铢。`,

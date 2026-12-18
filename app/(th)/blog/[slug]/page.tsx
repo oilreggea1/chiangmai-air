@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { site, services } from "@/lib/site";
+import { site, services, areas } from "@/lib/site";
 import { articles, getArticle, relatedArticles } from "@/content/articles";
 import { faqSchema, breadcrumbSchema, jsonLd, PERSON_ID } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { translationsOf } from "@/content/articles-intl";
 import { workCases } from "@/lib/work-cases";
 import ArticleBody, { TableOfContents } from "@/components/ArticleBody";
-import { IconClock, IconChevron, IconEngineer } from "@/components/Icons";
+import { IconClock, IconChevron, IconEngineer, IconPin } from "@/components/Icons";
 import { CtaBand, FaqList, Breadcrumbs } from "@/components/Blocks";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -198,6 +198,38 @@ export default async function ArticlePage({ params }: Props) {
       })()}
 
       <FaqList items={a.faqs} title="คำถามที่พบบ่อย" />
+
+      {(() => {
+        const districts = (a.relatedDistricts ?? [])
+          .map((s) => areas.find((ar) => ar.slug === s))
+          .filter((ar): ar is (typeof areas)[number] => Boolean(ar));
+        if (!districts.length) return null;
+        return (
+          <section className="wrap max-w-3xl pb-10">
+            <div className="card p-6">
+              <h2 className="flex items-center gap-2 text-lg font-bold">
+                <IconPin className="h-5 w-5 text-brand-500" />
+                พื้นที่ให้บริการที่เกี่ยวข้อง
+              </h2>
+              <p className="mt-2 text-sm text-ink-soft">
+                ดูรายละเอียดบริการและคิวงานในพื้นที่ของคุณ ไม่มีค่าเดินทางเพิ่ม
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {districts.map((d) => (
+                  <li key={d.slug}>
+                    <Link
+                      href={`/area/${d.slug}`}
+                      className="inline-block rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:bg-brand-50"
+                    >
+                      ช่างแอร์{d.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+      })()}
 
       {related.length > 0 && (
         <section className="section">

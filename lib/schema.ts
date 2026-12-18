@@ -1,4 +1,5 @@
-import { site, services, areas, heroPhotos, p } from "./site";
+import { site, services, areas, heroPhotos, p, btu, coverage } from "./site";
+import { tambonRoman } from "./intl";
 
 const ID = `${site.url}/#business`;
 export const PERSON_ID = `${site.url}/about#chang-arm`;
@@ -186,6 +187,336 @@ export function serviceSchema(slug: string) {
       "@type": "Offer",
       priceSpecification: offerPrice(s),
       availability: "https://schema.org/InStock",
+    },
+  };
+}
+
+export type AreaServiceSchemaOpts = {
+  lang: "th" | "en" | "zh-CN";
+  slug: string;
+  areaName: string;
+  areaFull: string;
+  tambons?: string[];
+  path?: string;
+};
+
+/**
+ * Service schema สำหรับหน้าพื้นที่ (/area/[slug], /en/areas/[slug], /zh/areas/[slug])
+ * รองรับทั้ง 3 ภาษา (ห้ามมีข้อความไทยในหน้า EN/ZH) พร้อม areaServed ระดับอำเภอ/ตำบล และ OfferCatalog ครบทุกบริการ + แพ็กคู่
+ */
+export function areaServiceSchema(opts: AreaServiceSchemaOpts) {
+  const { lang, slug, areaName, areaFull } = opts;
+  const entry = areas.find((x) => x.slug === slug);
+  const cov = entry && entry.full.startsWith("อ.") ? coverage.find((c) => c.amphoe === entry.full) : undefined;
+  const resolvedTambons =
+    opts.tambons && opts.tambons.length > 0
+      ? opts.tambons
+      : cov
+        ? cov.tambons.map((t) => (lang === "th" ? t : tambonRoman[t] ?? t))
+        : [];
+
+  const areaServed = [
+    {
+      "@type": "AdministrativeArea",
+      name: lang === "th" ? `${areaFull} จ.เชียงใหม่` : lang === "en" ? `${areaFull}, Chiang Mai` : `${areaFull}，清迈`,
+    },
+    ...resolvedTambons.map((t) => ({
+      "@type": "Place",
+      name:
+        lang === "th"
+          ? `ต.${t.replace(/^ต\./, "")} ${areaFull} จ.เชียงใหม่`
+          : lang === "en"
+            ? `${t}, ${areaFull}, Chiang Mai`
+            : `${t}，${areaFull}，清迈`,
+    })),
+  ];
+
+  const defaultPath = lang === "th" ? `/area/${slug}` : lang === "en" ? `/en/areas/${slug}` : `/zh/areas/${slug}`;
+  const url = `${site.url}${opts.path ?? defaultPath}`;
+
+  if (lang === "en") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: `Aircon & Washing Machine Service in ${areaName}, Chiang Mai`,
+      serviceType: "Aircon cleaning, repair, installation and washing machine drum cleaning",
+      description: `Home aircon cleaning (${p.wash.std} THB, ${p.wash.stdBulk} THB for 3+), AC repair (diagnostic ${p.repair.diagnostic} THB), AC installation (${p.install.small}–${p.install.large} THB), washing machine drum cleaning (top loader from ${p.washer.topLoad} THB, front loader from ${p.washer.frontLoad} THB), and combo packages (${p.promo99.topLoadBundle} / ${p.promo99.frontLoadBundle} THB) in ${areaFull}, Chiang Mai with no travel fee.`,
+      url,
+      provider: { "@id": ID },
+      areaServed,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: `Aircon & washing machine services in ${areaName}`,
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: `Wall-mounted aircon cleaning (${btu.washStd} BTU)` },
+            priceSpecification: [
+              {
+                "@type": "UnitPriceSpecification",
+                priceCurrency: "THB",
+                price: priceNumber(p.wash.std),
+                eligibleQuantity: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitText: "unit" },
+                description: `${p.wash.std} THB per unit (1–2 units), 30-day drip warranty`,
+              },
+              {
+                "@type": "UnitPriceSpecification",
+                priceCurrency: "THB",
+                price: priceNumber(p.wash.stdBulk),
+                eligibleQuantity: { "@type": "QuantitativeValue", minValue: 3, unitText: "unit" },
+                description: `${p.wash.stdBulk} THB per unit (3+ units), 30-day drip warranty`,
+              },
+            ],
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "Aircon repair & fault diagnosis" },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "THB",
+              minPrice: priceNumber(p.repair.diagnostic),
+              description: `Diagnostic ${p.repair.diagnostic} THB (credited back if repaired); R32/R410A refrigerant ${p.repair.refrigerantPerLb} THB per lb`,
+            },
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "Aircon installation" },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "THB",
+              minPrice: priceNumber(p.install.small),
+              maxPrice: priceNumber(p.install.large),
+              description: `${btu.installSmall} BTU ${p.install.small} THB · ${btu.installLarge} BTU ${p.install.large} THB`,
+            },
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "Washing machine full drum disassembly clean" },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "THB",
+              minPrice: priceNumber(p.washer.topLoad),
+              description: `Top loader from ${p.washer.topLoad} THB · front loader from ${p.washer.frontLoad} THB, 30-day warranty`,
+            },
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: `Combo: top-load washer + 1 wall AC (${btu.washStd} BTU)` },
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              priceCurrency: "THB",
+              price: priceNumber(p.promo99.topLoadBundle),
+              description: `${p.promo99.topLoadBundle} THB, 30-day warranty`,
+            },
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: `Combo: front-load washer + 1 wall AC (${btu.washStd} BTU)` },
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              priceCurrency: "THB",
+              price: priceNumber(p.promo99.frontLoadBundle),
+              description: `${p.promo99.frontLoadBundle} THB, 30-day warranty`,
+            },
+            availability: "https://schema.org/InStock",
+          },
+        ],
+      },
+    };
+  }
+
+  if (lang === "zh-CN") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: `${areaName} 空调清洗维修安装及洗衣机拆洗（清迈）`,
+      serviceType: "空调清洗、维修、安装及洗衣机拆桶清洗",
+      description: `${areaFull}上门空调清洗（每台 ${p.wash.std} 泰铢，3 台以上 ${p.wash.stdBulk} 泰铢）、空调维修（检测费 ${p.repair.diagnostic} 泰铢）、空调安装（${p.install.small}–${p.install.large} 泰铢）、洗衣机拆桶清洗（波轮式 ${p.washer.topLoad} 泰铢起，滚筒式 ${p.washer.frontLoad} 泰铢起）及组合套餐（${p.promo99.topLoadBundle} / ${p.promo99.frontLoadBundle} 泰铢），不收路费。`,
+      url,
+      provider: { "@id": ID },
+      areaServed,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: `${areaName} 空调与洗衣机上门服务`,
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: `壁挂式空调清洗（${btu.washStd} BTU）` },
+            priceSpecification: [
+              {
+                "@type": "UnitPriceSpecification",
+                priceCurrency: "THB",
+                price: priceNumber(p.wash.std),
+                eligibleQuantity: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitText: "台" },
+                description: `每台 ${p.wash.std} 泰铢（1–2 台），滴水保修 30 天`,
+              },
+              {
+                "@type": "UnitPriceSpecification",
+                priceCurrency: "THB",
+                price: priceNumber(p.wash.stdBulk),
+                eligibleQuantity: { "@type": "QuantitativeValue", minValue: 3, unitText: "台" },
+                description: `每台 ${p.wash.stdBulk} 泰铢（3 台以上），滴水保修 30 天`,
+              },
+            ],
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "空调维修与故障检测" },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "THB",
+              minPrice: priceNumber(p.repair.diagnostic),
+              description: `检测费 ${p.repair.diagnostic} 泰铢（决定维修则全额抵扣）；R32/R410A 冷媒每磅 ${p.repair.refrigerantPerLb} 泰铢`,
+            },
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "空调安装" },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "THB",
+              minPrice: priceNumber(p.install.small),
+              maxPrice: priceNumber(p.install.large),
+              description: `${btu.installSmall} BTU ${p.install.small} 泰铢 · ${btu.installLarge} BTU ${p.install.large} 泰铢`,
+            },
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "洗衣机全拆桶清洗" },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "THB",
+              minPrice: priceNumber(p.washer.topLoad),
+              description: `波轮式 ${p.washer.topLoad} 泰铢起 · 滚筒式 ${p.washer.frontLoad} 泰铢起，保修 30 天`,
+            },
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: `组合套餐：波轮洗衣机 + 1 台壁挂空调（${btu.washStd} BTU）` },
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              priceCurrency: "THB",
+              price: priceNumber(p.promo99.topLoadBundle),
+              description: `${p.promo99.topLoadBundle} 泰铢，保修 30 天`,
+            },
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: `组合套餐：滚筒洗衣机 + 1 台壁挂空调（${btu.washStd} BTU）` },
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              priceCurrency: "THB",
+              price: priceNumber(p.promo99.frontLoadBundle),
+              description: `${p.promo99.frontLoadBundle} 泰铢，保修 30 天`,
+            },
+            availability: "https://schema.org/InStock",
+          },
+        ],
+      },
+    };
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `ช่างแอร์${areaName} ล้าง ซ่อม ติดตั้งแอร์ และล้างเครื่องซักผ้า`,
+    serviceType: "ล้างแอร์ ซ่อมแอร์ ติดตั้งแอร์ และถอดล้างเครื่องซักผ้าถึงบ้าน",
+    description: `บริการล้างแอร์ (${p.wash.std} บาท · 3 เครื่องขึ้นไป ${p.wash.stdBulk} บาท) ซ่อมแอร์ (ค่าตรวจเช็ค ${p.repair.diagnostic} บาท) ติดตั้งแอร์ (${p.install.small}–${p.install.large} บาท) ถอดล้างเครื่องซักผ้า (ฝาบนเริ่ม ${p.washer.topLoad} บาท · ฝาหน้าเริ่ม ${p.washer.frontLoad} บาท) และแพ็กคู่ (${p.promo99.topLoadBundle} / ${p.promo99.frontLoadBundle} บาท) ถึงบ้านใน ${areaFull} จ.เชียงใหม่ ไม่มีค่าเดินทางเพิ่ม`,
+    url,
+    provider: { "@id": ID },
+    areaServed,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `บริการช่างแอร์และล้างเครื่องซักผ้าใน ${areaName}`,
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: `ล้างแอร์ติดผนัง ${btu.washStd} BTU` },
+          priceSpecification: [
+            {
+              "@type": "UnitPriceSpecification",
+              priceCurrency: "THB",
+              price: priceNumber(p.wash.std),
+              eligibleQuantity: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitText: "เครื่อง" },
+              description: `เครื่องละ ${p.wash.std} บาท (1–2 เครื่อง) รับประกันน้ำหยด 30 วัน`,
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              priceCurrency: "THB",
+              price: priceNumber(p.wash.stdBulk),
+              eligibleQuantity: { "@type": "QuantitativeValue", minValue: 3, unitText: "เครื่อง" },
+              description: `เครื่องละ ${p.wash.stdBulk} บาท (3 เครื่องขึ้นไป) รับประกันน้ำหยด 30 วัน`,
+            },
+          ],
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: "ซ่อมแอร์และตรวจเช็คอาการเสีย" },
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "THB",
+            minPrice: priceNumber(p.repair.diagnostic),
+            description: `ค่าตรวจเช็ค ${p.repair.diagnostic} บาท หักคืนเมื่อซ่อม · น้ำยา R32/R410A ปอนด์ละ ${p.repair.refrigerantPerLb} บาท`,
+          },
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: "ติดตั้งแอร์ใหม่" },
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "THB",
+            minPrice: priceNumber(p.install.small),
+            maxPrice: priceNumber(p.install.large),
+            description: `${btu.installSmall} BTU ${p.install.small} บาท · ${btu.installLarge} BTU ${p.install.large} บาท`,
+          },
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: "ถอดล้างถังเครื่องซักผ้าทุกชิ้น" },
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "THB",
+            minPrice: priceNumber(p.washer.topLoad),
+            description: `ฝาบนเริ่ม ${p.washer.topLoad} บาท · ฝาหน้าเริ่ม ${p.washer.frontLoad} บาท รับประกันงาน 30 วัน`,
+          },
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: `แพ็กคู่ ล้างเครื่องซักผ้าฝาบน + ล้างแอร์ 1 เครื่อง (${btu.washStd} BTU)` },
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            priceCurrency: "THB",
+            price: priceNumber(p.promo99.topLoadBundle),
+            description: `${p.promo99.topLoadBundle} บาท รับประกันงานช่างและน้ำหยด 30 วัน`,
+          },
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: `แพ็กคู่ ล้างเครื่องซักผ้าฝาหน้า + ล้างแอร์ 1 เครื่อง (${btu.washStd} BTU)` },
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            priceCurrency: "THB",
+            price: priceNumber(p.promo99.frontLoadBundle),
+            description: `${p.promo99.frontLoadBundle} บาท รับประกันงานช่างและน้ำหยด 30 วัน`,
+          },
+          availability: "https://schema.org/InStock",
+        },
+      ],
     },
   };
 }

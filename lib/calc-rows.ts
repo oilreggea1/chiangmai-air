@@ -43,18 +43,38 @@ export function calcRows(only?: CalcGroup, lang: CalcLang = "th"): CalcRow[] {
     { key: "topM", group: "washer", label: "ล้างเครื่องซักผ้าฝาบน 15.1–19 กก.", short: "ฝาบน 15.1–19 กก.", hint: "", ...one(p.washer.topLoadMid) },
     { key: "topL", group: "washer", label: "ล้างเครื่องซักผ้าฝาบน มากกว่า 19 กก.", short: "ฝาบน มากกว่า 19 กก.", hint: "", ...one(p.washer.topLoadBig) },
     { key: "front", group: "washer", label: "ล้างเครื่องซักผ้าฝาหน้า", short: "ฝาหน้า", hint: "", ...one(p.washer.frontLoad), from: true },
+    {
+      key: "comboTop",
+      group: "washer",
+      badge: "แพ็กคู่",
+      unitTh: "ชุด",
+      label: `แพ็กคู่ ล้างเครื่องซักผ้าฝาบน + ล้างแอร์ 1 เครื่อง (${btu.washStd} BTU)`,
+      short: "แพ็กคู่ ฝาบน + แอร์ 1 เครื่อง",
+      hint: `แอร์ ${btu.washStd} BTU · ประกัน 30 วัน`,
+      ...one(p.promo99.topLoadBundle),
+    },
+    {
+      key: "comboFront",
+      group: "washer",
+      badge: "แพ็กคู่",
+      unitTh: "ชุด",
+      label: `แพ็กคู่ ล้างเครื่องซักผ้าฝาหน้า + ล้างแอร์ 1 เครื่อง (${btu.washStd} BTU)`,
+      short: "แพ็กคู่ ฝาหน้า + แอร์ 1 เครื่อง",
+      hint: `แอร์ ${btu.washStd} BTU · ประกัน 30 วัน`,
+      ...one(p.promo99.frontLoadBundle),
+    },
   ];
   const tr = lang === "th" ? undefined : INTL[lang];
   return rows
     .filter((r) => !only || r.group === only)
-    .map((r) => (tr && tr[r.key] ? { ...r, labelTh: r.label, label: tr[r.key][0], short: tr[r.key][1], hint: tr[r.key][2] ?? "" } : r));
+    .map((r) => (tr && tr[r.key] ? { ...r, labelTh: r.label, label: tr[r.key][0], short: tr[r.key][1], hint: tr[r.key][2] ?? "", badge: tr[r.key][3] ?? r.badge } : r));
 }
 
 /**
- * ชื่อแถวภาษาอังกฤษ/จีน [label ที่ส่งเข้า LINE, ชื่อสั้นในแถว, หมายเหตุ]
+ * ชื่อแถวภาษาอังกฤษ/จีน [label ที่ส่งเข้า LINE, ชื่อสั้นในแถว, หมายเหตุ, ป้าย]
  * ขนาด BTU ดึงจาก btu เหมือนฝั่งไทย ห้ามพิมพ์ตัวเลขเอง
  */
-const INTL: Record<"en" | "zh-CN", Record<string, [string, string, string?]>> = {
+const INTL: Record<"en" | "zh-CN", Record<string, [string, string, string?, string?]>> = {
   en: {
     wallS: [`Aircon clean, wall unit ${btu.washStd} BTU`, `Wall unit ${btu.washStd} BTU`],
     wallL: [`Aircon clean, wall unit ${btu.washBig} BTU`, `Wall unit ${btu.washBig} BTU`],
@@ -70,6 +90,8 @@ const INTL: Record<"en" | "zh-CN", Record<string, [string, string, string?]>> = 
     topM: ["Washing machine clean, top loader 15.1–19 kg", "Top loader 15.1–19 kg"],
     topL: ["Washing machine clean, top loader over 19 kg", "Top loader over 19 kg"],
     front: ["Washing machine clean, front loader", "Front loader"],
+    comboTop: [`Combo: top-load washer + 1 wall AC (${btu.washStd} BTU)`, "Combo: top-load + 1 AC", `AC ${btu.washStd} BTU · 30-day warranty`, "Combo"],
+    comboFront: [`Combo: front-load washer + 1 wall AC (${btu.washStd} BTU)`, "Combo: front-load + 1 AC", `AC ${btu.washStd} BTU · 30-day warranty`, "Combo"],
   },
   "zh-CN": {
     wallS: [`空调清洗，壁挂机 ${btu.washStd} BTU`, `壁挂机 ${btu.washStd} BTU`],
@@ -86,5 +108,7 @@ const INTL: Record<"en" | "zh-CN", Record<string, [string, string, string?]>> = 
     topM: ["洗衣机清洗，上开式 15.1–19 公斤", "上开式 15.1–19 公斤"],
     topL: ["洗衣机清洗，上开式 19 公斤以上", "上开式 19 公斤以上"],
     front: ["洗衣机清洗，前开式", "前开式"],
+    comboTop: [`组合套餐：上开式洗衣机 + 1 台壁挂空调（${btu.washStd} BTU）`, "套餐：上开式 + 1 台空调", `空调 ${btu.washStd} BTU · 保修 30 天`, "套餐"],
+    comboFront: [`组合套餐：前开式洗衣机 + 1 台壁挂空调（${btu.washStd} BTU）`, "套餐：前开式 + 1 台空调", `空调 ${btu.washStd} BTU · 保修 30 天`, "套餐"],
   },
 };

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { Shell, baseMetadata, baseViewport } from "@/components/Shell";
 import { site, p, coverage, coverageTotal } from "@/lib/site";
+import { clipDesc } from "@/lib/seo";
 
 /** root layout ของหน้าภาษาไทย ซึ่งเป็นหน้าส่วนใหญ่ของเว็บ */
 export const metadata: Metadata = {
@@ -41,8 +42,9 @@ export const metadata: Metadata = {
    * คนที่ค้นคำว่าใกล้ฉันอยากรู้ก่อนว่า "มาถึงบ้านฉันไหม" ไม่ใช่ราคา
    * จึงย้ายรายชื่ออำเภอกับคำว่าไม่คิดค่าเดินทางขึ้นหน้า แล้วค่อยตามด้วยราคา
    */
-  description:
+  description: clipDesc(
     `ช่างแอร์เชียงใหม่ถึงบ้าน รับงานเมืองเชียงใหม่ สันทราย และรอบเมือง ${coverage.length} อำเภอ ${coverageTotal} ตำบล ไม่คิดค่าเดินทาง ล้างแอร์เริ่ม ${p.wash.stdBulk} บาท ฉีดน้ำยาฆ่าเชื้อ ซ่อม ติดตั้ง ย้ายแอร์ แจ้งราคาก่อนทำ`,
+  ),
   keywords: [
     "ช่างแอร์เชียงใหม่", "ล้างแอร์เชียงใหม่", "ซ่อมแอร์เชียงใหม่",
     "ติดตั้งแอร์เชียงใหม่", "ย้ายแอร์เชียงใหม่", "ช่างแอร์สันกำแพง",

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { site, heroPhotos, p } from "@/lib/site";
+import { site, heroPhotos, p, btu, coverage } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
-import { IconPhone, IconLine, IconCheck, IconChevron, IconWasher, IconClock } from "@/components/Icons";
+import { clipDesc, share } from "@/lib/seo";
+import { areaText } from "@/content/areas-intl";
+import { IconPhone, IconLine, IconCheck, IconChevron, IconWasher, IconClock, IconPin } from "@/components/Icons";
 import { IntlReels, intlReelSets, reelsByIds } from "@/components/ReelsShowcase";
 import { RecentJobs } from "@/components/RecentJobs";
 
@@ -14,8 +15,9 @@ import { RecentJobs } from "@/components/RecentJobs";
  * ภาพก่อน–หลังใช้เฉพาะคู่ที่ยืนยันแล้วว่าเป็นเครื่องเดียวกัน
  */
 const title = "清迈洗衣机内桶清洗 | Pro Fresh Care";
-const description =
-  `清迈上门洗衣机拆洗：内桶拆出逐件清洗。上开式 ${p.washer.topLoad} 泰铢起，前开式 ${p.washer.frontLoad} 泰铢起，保修 30 天。`;
+const description = clipDesc(
+  `清迈上门洗衣机拆洗：内桶拆出逐件清洗。上开式 ${p.washer.topLoad} 泰铢起，前开式 ${p.washer.frontLoad} 泰铢起，保修 30 天。`,
+);
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -73,6 +75,8 @@ const pairs = [
   },
 ];
 
+const DISTRICT_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"] as const;
+
 export default function ZhWashingMachinePage() {
   return (
     <>
@@ -127,6 +131,21 @@ export default function ZhWashingMachinePage() {
             <IconClock className="h-5 w-5 text-brand-600" />
             每台约 3 小时 · 工作保修 30 天 · 可开具增值税发票
           </p>
+
+          <div className="card mt-8 overflow-hidden border-brand-200">
+            <div className="border-b border-brand-100 bg-brand-50 px-5 py-4 sm:px-6">
+              <h3 className="text-lg font-bold text-ink">组合套餐：洗衣机 + 1 台壁挂空调</h3>
+              <p className="mt-1 text-sm text-ink-soft">
+                同次上门完成。施工及滴水保修 30 天，{coverage.length} 个县内不收路费。
+              </p>
+            </div>
+            <div className="grid grid-cols-2 border-b border-slate-100 px-5 py-4">
+              <span>波轮洗衣机 + 1 台壁挂空调（{btu.washStd} BTU）</span><strong>{p.promo99.topLoadBundle} 泰铢</strong>
+            </div>
+            <div className="grid grid-cols-2 px-5 py-4">
+              <span>滚筒洗衣机 + 1 台壁挂空调（{btu.washStd} BTU）</span><strong>{p.promo99.frontLoadBundle} 泰铢</strong>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -201,6 +220,30 @@ export default function ZhWashingMachinePage() {
               ))}
             </ol>
           </div>
+        </div>
+      </section>
+
+      <section className="section" lang="zh-CN">
+        <div className="wrap max-w-4xl">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            <IconPin className="h-5 w-5 text-brand-500" />
+            上门服务范围：清迈 {DISTRICT_SLUGS.length} 个主要县区
+          </h2>
+          <p className="mt-2 text-sm text-ink-soft">
+            覆盖清迈 {coverage.length} 个县，统一公开价格，不另收路费。
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {DISTRICT_SLUGS.map((slug) => (
+              <li key={slug}>
+                <Link
+                  href={`/zh/areas/${slug}`}
+                  className="inline-block rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:bg-brand-50"
+                >
+                  {areaText("zh-CN", slug)?.name ?? slug}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

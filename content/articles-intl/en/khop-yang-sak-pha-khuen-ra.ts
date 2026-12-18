@@ -3,7 +3,7 @@ import { p } from "@/lib/site";
 
 export const article: IntlArticle = {
   slug: "khop-yang-sak-pha-khuen-ra",
-  title: "Black Mould on a Front-Loader Door Gasket: How Much Can You Remove?",
+  title: "Black Mould on Washer Door Seal: Fixes",
   h1: "Black mould on a front-loader door gasket: how far cleaning can take it, and what cannot be restored",
   description:
     "Black spots on the door gasket are the most common problem with front-loading washing machines. This article explains what causes them, how much you can remove yourself, and when they will no longer come off.",

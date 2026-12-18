@@ -3,7 +3,7 @@ import { p, btu } from "@/lib/site";
 
 export const article: IntlArticle = {
   slug: "sue-air-online-check-arai",
-  title: "Buying an Aircon Online in 9.9, 10.10, 11.11 Sales: 6 Checks First",
+  title: "Buying an Aircon Online: 6 Checks First",
   h1: "Buying an aircon online in the 9.9, 10.10 or 11.11 sales? Make these 6 checks before you order, so the unit you get installs and works the way you need",
   description:
     `Before ordering an aircon on Shopee, Lazada or TikTok in a sale, check BTU size, refrigerant, box contents and warranty, and book installation at ${p.install.small} THB.`,

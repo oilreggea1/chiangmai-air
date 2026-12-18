@@ -19,6 +19,10 @@ export const article: IntlArticle = {
     `清迈的空调清洗价格从 300 泰铢到 ${p.wash.premium} 泰铢不等。我逐项说明差价花在哪里，以及每个价位包含哪些步骤。`,
   keywords: ["清迈空调清洗价格", "2026空调清洗多少钱", "壁挂空调清洗费用", "吊顶空调清洗价格", "嵌入式空调清洗价格"],
   relatedService: "lang-air-khwaen-cassette",
+  relatedPrice: { href: "/zh/pricing", label: "查看空调清洗完整价目表" },
+  relatedCases: ["mueang-four-units-wash-2569-06", "san-kamphaeng-midea-multi-wash-2569-06"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["lang-air-thammada-vs-premium", "chek-chang-lang-air", "lang-air-boi-kae-nai"],
   blocks: [
     {
       type: "p",
@@ -217,6 +221,10 @@ export const article: IntlArticle = {
     {
       type: "p",
       text: "这笔差价应该和随之而来的电费放在一起考虑。干净的盘管让压缩机每个周期运行的时间更短，每月电费也会随之降低。关键在于，只有盘管被真正洗干净才会有这个效果，只洗过滤网达不到。如果盘管仍然堵塞，电费就不会降，而在清洗费上省下的钱，会在下次清洗前通过每个月的电费单还回去。如果想看到您家自己的数字，可以在清洗前和清洗后各记录一周的电表读数，并在每天同一时间读表。",
+    },
+    {
+      type: "p",
+      text: "以上服务与收费标准适用于清迈全部 7 个服务区（Mueang Chiang Mai、San Sai、San Kamphaeng、Saraphi、Doi Saket、Hang Dong 与 Mae On）的覆盖街道，均不加收路费。",
     },
     {
       type: "cta",

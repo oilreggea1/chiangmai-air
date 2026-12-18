@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { site, heroPhotos, p, btu } from "@/lib/site";
+import { site, heroPhotos, p, btu, coverage } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { clipDesc, share } from "@/lib/seo";
+import { areaText } from "@/content/areas-intl";
 import { BtuCalculator } from "@/components/BtuCalculator";
-import { IconPhone, IconLine, IconCheck, IconChevron, IconShield, IconInstall, IconMove } from "@/components/Icons";
+import { IconPhone, IconLine, IconCheck, IconChevron, IconShield, IconInstall, IconMove, IconPin } from "@/components/Icons";
 import { IntlReels, intlReelSets, reelsByIds } from "@/components/ReelsShowcase";
 import { RecentJobs } from "@/components/RecentJobs";
 
@@ -15,8 +16,9 @@ import { RecentJobs } from "@/components/RecentJobs";
  * รูปทุกใบเปิดดูแล้วตามกติกาเจ้าของ (ไม่มีมือ/เล็บที่เห็นคราบ)
  */
 const title = "清迈空调安装与移机 | Pro Fresh Care";
-const description =
-  `清迈空调安装 ${p.install.small} 泰铢起，已含支架、4 米以内铜管和线槽。Lazada、Shopee 或商场购买的机器均可安装。移机 ${p.install.relocate} 泰铢。开工前先报价确认。`;
+const description = clipDesc(
+  `清迈空调安装 ${p.install.small} 泰铢起，已含支架、4 米以内铜管和线槽。Lazada、Shopee 或商场购买的机器均可安装。移机 ${p.install.relocate} 泰铢。开工前先报价确认。`,
+);
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -88,6 +90,8 @@ const photos = [
   { src: "/work/tid-tang-air-003.jpg", alt: "刚装好的 Hitachi 壁挂机，线槽整齐地从左侧引出" },
   { src: "/work/tid-tang-air-007.jpg", alt: "沿墙顶部安装的米色线槽，包住新装空调的铜管" },
 ];
+
+const DISTRICT_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"] as const;
 
 export default function ZhInstallationPage() {
   return (
@@ -242,6 +246,30 @@ export default function ZhInstallationPage() {
         note="安装前后对比 · 报告为泰文"
         tone="sand"
       />
+
+      <section className="section" lang="zh-CN">
+        <div className="wrap max-w-4xl">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            <IconPin className="h-5 w-5 text-brand-500" />
+            上门安装范围：清迈 {DISTRICT_SLUGS.length} 个主要县区
+          </h2>
+          <p className="mt-2 text-sm text-ink-soft">
+            覆盖清迈 {coverage.length} 个县，安装与移机统一公开价格，不另收路费。
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {DISTRICT_SLUGS.map((slug) => (
+              <li key={slug}>
+                <Link
+                  href={`/zh/areas/${slug}`}
+                  className="inline-block rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:bg-brand-50"
+                >
+                  {areaText("zh-CN", slug)?.name ?? slug}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section bg-sand" lang="zh-CN">
         <div className="wrap max-w-3xl">

@@ -12,6 +12,10 @@ export const article: IntlArticle = {
   excerpt: "二月到四月的烟霾期，是清迈空调一年中负荷最重的时候。根据我在这段时间接的工作，盘管和滤网上的烟灰明显比其他季节多，机器的性能从季中就开始下降。",
   keywords: ["清迈空调清洗 PM2.5", "空调能过滤 PM2.5 吗", "防尘房间", "烟霾季节 空调", "空调滤网 PM2.5"],
   relatedService: "lang-air",
+  relatedPrice: { href: "/zh/pricing", label: "查看空调清洗与拆洗价格" },
+  relatedCases: ["mueang-samsung-wash-2569-05", "haier-outdoor-coil-wash-2569-05"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["lang-air-boi-kae-nai", "air-mai-yen-sa-het", "hong-plod-fun-chiangmai"],
   blocks: [
     {
       type: "p",
@@ -151,6 +155,10 @@ export const article: IntlArticle = {
         "一旦开始有霉味，就需要拆洗，而不是隔着面板喷洗。",
         "防尘房间三样缺一不可：密封的房间、干净的空调和空气净化器。",
       ],
+    },
+    {
+      type: "p",
+      text: "清迈全部 7 个服务区（Mueang Chiang Mai、San Sai、San Kamphaeng、Saraphi、Doi Saket、Hang Dong 与 Mae On）均提供季前与季后洗空调上门服务，不加收路费。",
     },
     {
       type: "cta",

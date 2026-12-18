@@ -21,6 +21,10 @@ export const article: IntlArticle = {
     "aircon capacitor replacement cost",
   ],
   relatedService: "som-air",
+  relatedPrice: { href: "/en/repair", label: "View AC repair pricing & diagnostic terms" },
+  relatedCases: ["mueang-sharp-gauge-check-wash-2569-05", "tha-wang-tan-lg-relocate-2569-06"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["air-mai-yen-sa-het", "nam-ya-r32-r410a-r22", "som-rue-sue-mai"],
   blocks: [
     {
       type: "p",
@@ -184,6 +188,10 @@ export const article: IntlArticle = {
         { title: "Testing in front of you before packing up", detail: "I switch the unit on and measure the outlet air temperature again with you watching, then hand back the old parts that were removed so you can check them." },
         { title: "Receive the bill and warranty terms", detail: "It should state which parts were replaced and until when the work is under warranty. For a business, ask for the receipt to be issued in the company name as well." },
       ],
+    },
+    {
+      type: "p",
+      text: "Diagnostic and repair visits cover all 7 districts in Chiang Mai (Mueang Chiang Mai, San Sai, San Kamphaeng, Saraphi, Doi Saket, Hang Dong, and Mae On) with no extra travel fee.",
     },
     {
       type: "cta",

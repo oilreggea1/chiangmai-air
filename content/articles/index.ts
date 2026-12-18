@@ -32,16 +32,25 @@ import { article as sueAirOnline } from "./sue-air-online-check-arai";
 import { article as rakhaLangThangSakPha } from "./rakha-lang-thang-sak-pha";
 import { article as chekChangSakPha } from "./chek-chang-lang-khrueang-sak-pha";
 import { article as sakPhaThuengBan } from "./lang-khrueang-sak-pha-thueng-ban";
+import { article as langAirMueang } from "./lang-air-mueang-chiang-mai";
+import { article as langAirMuban } from "./lang-air-muban-chat-san-chiangmai";
+import { article as comboWasherAir } from "./lang-khrueang-sak-pha-lae-lang-air-combo";
+import { article as sueAirMai } from "./sue-air-mai-phrom-tid-tang-chiangmai";
+import { article as pm25SevenAmphoe } from "./pm25-chiangmai-7-amphoe";
 
 /** เรียงตามความสำคัญเชิงกลยุทธ์ ตัวที่เป็นจุดต่างจากคู่แข่งขึ้นก่อน */
 export const articles: Article[] = [
   pm25,
+  pm25SevenAmphoe,
   hongPlodFun,
   chekChang,
   rakhaLangAir,
+  langAirMueang,
+  langAirMuban,
   rakhaSomAir,
   // วางไว้ต่อจากบทความราคาอีกสองเรื่อง เพราะกลุ่มคำติดตั้งยังอันดับต่ำกว่ากลุ่มล้างอยู่มาก
   khaTidTangAir,
+  sueAirMai,
   // บทความดักคนก่อนกดสั่งช่วงแคมเปญ วางคู่กลุ่มติดตั้ง (30 ส.ค. 2569)
   sueAirOnline,
   namYa,
@@ -51,6 +60,7 @@ export const articles: Article[] = [
   langThangSakPha,
   // กลุ่มคำเครื่องซักผ้าคลิกดีที่สุดของเว็บ (CTR 18.6%) แต่การแสดงผลยังน้อย จึงดันขึ้นก่อน
   rakhaLangThangSakPha,
+  comboWasherAir,
   chekChangSakPha,
   sakPhaThuengBan,
   sakPhaFaNaVsFaBon,

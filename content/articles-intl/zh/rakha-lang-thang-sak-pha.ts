@@ -24,6 +24,10 @@ export const article: IntlArticle = {
     "清迈洗衣机清洗价格",
   ],
   relatedService: "lang-washing-machine",
+  relatedPrice: { href: "/zh/washing-machine", label: "查看洗衣机拆洗价目表" },
+  relatedCases: ["sansai-lg-topload-2569-08", "hangdong-hitachi-topload-2569-08"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["sak-pha-fa-na-vs-fa-bon", "lang-khrueang-sak-pha-eng-dai-mai", "lang-thang-sak-pha"],
   blocks: [
     {
       type: "p",
@@ -127,7 +131,7 @@ export const article: IntlArticle = {
     },
     {
       type: "p",
-      text: "我的回答是：会把洗衣桶抬出来清洗，已含服务范围内的交通费，大约需要 3 小时，工作享有 30 天保修。",
+      text: "我的回答是：会把洗衣桶抬出来清洗，已含清迈全部 7 个服务区（Mueang Chiang Mai、San Sai、San Kamphaeng、Saraphi、Doi Saket、Hang Dong 与 Mae On）的交通费且不加收路费，大约需要 3 小时，工作享有 30 天保修。",
     },
     {
       type: "cta",

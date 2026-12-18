@@ -24,6 +24,10 @@ export const article: IntlArticle = {
     "washing machine cleaning price Chiang Mai",
   ],
   relatedService: "lang-washing-machine",
+  relatedPrice: { href: "/en/washing-machine", label: "View washing machine cleaning prices" },
+  relatedCases: ["sansai-lg-topload-2569-08", "hangdong-hitachi-topload-2569-08"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["sak-pha-fa-na-vs-fa-bon", "lang-khrueang-sak-pha-eng-dai-mai", "lang-thang-sak-pha"],
   blocks: [
     {
       type: "p",
@@ -135,7 +139,7 @@ export const article: IntlArticle = {
     },
     {
       type: "p",
-      text: "For my work, the answers are: the drum is lifted out for cleaning, travel within the service area is included, it takes about 3 hours, and the work carries a 30-day warranty.",
+      text: "For my work, the answers are: the drum is lifted out for cleaning, travel across all 7 service districts in Chiang Mai (Mueang Chiang Mai, San Sai, San Kamphaeng, Saraphi, Doi Saket, Hang Dong, and Mae On) is included with no extra fee, it takes about 3 hours, and the work carries a 30-day warranty.",
     },
     {
       type: "cta",

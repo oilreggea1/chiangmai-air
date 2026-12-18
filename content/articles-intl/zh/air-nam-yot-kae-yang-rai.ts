@@ -13,6 +13,9 @@ export const article: IntlArticle = {
   excerpt: "空调滴水不能忽视。水会渗进天花板、让墙壁发霉，在老木屋里还可能让木材永久膨胀变形。找到原因对症处理，比拿桶接水有效得多。",
   keywords: ["空调滴水", "空调漏水", "空调排水管堵塞", "空调排水管清洗", "清迈空调技师"],
   relatedService: "lang-air",
+  relatedCases: ["mueang-sharp-gauge-check-wash-2569-05", "air-drain-hose-sediment", "mueang-samsung-wash-2569-05", "air-drain-tray-clean-result"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["air-men-ap-chuea-ra", "air-mai-yen-sa-het", "lang-air-boi-kae-nai"],
   blocks: [
     {
       type: "p",
@@ -171,6 +174,10 @@ export const article: IntlArticle = {
     {
       type: "p",
       text: `如果接水盘和风轮里藻类和霉菌积得很严重（长时间没洗的机器常见这种情况），我会建议 Premium Full Wash 100% 全拆洗，价格 ${p.wash.premium} 泰铢，因为可以直接清洗贯流风轮和接水盘，并享有 60 天滴水保修。需要维修或更换零件的工作，例如坡度反向需要重新走管的排水管，或者需要重新包的管道保温层，价格取决于机型和所用零件，我一定在动工前告诉您全部价格。检测费 ${p.repair.diagnostic} 泰铢，如果您决定由我维修，可以从维修费中抵扣。`,
+    },
+    {
+      type: "p",
+      text: "空调滴水疏通与漏水检修覆盖清迈全部 7 个服务区（Mueang Chiang Mai、San Sai、San Kamphaeng、Saraphi、Doi Saket、Hang Dong 与 Mae On）的指定街道，不另收路费。",
     },
     {
       type: "cta",

@@ -62,6 +62,16 @@ import { article as enSueAirOnlineCheckArai } from "./en/sue-air-online-check-ar
 import { article as zhSueAirOnlineCheckArai } from "./zh/sue-air-online-check-arai";
 import { article as enYaiAirTongRuArai } from "./en/yai-air-tong-ru-arai";
 import { article as zhYaiAirTongRuArai } from "./zh/yai-air-tong-ru-arai";
+import { article as enLangAirMueangChiangMai } from "./en/lang-air-mueang-chiang-mai";
+import { article as zhLangAirMueangChiangMai } from "./zh/lang-air-mueang-chiang-mai";
+import { article as enLangAirMubanChatSanChiangmai } from "./en/lang-air-muban-chat-san-chiangmai";
+import { article as zhLangAirMubanChatSanChiangmai } from "./zh/lang-air-muban-chat-san-chiangmai";
+import { article as enLangKhrueangSakPhaLaeLangAirCombo } from "./en/lang-khrueang-sak-pha-lae-lang-air-combo";
+import { article as zhLangKhrueangSakPhaLaeLangAirCombo } from "./zh/lang-khrueang-sak-pha-lae-lang-air-combo";
+import { article as enSueAirMaiPhromTidTangChiangmai } from "./en/sue-air-mai-phrom-tid-tang-chiangmai";
+import { article as zhSueAirMaiPhromTidTangChiangmai } from "./zh/sue-air-mai-phrom-tid-tang-chiangmai";
+import { article as enPm25Chiangmai7Amphoe } from "./en/pm25-chiangmai-7-amphoe";
+import { article as zhPm25Chiangmai7Amphoe } from "./zh/pm25-chiangmai-7-amphoe";
 
 /**
  * บทความแปลอังกฤษ/จีน (29 ก.ย. 2569) เจ้าของสั่งให้เริ่มจากบทความที่คนค้นเยอะสุดใน Search Console
@@ -102,6 +112,11 @@ export const enArticles: IntlArticle[] = [
   enRakhaLangThangSakPha,
   enSueAirOnlineCheckArai,
   enYaiAirTongRuArai,
+  enLangAirMueangChiangMai,
+  enLangAirMubanChatSanChiangmai,
+  enLangKhrueangSakPhaLaeLangAirCombo,
+  enSueAirMaiPhromTidTangChiangmai,
+  enPm25Chiangmai7Amphoe,
 ];
 export const zhArticles: IntlArticle[] = [
   zhAirSiangDang,
@@ -135,6 +150,11 @@ export const zhArticles: IntlArticle[] = [
   zhRakhaLangThangSakPha,
   zhSueAirOnlineCheckArai,
   zhYaiAirTongRuArai,
+  zhLangAirMueangChiangMai,
+  zhLangAirMubanChatSanChiangmai,
+  zhLangKhrueangSakPhaLaeLangAirCombo,
+  zhSueAirMaiPhromTidTangChiangmai,
+  zhPm25Chiangmai7Amphoe,
 ];
 
 export type IntlLang = "en" | "zh-CN";

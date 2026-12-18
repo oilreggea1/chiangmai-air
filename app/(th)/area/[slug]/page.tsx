@@ -2,14 +2,79 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { site, areas, services, pricing, reviews, workingPhotos, p } from "@/lib/site";
-import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
+import { site, areas, services, pricing, reviews, workingPhotos, p, coverage, areaForTambon } from "@/lib/site";
+import { areaServiceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { IconCheck, IconChevron, IconClock, IconLine, IconPhone, IconPin, serviceIcons } from "@/components/Icons";
 import { CtaBand, FaqList, Breadcrumbs, ReviewCard } from "@/components/Blocks";
 import { workCases } from "@/lib/work-cases";
+import { articles } from "@/content/articles";
 import { areaTranslated } from "@/content/areas-intl";
-import { condosInArea } from "@/components/CondoPages";
+import { condosInDistrict } from "@/components/CondoPages";
+
+const PARENT_DISTRICT: Record<string, string> = {
+  "mueang-chiang-mai": "mueang-chiang-mai",
+  "nong-pa-khrang": "mueang-chiang-mai",
+  "wat-ket": "mueang-chiang-mai",
+  "chang-khlan": "mueang-chiang-mai",
+  "pa-daet": "mueang-chiang-mai",
+  nimman: "mueang-chiang-mai",
+  "mae-hia": "mueang-chiang-mai",
+  suthep: "mueang-chiang-mai",
+  "phra-sing": "mueang-chiang-mai",
+  "si-phum": "mueang-chiang-mai",
+  "hai-ya": "mueang-chiang-mai",
+  "chang-moi": "mueang-chiang-mai",
+  "pa-tan": "mueang-chiang-mai",
+  "san-phi-suea": "mueang-chiang-mai",
+  "tha-sala": "mueang-chiang-mai",
+  "nong-hoi": "mueang-chiang-mai",
+  "fa-ham": "mueang-chiang-mai",
+  "chang-phueak": "mueang-chiang-mai",
+  "san-sai": "san-sai",
+  "san-phra-net": "san-sai",
+  "san-sai-luang": "san-sai",
+  "san-sai-noi": "san-sai",
+  "san-na-meng": "san-sai",
+  "san-pa-pao": "san-sai",
+  "nong-chom": "san-sai",
+  "nong-han": "san-sai",
+  "pa-phai": "san-sai",
+  "nong-yaeng": "san-sai",
+  "mueang-len": "san-sai",
+  "mae-faek": "san-sai",
+  "mae-faek-mai": "san-sai",
+  "san-kamphaeng": "san-kamphaeng",
+  "ton-pao": "san-kamphaeng",
+  "san-klang": "san-kamphaeng",
+  "sai-mun": "san-kamphaeng",
+  "buak-khang": "san-kamphaeng",
+  "chae-chang": "san-kamphaeng",
+  "mae-pu-kha": "san-kamphaeng",
+  saraphi: "saraphi",
+  "yang-noeng": "saraphi",
+  "tha-wang-tan": "saraphi",
+  "nong-phueng": "saraphi",
+  "nong-faek": "saraphi",
+  "pa-bong": "saraphi",
+  "chai-sathan": "saraphi",
+  "chom-phu": "saraphi",
+  "doi-saket": "doi-saket",
+  "san-pu-loei": "doi-saket",
+  "talat-yai": "doi-saket",
+  "mae-khue": "doi-saket",
+  "samran-rat": "doi-saket",
+  "mae-hoi-ngoen": "doi-saket",
+  "hang-dong": "hang-dong",
+  "san-phak-wan": "hang-dong",
+  "ban-waen": "hang-dong",
+  "nong-khwai": "hang-dong",
+  "mae-on": "mae-on",
+};
+
+function parentDistrictSlug(slug: string): string {
+  return PARENT_DISTRICT[slug] ?? slug;
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,10 +97,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // ชื่อตำบลบางแห่งยาว ถ้าใช้ประโยคเดียวกันหมดจะเกิน 160 ตัวอักษรที่ Google แสดง
   // จึงตัดท่อนท้ายออกเมื่อชื่อยาว แทนที่จะปล่อยให้โดนตัดกลางประโยค
   const descTail = a.name.length > 14 ? "" : " ไม่คิดค่าเดินทางเพิ่ม";
-  const description = `ช่างแอร์${a.name} ล้างแอร์ ${p.wash.std} บาท 3 เครื่องขึ้นไปเครื่องละ ${p.wash.stdBulk} บาท ซ่อม ติดตั้ง ย้ายแอร์ถึงบ้านใน ${a.full}${descTail}`;
+  const rawDescription = `ช่างแอร์${a.name} ล้างแอร์ ${p.wash.std} บาท 3 เครื่องขึ้นไปเครื่องละ ${p.wash.stdBulk} บาท ซ่อม ติดตั้ง ย้ายแอร์ถึงบ้านใน ${a.full}${descTail}`;
+  const description = clipDesc(rawDescription);
   return {
     title,
-    description: clipDesc(description),
+    description,
     alternates: {
       canonical: `/area/${a.slug}`,
       // ประกาศคู่ภาษาเฉพาะพื้นที่ที่มีคำแปลครบ (content/areas-intl)
@@ -67,7 +133,22 @@ export default async function AreaPage({ params }: Props) {
     .sort((x, y) => y.date!.localeCompare(x.date!))
     .slice(0, 4);
   const idx = areas.findIndex((x) => x.slug === a.slug);
-  const condos = condosInArea(a.full, a.name);
+  const condos = condosInDistrict(a);
+  const isDistrictHub = a.full.startsWith("อ.");
+  const cov = isDistrictHub ? coverage.find((c) => c.amphoe === a.full) : undefined;
+  const parentSlug = parentDistrictSlug(a.slug);
+  const parentHub = !isDistrictHub ? areas.find((x) => x.slug === parentSlug) : undefined;
+  const tambonSpokes = cov
+    ? cov.tambons.map((t) => ({ tambon: t, target: areaForTambon(t, cov.amphoe) }))
+    : [];
+  const linkedSpokeSlugs = new Set(tambonSpokes.map((s) => s.target?.slug).filter(Boolean));
+  const extraSpokes = isDistrictHub
+    ? areas.filter((x) => x.slug !== a.slug && parentDistrictSlug(x.slug) === a.slug && !linkedSpokeSlugs.has(x.slug))
+    : [];
+  const matchedArticles = articles.filter(
+    (art) => art.relatedDistricts?.includes(a.slug) || art.relatedDistricts?.includes(parentSlug),
+  );
+  const areaGuides = (matchedArticles.length > 0 ? matchedArticles : articles).slice(0, 4);
   // หน้าอำเภอบ้านตัวเอง ห้ามเขียนว่า "อยู่ไม่ไกลจาก" เพราะร้านตั้งอยู่ในอำเภอนั้นเอง
   const isHomeArea = a.slug === "san-kamphaeng";
   const trail = [
@@ -97,6 +178,7 @@ export default async function AreaPage({ params }: Props) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(areaServiceSchema({ lang: "th", slug: a.slug, areaName: a.name, areaFull: a.full }))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(areaFaqs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(trail))} />
 
@@ -153,6 +235,14 @@ export default async function AreaPage({ params }: Props) {
           <p className="lead mt-3 max-w-2xl">
             ทุกบริการครอบคลุม {a.full} ในอัตราเดียวกับพื้นที่อื่น ไม่มีค่าเดินทางเพิ่ม
           </p>
+          {parentHub && (
+            <p className="mt-4 text-sm text-ink-soft">
+              อยู่ในเขต{" "}
+              <Link href={`/area/${parentHub.slug}`} className="font-semibold text-brand-700 hover:underline">
+                ช่างแอร์{parentHub.name} ({parentHub.full})
+              </Link>
+            </p>
+          )}
           <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => {
               const Icon = serviceIcons[s.icon as keyof typeof serviceIcons];
@@ -177,6 +267,45 @@ export default async function AreaPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {isDistrictHub && tambonSpokes.length > 0 && (
+        <section className="section pt-0">
+          <div className="wrap max-w-4xl">
+            <h2 className="h2">ตำบลใน{a.full}ที่ให้บริการ</h2>
+            <p className="lead mt-3">
+              ครอบคลุม {tambonSpokes.length} ตำบลใน{a.full} ไม่มีค่าเดินทางเพิ่ม กดเลือกตำบลเพื่อดูรายละเอียดเฉพาะจุด
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-2.5">
+              {tambonSpokes.map(({ tambon, target }) => (
+                <li key={tambon}>
+                  {target && target.slug !== a.slug ? (
+                    <Link
+                      href={`/area/${target.slug}`}
+                      className="inline-block rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 transition-colors hover:border-brand-400 hover:bg-brand-50"
+                    >
+                      ต.{tambon}
+                    </Link>
+                  ) : (
+                    <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-ink">
+                      ต.{tambon}
+                    </span>
+                  )}
+                </li>
+              ))}
+              {extraSpokes.map((sp) => (
+                <li key={sp.slug}>
+                  <Link
+                    href={`/area/${sp.slug}`}
+                    className="inline-block rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 transition-colors hover:border-brand-400 hover:bg-brand-50"
+                  >
+                    {sp.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* เนื้อหาเฉพาะพื้นที่ */}
       <section className="section bg-sand">
@@ -337,6 +466,34 @@ export default async function AreaPage({ params }: Props) {
       </section>
 
       <FaqList items={areaFaqs} title={`คำถามที่พบบ่อยเรื่องช่างแอร์${a.name}`} />
+
+      {areaGuides.length > 0 && (
+        <section className="section bg-sand">
+          <div className="wrap">
+            <h2 className="h2">บทความแนะนำสำหรับพื้นที่นี้</h2>
+            <p className="lead mt-3 max-w-2xl">
+              ข้อมูลดูแลแอร์และเครื่องซักผ้าที่เหมาะกับลักษณะบ้านและสภาพอากาศใน{a.name}
+            </p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {areaGuides.map((g) => (
+                <Link
+                  key={g.slug}
+                  href={`/blog/${g.slug}`}
+                  className="card group flex flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                >
+                  <span className="text-xs font-semibold text-brand-600">{g.category}</span>
+                  <h3 className="mt-2 font-bold leading-7 group-hover:text-brand-700">{g.h1}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{g.excerpt}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                    อ่านบทความ
+                    <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* พื้นที่อื่น */}
       <section className="section">

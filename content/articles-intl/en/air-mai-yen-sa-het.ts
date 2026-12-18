@@ -21,6 +21,10 @@ export const article: IntlArticle = {
     "does my aircon need a refrigerant top-up",
   ],
   relatedService: "som-air",
+  relatedPrice: { href: "/en/repair", label: "View AC repair pricing" },
+  relatedCases: ["mueang-sharp-gauge-check-wash-2569-05", "mueang-samsung-wash-2569-05"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["air-tat-boi", "pm25-lang-air-chiangmai", "nam-ya-r32-r410a-r22"],
   blocks: [
     {
       type: "p",
@@ -249,6 +253,10 @@ export const article: IntlArticle = {
         "If you find ice, switch the unit off straight away and do not keep running it.",
         "Still not cooling after a clean means real measurements are needed, not another clean.",
       ],
+    },
+    {
+      type: "p",
+      text: "Cooling diagnostics, cleaning, and repair visits cover all 7 service districts in Chiang Mai (Mueang Chiang Mai, San Sai, San Kamphaeng, Saraphi, Doi Saket, Hang Dong, and Mae On) with zero travel fee.",
     },
     {
       type: "cta",

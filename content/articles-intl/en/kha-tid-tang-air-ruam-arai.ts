@@ -24,6 +24,10 @@ export const article: IntlArticle = {
     "install an aircon bought online",
   ],
   relatedService: "tid-tang-air",
+  relatedPrice: { href: "/en/installation", label: "View AC installation prices" },
+  relatedCases: ["saraphi-daikin-install-2569-05", "midea-chione-install-2569-06"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["khamnuan-btu", "inverter-vs-thammada", "yai-air-tong-ru-arai"],
   blocks: [
     {
       type: "p",
@@ -119,6 +123,10 @@ export const article: IntlArticle = {
       text: "All five questions can be answered over the phone without waiting for a technician to visit the site. Pipe length and warranty are the two that should have clear answers before you book, because they are what can change the total the most.",
     },
 
+    {
+      type: "p",
+      text: "Installation service covers all 7 districts in Chiang Mai (Mueang Chiang Mai, San Sai, San Kamphaeng, Saraphi, Doi Saket, Hang Dong, and Mae On) with zero travel surcharge.",
+    },
     {
       type: "cta",
       text: `Send me the BTU size, the room size and where the outdoor unit will go, and I will give you the total installation cost before we book. Installation for ${btu.installSmall} BTU is ${p.install.small} THB, and for ${btu.installLarge} BTU it is ${p.install.large} THB.`,

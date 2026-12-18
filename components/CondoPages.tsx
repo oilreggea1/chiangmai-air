@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site, areas, p } from "@/lib/site";
+import { site, areas, p, coverage } from "@/lib/site";
 import { tambonRoman } from "@/lib/intl";
 import { condoDirectory, type CondoEntry } from "@/lib/condo-directory";
 import { condoBrands, type CondoBrand } from "@/lib/condo-brands";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { share, clipTitle, clipDesc } from "@/lib/seo";
 import { Breadcrumbs, CtaBand } from "./Blocks";
 import CondoSearch from "./CondoSearch";
 import { IconCheck, IconChevron, IconLine, IconPhone, IconPin } from "./Icons";
@@ -199,11 +199,13 @@ const T = {
 
 export function condoDirectoryMetadata(lang: CondoLang): Metadata {
   const t = T[lang];
+  const title = clipTitle(t.dirTitle, 62);
+  const description = clipDesc(t.dirDesc);
   return {
-    title: { absolute: t.dirTitle },
-    description: t.dirDesc,
+    title: { absolute: title },
+    description,
     alternates: { canonical: directoryPath(lang), languages: langs() },
-    ...share({ title: t.dirTitle, description: t.dirDesc, path: directoryPath(lang), locale: t.locale }),
+    ...share({ title, description, path: directoryPath(lang), locale: t.locale }),
   };
 }
 
@@ -295,7 +297,7 @@ export function CondoDirectoryView({ lang }: { lang: CondoLang }) {
 export function condoBrandMetadata(b: CondoBrand, lang: CondoLang): Metadata {
   const t = T[lang];
   const n = b.projects.filter((x) => x.status === "built").length;
-  const title = t.bTitle(b), description = t.bDesc(b, n);
+  const title = clipTitle(t.bTitle(b), 62), description = clipDesc(t.bDesc(b, n));
   return {
     title: { absolute: title },
     description,
@@ -469,4 +471,16 @@ export function condosInArea(full: string, name: string) {
   const tambons = full.startsWith("อ.") ? [] : [...full.matchAll(/ต\.([^\s/]+)/g)].map((m) => m[1]);
   if (tambons.length === 0 && !full.startsWith("อ.")) tambons.push(name);
   return condoDirectory.filter((c) => tambons.includes(c.t));
+}
+
+/** คอนโดในเขตอำเภอ (รวมทุกตำบลใน coverage สำหรับ 7 หน้าอำเภอ) หรือเฉพาะตำบลสำหรับหน้าตำบล */
+export function condosInDistrict(a: { name: string; full: string }) {
+  if (a.full.startsWith("อ.")) {
+    const cov = coverage.find((c) => c.amphoe === a.full);
+    if (cov) {
+      const set = new Set<string>(cov.tambons);
+      return condoDirectory.filter((c) => set.has(c.t));
+    }
+  }
+  return condosInArea(a.full, a.name);
 }

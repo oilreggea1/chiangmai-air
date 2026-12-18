@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { site, heroPhotos, p, btu } from "@/lib/site";
+import { site, heroPhotos, p, btu, coverage } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { clipDesc, share } from "@/lib/seo";
+import { areaText } from "@/content/areas-intl";
 import { BtuCalculator } from "@/components/BtuCalculator";
-import { IconPhone, IconLine, IconCheck, IconChevron, IconShield, IconInstall, IconMove } from "@/components/Icons";
+import { IconPhone, IconLine, IconCheck, IconChevron, IconShield, IconInstall, IconMove, IconPin } from "@/components/Icons";
 import { IntlReels, intlReelSets, reelsByIds } from "@/components/ReelsShowcase";
 import { RecentJobs } from "@/components/RecentJobs";
 
@@ -17,8 +18,9 @@ import { RecentJobs } from "@/components/RecentJobs";
  * รูปทุกใบเปิดดูแล้ว ไม่มีมือ/เล็บที่เห็นคราบ (กติกาเจ้าของ 24 ก.ย. 2569)
  */
 const title = "Aircon Installation in Chiang Mai | Pro Fresh Care";
-const description =
-  `Aircon installation in Chiang Mai from ${p.install.small} THB with bracket, 4 m of piping and trunking. Units bought online welcome. Relocation ${p.install.relocate} THB.`;
+const description = clipDesc(
+  `Aircon installation in Chiang Mai from ${p.install.small} THB with bracket, 4 m of piping and trunking. Units bought online welcome. Relocation ${p.install.relocate} THB.`,
+);
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -93,6 +95,8 @@ const photos = [
   { src: "/work/tid-tang-air-003.jpg", alt: "Newly installed Hitachi wall unit on a plain wall with the pipe trunking running neatly out to the left" },
   { src: "/work/tid-tang-air-007.jpg", alt: "Cream-coloured trunking fitted along the top of a wall, covering the refrigerant pipe run from a new installation" },
 ];
+
+const DISTRICT_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"] as const;
 
 export default function EnInstallationPage() {
   return (
@@ -260,6 +264,30 @@ export default function EnInstallationPage() {
         note="Before and after · report in Thai"
         tone="sand"
       />
+
+      <section className="section bg-sand" lang="en">
+        <div className="wrap max-w-4xl">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            <IconPin className="h-5 w-5 text-brand-500" />
+            Service areas: {DISTRICT_SLUGS.length} Chiang Mai districts
+          </h2>
+          <p className="mt-2 text-sm text-ink-soft">
+            Same installation & relocation rates across all {coverage.length} districts I cover, with no travel fee.
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {DISTRICT_SLUGS.map((slug) => (
+              <li key={slug}>
+                <Link
+                  href={`/en/areas/${slug}`}
+                  className="inline-block rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:bg-brand-50"
+                >
+                  {areaText("en", slug)?.name ?? slug}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section" lang="en">
         <div className="wrap max-w-3xl">

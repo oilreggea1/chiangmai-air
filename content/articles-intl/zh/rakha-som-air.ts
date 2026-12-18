@@ -15,6 +15,10 @@ export const article: IntlArticle = {
     "空调维修费用由检测费、人工费和零件费组成，本文告诉您如何判断拿到的报价是否合理。",
   keywords: ["清迈空调维修费用", "空调维修价格", "空调检测费", "空调维修报价贵不贵", "空调电容更换价格"],
   relatedService: "som-air",
+  relatedPrice: { href: "/zh/repair", label: "查看空调维修价格与检测说明" },
+  relatedCases: ["mueang-sharp-gauge-check-wash-2569-05", "tha-wang-tan-lg-relocate-2569-06"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["air-mai-yen-sa-het", "nam-ya-r32-r410a-r22", "som-rue-sue-mai"],
   blocks: [
     {
       type: "p",
@@ -178,6 +182,10 @@ export const article: IntlArticle = {
         { title: "收工前当面测试", detail: "开机后当着您的面再次测量出风温度，然后把拆下来的旧零件交还给您检查。" },
         { title: "拿到账单和保修条件", detail: "写明更换了哪些零件、保修到什么时候。如果是商家，最好同时要一张公司抬头的收据。" },
       ],
+    },
+    {
+      type: "p",
+      text: "上门检测与维修服务覆盖清迈全部 7 个服务区（Mueang Chiang Mai、San Sai、San Kamphaeng、Saraphi、Doi Saket、Hang Dong 与 Mae On）的指定街道，不另收路费。",
     },
     {
       type: "cta",

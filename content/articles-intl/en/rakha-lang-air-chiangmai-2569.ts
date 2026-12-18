@@ -7,7 +7,7 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 
 export const article: IntlArticle = {
   slug: "rakha-lang-air-chiangmai-2569",
-  title: "Aircon Cleaning Prices in Chiang Mai 2026: Standard Rates for Every Type",
+  title: "Aircon Cleaning Prices Chiang Mai 2026",
   h1: "Standard aircon cleaning prices for 2026: typical rates for every type, and how to compare what each quote covers before you decide",
   description:
     "Standard aircon cleaning prices for 2026 for wall-mounted, ceiling-suspended and 4-way cassette units. I set typical Chiang Mai market rates side by side with my own prices, openly, and show you how to check which steps a quote actually includes.",
@@ -25,6 +25,10 @@ export const article: IntlArticle = {
     "ceiling suspended aircon cleaning cost",
   ],
   relatedService: "lang-air-khwaen-cassette",
+  relatedPrice: { href: "/en/pricing", label: "View full aircon cleaning price table" },
+  relatedCases: ["mueang-four-units-wash-2569-06", "san-kamphaeng-midea-multi-wash-2569-06"],
+  relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
+  related: ["lang-air-thammada-vs-premium", "chek-chang-lang-air", "lang-air-boi-kae-nai"],
   blocks: [
     {
       type: "p",
@@ -223,6 +227,10 @@ export const article: IntlArticle = {
     {
       type: "p",
       text: "That difference is worth weighing against the electricity bill that follows. A clean coil lets the compressor run for shorter stretches each cycle, so the monthly bill comes down with it. The key point is that this only happens when the coil has been cleaned properly; cleaning just the filters does not have this effect. If the coil is still clogged, the bill will not drop, and what you saved on the clean gets paid back through the electricity bill every month until the next clean. If you want to see the figures for your own home, note the meter reading for a week before and a week after the clean, at the same time of day.",
+    },
+    {
+      type: "p",
+      text: "I cover all 7 service districts across Chiang Mai (Mueang Chiang Mai, San Sai, San Kamphaeng, Saraphi, Doi Saket, Hang Dong, and Mae On) at the exact same rates with zero travel surcharge.",
     },
     {
       type: "cta",

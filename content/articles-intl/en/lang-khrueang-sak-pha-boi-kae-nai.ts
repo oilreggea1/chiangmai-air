@@ -3,7 +3,7 @@ import { p } from "@/lib/site";
 
 export const article: IntlArticle = {
   slug: "lang-khrueang-sak-pha-boi-kae-nai",
-  title: "How Often to Clean a Washing Machine: Strip-Down Clean Interval, Chiang Mai",
+  title: "How Often to Deep Clean a Washing Machine",
   h1: "How often should you clean your washing machine? Go by how you use it, not by the calendar",
   description:
     "There is no single strip-down cleaning interval that suits every home. This article explains what makes residue build up faster and which signs tell you your washing machine is due.",

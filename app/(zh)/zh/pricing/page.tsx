@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site, pricing, p } from "@/lib/site";
+import { site, pricing, p, btu } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { clipDesc, share } from "@/lib/seo";
 import { PriceCalculator } from "@/components/PriceCalculator";
 import { calcRows } from "@/lib/calc-rows";
 import { PaymentBox } from "@/components/PaymentBox";
 import { IconPhone, IconLine, IconCheck, IconChevron } from "@/components/Icons";
 
 const title = "清迈空调清洗价格表 | Pro Fresh Care";
-const description =
-  `清迈空调清洗、安装、维修及洗衣机清洗价目表：壁挂机 ${p.wash.std} 泰铢，三台以上 ${p.wash.stdBulk} 泰铢，深度拆洗 ${p.wash.premium} 泰铢，附费用计算器。`;
+const description = clipDesc(
+  `清迈空调清洗、安装、维修及洗衣机清洗价目表：壁挂机 ${p.wash.std} 泰铢，三台以上 ${p.wash.stdBulk} 泰铢，深度拆洗 ${p.wash.premium} 泰铢，洗衣机+空调套餐 ${p.promo99.topLoadBundle} 泰铢起。`,
+);
 
 export const metadata: Metadata = {
   // absolute กันไม่ให้ template ภาษาไทยจาก layout มาต่อท้าย
@@ -131,6 +132,7 @@ export default function ZhPricingPage() {
               "当着您的面量冷媒，不缺就不加。",
               "更换零件会把旧件拿给您看。",
               "每次清洗都包含消毒喷洒。常规清洗漏水保修 30 天，深度拆洗 60 天，维修保修 30 天，新机安装保修最长一年。",
+              `组合套餐（洗衣机 + 1 台 ${btu.washStd} BTU 壁挂空调同次上门）：波轮式 + 空调 ${p.promo99.topLoadBundle} 泰铢 · 滚筒式 + 空调 ${p.promo99.frontLoadBundle} 泰铢，施工及滴水保修 30 天。`,
               "已登记增值税，可开具增值税发票和公司抬头收据。",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
