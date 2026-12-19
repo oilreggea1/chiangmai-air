@@ -238,7 +238,7 @@ export function IntlCaseView({ c, lang }: { c: WorkCase; lang: IntlLang }) {
         )}
 
         {job && (
-          <Link href={`${workBase}/${job.id}`} className="card group mt-10 flex flex-wrap items-center justify-between gap-4 p-6 transition-all hover:-translate-y-0.5 hover:shadow-lift">
+          <Link href={`${workBase}#job-${job.id}`} className="card group mt-10 flex flex-wrap items-center justify-between gap-4 p-6 transition-all hover:-translate-y-0.5 hover:shadow-lift">
             <span className="block text-lg leading-[1.5] font-bold text-ink">{t.fullJob}</span>
             <span className="inline-flex items-center gap-1.5 font-semibold text-brand-700 group-hover:underline">
               {t.fullJobCta}

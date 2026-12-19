@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { site, services, areas } from "@/lib/site";
+import { site, services, areas, coverage as districtCoverage } from "@/lib/site";
 import { articles, getArticle, relatedArticles } from "@/content/articles";
 import { faqSchema, breadcrumbSchema, jsonLd, PERSON_ID } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { translationsOf } from "@/content/articles-intl";
 import { workCases } from "@/lib/work-cases";
 import ArticleBody, { TableOfContents } from "@/components/ArticleBody";
-import { IconClock, IconChevron, IconEngineer, IconPin } from "@/components/Icons";
+import { IconClock, IconChevron, IconEngineer, IconPin, IconLine, IconPhone } from "@/components/Icons";
 import { CtaBand, FaqList, Breadcrumbs } from "@/components/Blocks";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -134,6 +134,33 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         </header>
       </div>
+
+      {/* Decision Box · กล่องตัดสินใจ (19 ธ.ค. 2569, 3-AI SEO Council)
+          บทความอาการเสียมีคนเห็นรวม 33,000+ ครั้ง แต่ CTR/การทัก LINE ต่ำ วางปุ่ม LINE + โทรไว้ใต้บทนำทันที
+          แถบโทร/LINE ลอยล่างจอมือถือมีอยู่แล้วทุกหน้า (components/StickyCta.tsx ผ่าน Shell) จึงไม่เพิ่มซ้ำ */}
+      <section className="wrap max-w-3xl pb-6" data-decision-box>
+        <div className="card border-[#06C755]/30 bg-[#06C755]/5 p-6">
+          <p className="text-lg font-bold leading-8">
+            ลองเองแล้วไม่หาย? <span className="text-sm font-semibold text-ink-soft" lang="en">· Tried it and still not fixed?</span>
+          </p>
+          <p className="mt-2 text-[15px] leading-7 text-ink-soft">
+            ส่งคลิปเสียงหรือรูปอาการเข้า LINE {bookingLineId} — ช่างเชียงใหม่ประเมินให้ ถึงบ้าน {districtCoverage.length} อำเภอ ไม่มีค่าเดินทาง ประกัน 30 วัน
+          </p>
+          <p className="mt-1 text-sm leading-6 text-ink-soft" lang="en">
+            Send a sound clip or photo on LINE — a Chiang Mai technician will assess it. Home visits in {districtCoverage.length} districts, no travel fee, 30-day warranty.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={bookingLineUrl} target="_blank" rel="noopener" className="btn-line px-6 py-3" data-cta="article-decision-line">
+              <IconLine className="h-5 w-5" />
+              ส่งคลิปทาง LINE · Send clip {bookingLineId}
+            </a>
+            <a href={`tel:${site.phoneTel}`} className="btn-call px-6 py-3" data-cta="article-decision-call">
+              <IconPhone className="h-5 w-5" />
+              โทร · Call {site.phone}
+            </a>
+          </div>
+        </div>
+      </section>
 
       <div className="wrap max-w-3xl pb-4">
         <TableOfContents blocks={a.blocks} />

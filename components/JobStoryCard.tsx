@@ -74,7 +74,8 @@ function IntlJobStoryCard({ job, lang }: { job: Job; lang: Lang }) {
   const base = en ? "/en/work" : "/zh/work";
   const svc = job.serviceSlug === "lang-washing-machine" ? (en ? "Washing machine" : "洗衣机") : job.serviceSlug === "tid-tang-air" ? (en ? "Installation" : "安装") : (en ? "Aircon" : "空调");
   return (
-    <Link href={`${base}/${job.id}`} id={`job-${job.id}`} className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift">
+    // หน้า /en|zh/work/[id] เป็น noindex จึงลิงก์ไปจุดยึดในหน้ารวมที่ index ได้แทน (crawl budget, 19 ธ.ค. 2569)
+    <Link href={`${base}#job-${job.id}`} id={`job-${job.id}`} className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift">
       {cover && (
         <div className="relative">
           <Image

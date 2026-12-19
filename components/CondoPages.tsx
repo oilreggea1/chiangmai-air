@@ -23,6 +23,31 @@ const PRE: Record<CondoLang, string> = { th: "", en: "/en", "zh-CN": "/zh" };
 export const directoryPath = (lang: CondoLang) => (lang === "th" ? "/condo" : `${PRE[lang]}/condo/directory`);
 export const brandPath = (lang: CondoLang, slug: string) => (lang === "th" ? `/condo/${slug}` : `${PRE[lang]}/condo/${slug}`);
 export const condoPath = (lang: CondoLang, s: string) => `${PRE[lang]}/condo/${s}`;
+
+/**
+ * หน้ารายโครงการที่ให้ Google เก็บ (เจ้าของเลือก 2 ต.ค. 2569 · ลดเหลือ 10 หน้า 11 พ.ย. 2569)
+ * ย้ายมาจาก CondoDetail.tsx (19 ธ.ค. 2569) เพื่อให้หน้ารวม/หน้าแบรนด์/หน้าพื้นที่เช็กได้โดยไม่ import วนกัน
+ * จะเพิ่มหน้ากลับเข้ามา ให้ดูว่ามีคนเห็นใน Search Console ก่อน ห้ามเปิดคืนทั้งชุด
+ */
+const CONDO_KEEP_INDEXED = new Set([
+  "stylish-chiangmai", "impress-town-condominium", "sereno-airport-condo", "glory-condominium-chiangmai",
+  "chiang-mai-riverside-condominium", "the-new-concept-pool-villa-garden-view", "the-siri-condominium",
+  "punna-residence-2-at-nimman", "seven-stars-condominium", "arise-charoen-mueang",
+]);
+
+export function condoIndexable(c: CondoEntry, lang: CondoLang = "th") {
+  const f = factsOf(c);
+  return lang === "th" && CONDO_KEEP_INDEXED.has(c.s) && !!c.th && !!c.r && !!f.f && !!f.y;
+}
+
+/**
+ * ชื่อคอนโด · Condo name (19 ธ.ค. 2569, crawl budget)
+ * ลิงก์เฉพาะหน้าที่ index ได้ (10 หน้าไทย) ที่เหลือเป็นข้อความธรรมดา
+ * เดิมทุกหน้ารวมลิงก์ไปหน้า noindex 306–316 ลิงก์ Googlebot เสียโควตาไล่เก็บ 1,066 URL ที่ไม่ให้เก็บ
+ */
+export function CondoName({ lang, c, className, children }: { lang: CondoLang; c: CondoEntry; className?: string; children: React.ReactNode }) {
+  return condoIndexable(c, lang) ? <Link href={condoPath(lang, c.s)} className={className}>{children}</Link> : <>{children}</>;
+}
 export const areaPath = (lang: CondoLang, slug: string) => (lang === "th" ? `/area/${slug}` : `${PRE[lang]}/areas/${slug}`);
 export const getCondo = (s: string) => condoDirectory.find((c) => c.s === s);
 
@@ -271,7 +296,7 @@ export function CondoDirectoryView({ lang }: { lang: CondoLang }) {
                   {list.map((c) => (
                     <li key={c.en} data-condo={`${c.th ?? ""} ${c.en} ${c.r ?? ""}`} className="px-5 py-3 sm:px-6">
                       <p className="font-semibold text-ink">
-                        <Link href={condoPath(lang, c.s)} className="hover:text-brand-700 hover:underline">{lang === "th" ? c.th ?? c.en : c.en}</Link>
+                        <CondoName lang={lang} c={c} className="hover:text-brand-700 hover:underline">{lang === "th" ? c.th ?? c.en : c.en}</CondoName>
                         {lang === "th" && c.th && c.th !== c.en && <span className="ml-2 text-sm font-normal text-ink-soft" lang="en">{c.en}</span>}
                         {lang !== "th" && c.th && <span className="ml-2 text-sm font-normal text-ink-soft" lang="th">{c.th}</span>}
                       </p>
@@ -348,7 +373,7 @@ export function CondoBrandView({ b, lang }: { b: CondoBrand; lang: CondoLang }) 
               const a = areaOfTambon(x.tambon);
               return (
                 <li key={x.en} className="card p-4">
-                  <p className="font-bold">{(() => { const c = condoOfBrandProject(x.en); const label = lang === "th" ? x.th : x.en; return c ? <Link href={condoPath(lang, c.s)} className="hover:text-brand-700 hover:underline">{label}</Link> : label; })()}</p>
+                  <p className="font-bold">{(() => { const c = condoOfBrandProject(x.en); const label = lang === "th" ? x.th : x.en; return c ? <CondoName lang={lang} c={c} className="hover:text-brand-700 hover:underline">{label}</CondoName> : label; })()}</p>
                   <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
                     <dt className="text-ink-soft">{t.head[1]}</dt>
                     <dd>{a ? <Link href={areaPath(lang, a.slug)} className="text-brand-700 hover:underline">{tName(lang, x.tambon)}</Link> : tName(lang, x.tambon)}{x.tambonAlt && <span className="text-ink-soft"> ({t.alt(x.tambonAlt)})</span>}</dd>
@@ -369,7 +394,7 @@ export function CondoBrandView({ b, lang }: { b: CondoBrand; lang: CondoLang }) 
                   const a = areaOfTambon(x.tambon);
                   return (
                     <tr key={x.en}>
-                      <td className="px-4 py-3 font-semibold">{(() => { const c = condoOfBrandProject(x.en); const label = lang === "th" ? x.th : x.en; return c ? <Link href={condoPath(lang, c.s)} className="hover:text-brand-700 hover:underline">{label}</Link> : label; })()}</td>
+                      <td className="px-4 py-3 font-semibold">{(() => { const c = condoOfBrandProject(x.en); const label = lang === "th" ? x.th : x.en; return c ? <CondoName lang={lang} c={c} className="hover:text-brand-700 hover:underline">{label}</CondoName> : label; })()}</td>
                       <td className="px-4 py-3">{a ? <Link href={areaPath(lang, a.slug)} className="text-brand-700 hover:underline">{tName(lang, x.tambon)}</Link> : tName(lang, x.tambon)}{x.tambonAlt && <span className="block text-xs text-ink-soft">{t.alt(x.tambonAlt)}</span>}</td>
                       <td className="px-4 py-3">{lang === "th" ? x.road : x.roadEn}</td>
                       <td className="px-4 py-3">{t.bld(x.buildings, x.units)}</td>

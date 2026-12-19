@@ -182,13 +182,13 @@ export function WorkDetail({ job, lang }: { job: Job; lang: Lang }) {
           <JobGallery job={job} lang={lang} />
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {newer ? (
-              <Link href={`${t.base}/${newer.id}`} className="card group p-5 transition-all hover:shadow-lift">
+              <Link href={`${t.base}#job-${newer.id}`} className="card group p-5 transition-all hover:shadow-lift">
                 <span className="block text-xs font-bold text-accent">{t.next} · {intlDate(newer.date, lang)}</span>
                 <span className="mt-1 block font-semibold text-ink group-hover:underline">{jobTitle(newer, lang)}</span>
               </Link>
             ) : <span />}
             {older && (
-              <Link href={`${t.base}/${older.id}`} className="card group p-5 text-right transition-all hover:shadow-lift">
+              <Link href={`${t.base}#job-${older.id}`} className="card group p-5 text-right transition-all hover:shadow-lift">
                 <span className="block text-xs font-bold text-accent">{t.prev} · {intlDate(older.date, lang)}</span>
                 <span className="mt-1 block font-semibold text-ink group-hover:underline">{jobTitle(older, lang)}</span>
               </Link>

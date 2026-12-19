@@ -7,7 +7,7 @@ import { areaText } from "@/content/areas-intl";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
 import { share, clipTitle, clipDesc } from "@/lib/seo";
 import { Breadcrumbs, CtaBand } from "./Blocks";
-import { areaOfTambon, areaPath, brandOf, factsOf, brandPath, condoPath, directoryPath, type CondoLang } from "./CondoPages";
+import { areaOfTambon, areaPath, brandOf, factsOf, brandPath, condoPath, condoIndexable, directoryPath, type CondoLang } from "./CondoPages";
 import { IconCheck, IconChevron, IconLine, IconPhone, IconPin } from "./Icons";
 
 /**
@@ -149,16 +149,8 @@ const T = {
  * หน้าที่ตัดยังเปิดได้ปกติและลิงก์ภายในยังทำงาน (noindex,follow + ไม่อยู่ใน sitemap)
  * จะเพิ่มหน้ากลับเข้ามา ให้ดูว่ามีคนเห็นใน Search Console ก่อน ห้ามเปิดคืนทั้งชุด
  */
-const CONDO_KEEP_INDEXED = new Set([
-  "stylish-chiangmai", "impress-town-condominium", "sereno-airport-condo", "glory-condominium-chiangmai",
-  "chiang-mai-riverside-condominium", "the-new-concept-pool-villa-garden-view", "the-siri-condominium",
-  "punna-residence-2-at-nimman", "seven-stars-condominium", "arise-charoen-mueang",
-]);
-
-export function condoIndexable(c: CondoEntry, lang: CondoLang = "th") {
-  const f = factsOf(c);
-  return lang === "th" && CONDO_KEEP_INDEXED.has(c.s) && !!c.th && !!c.r && !!f.f && !!f.y;
-}
+// รายชื่อ CONDO_KEEP_INDEXED + condoIndexable ย้ายไป CondoPages.tsx แล้ว (19 ธ.ค. 2569) re-export ไว้ให้ app/sitemap.ts
+export { condoIndexable };
 
 export function condoDetailMetadata(c: CondoEntry, lang: CondoLang): Metadata {
   const t = T[lang];
@@ -289,7 +281,7 @@ export function CondoDetailView({ c, lang }: { c: CondoEntry; lang: CondoLang })
               <h2 className="h2">{t.nearH(tt)}</h2>
               <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {near.map((x) => (
-                  <li key={x.s}><Link href={condoPath(lang, x.s)} className="card flex items-center justify-between gap-2 px-4 py-3 text-sm font-semibold hover:shadow-lift">{name(lang, x)}<IconChevron className="h-4 w-4 shrink-0 text-brand-700" /></Link></li>
+                  <li key={x.s}>{condoIndexable(x, lang) ? <Link href={condoPath(lang, x.s)} className="card flex items-center justify-between gap-2 px-4 py-3 text-sm font-semibold hover:shadow-lift">{name(lang, x)}<IconChevron className="h-4 w-4 shrink-0 text-brand-700" /></Link> : <span className="card flex items-center gap-2 px-4 py-3 text-sm font-semibold">{name(lang, x)}</span>}</li>
                 ))}
               </ul>
             </>

@@ -173,12 +173,13 @@ function IntlFooter({ lang, year }: { lang: "en" | "zh-CN"; year: number }) {
 }
 
 /**
- * จัดพื้นที่ให้บริการเป็นกลุ่มตามอำเภอ (29 ก.ย. 2569)
- * เดิมเรียงเป็นแถวเดียว 56 บรรทัด บนมือถือแต่ละลิงก์สูง 44px ฟุตเตอร์เลยยาวราว 3,000px
- * ตอนนี้หัวกลุ่มคือหน้าอำเภอ ตำบลเป็นป้ายเรียงต่อกันในกลุ่ม
+ * ฟุตเตอร์แบบ Hub-Spoke · True hub-spoke footer (19 ธ.ค. 2569, 3-AI SEO Council)
+ * เดิมลิงก์ครบ 57 อำเภอ/ตำบลจากทุกหน้า ทุกหน้าได้น้ำหนักเท่ากันหมด (หน้าแรก 145 ลิงก์ · HTML 575 KB)
+ * ตอนนี้ลิงก์เฉพาะ 7 อำเภอหลัก + /area ส่วนหน้าตำบลรับลิงก์จากหน้าอำเภอแม่ (tambonSpokes ใน app/(th)/area/[slug])
+ * และจากหน้ารวม /area — ห้ามใส่ลิงก์ตำบลกลับเข้าฟุตเตอร์
  */
-const DISTRICT_ORDER = ["เมืองเชียงใหม่", "สันทราย", "หางดง", "สันกำแพง", "แม่ออน", "สารภี", "ดอยสะเก็ด"];
-function areaGroups() {
+const DISTRICT_ORDER = ["เมืองเชียงใหม่", "สันทราย", "สันกำแพง", "สารภี", "ดอยสะเก็ด", "หางดง", "แม่ออน"];
+function districtHubs() {
   const districtOf = (full: string) => {
     const m = full.match(/อ\.(\S+)\s*$/);
     const d = m ? m[1] : "";
@@ -187,12 +188,7 @@ function areaGroups() {
   return DISTRICT_ORDER.map((d) => ({
     name: d,
     page: areas.find((a) => a.full.startsWith("อ.") && districtOf(a.full) === d),
-    // หน้าคู่ตำบล เช่น "วัดเกต–ฟ้าฮ่าม" มีหน้าเดี่ยวของตำบลที่สองแล้ว ป้ายจึงใช้ชื่อแรกกันชื่อซ้ำ
-    items: areas
-      .filter((a) => !a.full.startsWith("อ.") && districtOf(a.full) === d)
-      .map((a) => ({ slug: a.slug, name: a.full.includes("/") ? a.name.split("–")[0] : a.name }))
-      .sort((x, y) => x.name.localeCompare(y.name, "th")),
-  })).filter((g) => g.page || g.items.length);
+  }));
 }
 
 export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }) {
@@ -251,6 +247,12 @@ export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
             <li>
               <Link href="/price/repair" className="text-ink-soft hover:text-brand-700 hover:underline">
                 ราคาซ่อมแอร์แยกตามอาการ
+              </Link>
+            </li>
+            <li>
+              {/* หน้า /brand เคยอยู่แค่ในเมนู Header (เรนเดอร์ตอนกดเปิด) ทำให้ /brand/* 14 หน้าเป็นหน้ากำพร้า (19 ธ.ค. 2569) */}
+              <Link href="/brand" className="text-ink-soft hover:text-brand-700 hover:underline">
+                ล้าง–ซ่อมแอร์ทุกยี่ห้อ · All brands
               </Link>
             </li>
             <li>
@@ -435,46 +437,31 @@ export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
         </div>
       </div>
 
-      {/* พื้นที่ให้บริการ แยกกลุ่มตามอำเภอ หัวกลุ่มลิงก์ไปหน้าอำเภอ ป้ายในกลุ่มลิงก์ไปหน้าตำบล
-          ต้องอยู่ในฟุตเตอร์ (Server Component) เพราะเป็นทางที่ Googlebot ไล่เจอหน้าตำบลทุกหน้า */}
+      {/* พื้นที่ให้บริการ: ลิงก์เฉพาะ 7 อำเภอหลัก (hub) + /area · ตำบลอยู่ในหน้าอำเภอแม่ ไม่อยู่ในฟุตเตอร์ (19 ธ.ค. 2569) */}
       <div className="border-t border-slate-200">
-        <div className="wrap py-12">
+        <div className="wrap py-10">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="text-sm font-bold tracking-wide text-ink uppercase">ช่างแอร์ในพื้นที่ให้บริการ</h2>
             <Link href="/area" className="text-sm font-semibold text-brand-700 hover:underline">
               ตรวจสอบเขตบริการทั้งหมด →
             </Link>
           </div>
-          <div className="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-            {areaGroups().map((g) => (
-              <div key={g.name}>
-                <h3 className="text-[15px] font-bold text-ink">
-                  {g.page ? (
-                    <Link href={`/area/${g.page.slug}`} className="hover:text-brand-700 hover:underline">
-                      อ.{g.name}
-                    </Link>
-                  ) : (
-                    <>อ.{g.name}</>
-                  )}
-                </h3>
-                {g.items.length > 0 && (
-                  <ul className="area-chips mt-2.5 flex flex-wrap gap-2">
-                    {g.items.map((a) => (
-                      <li key={a.slug}>
-                        <Link
-                          href={`/area/${a.slug}`}
-                          title={`ช่างแอร์${a.name}`}
-                          className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1 text-[13px] text-ink-soft transition-colors hover:border-brand-300 hover:text-brand-700"
-                        >
-                          {a.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+          <ul className="area-chips mt-5 flex flex-wrap gap-2">
+            {districtHubs().map((g) => (
+              <li key={g.name}>
+                {g.page ? (
+                  <Link
+                    href={`/area/${g.page.slug}`}
+                    className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink-soft transition-colors hover:border-brand-300 hover:text-brand-700"
+                  >
+                    ช่างแอร์{g.name}
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] text-ink-soft">อ.{g.name}</span>
                 )}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
 

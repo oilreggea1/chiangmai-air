@@ -8,9 +8,9 @@ import { share, clipDesc } from "@/lib/seo";
 import { IconPhone, IconLine, IconChevron, IconCheck, IconShield, IconWrench } from "@/components/Icons";
 import { CtaBand, FaqList, Breadcrumbs } from "@/components/Blocks";
 
-const title = `ราคาซ่อมแอร์เชียงใหม่ เติมน้ำยาแอร์ R32 R410A ปอนด์ละ ${p.repair.refrigerantPerLb} ถึงบ้าน`;
+const title = `ราคาซ่อมแอร์เชียงใหม่ ตรวจ ${p.repair.diagnostic}.- หักคืน น้ำยาปอนด์ละ ${p.repair.refrigerantPerLb}.-`;
 const description =
-  `ราคาซ่อมแอร์เชียงใหม่ โทร 065-365-7673 ค่าตรวจเช็ค ${p.repair.diagnostic} บาท หักคืนให้เมื่อตัดสินใจซ่อม เติมน้ำยาแอร์ R32 และ R410A ปอนด์ละ ${p.repair.refrigerantPerLb} บาท ถึงบ้านทุกตำบลในเขตบริการ ${coverage.length} อำเภอ วัดแรงดันให้ดูก่อนเติมทุกครั้ง`;
+  `ตรวจเช็คแอร์ ${p.repair.diagnostic}.- หักคืนเมื่อตกลงซ่อม วัดแรงดันให้ดูก่อน ไม่พร่องไม่เติม ถึงบ้าน ${coverage.length} อำเภอเชียงใหม่ ไม่มีค่าเดินทาง ประกัน 30 วัน โทร ${site.phone}`;
 
 export const metadata: Metadata = {
   title,
