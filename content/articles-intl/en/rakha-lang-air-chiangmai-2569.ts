@@ -7,18 +7,19 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 
 export const article: IntlArticle = {
   slug: "rakha-lang-air-chiangmai-2569",
-  title: "Aircon Cleaning Prices Chiang Mai 2026",
-  h1: "Standard aircon cleaning prices for 2026: typical rates for every type, and how to compare what each quote covers before you decide",
+  title: "Aircon Cleaning Prices Chiang Mai 2027",
+  h1: "Standard aircon cleaning prices for 2027: typical rates for every type, and how to compare what each quote covers before you decide",
   description:
-    "Standard aircon cleaning prices for 2026 for wall-mounted, ceiling-suspended and 4-way cassette units. I set typical Chiang Mai market rates side by side with my own prices, openly, and show you how to check which steps a quote actually includes.",
+    "Updated standard aircon cleaning prices for 2027 in Chiang Mai for wall-mounted, ceiling-suspended and 4-way cassette units. Side-by-side local market rates and my open pricing.",
   category: "Prices and costs",
-  updated: "2026-09-29",
+  updated: "2026-12-25",
   readMins: 9,
   image: { src: "/work/lang-air-khwaen-003.jpg", alt: "Looking up into the air outlet of a ceiling-suspended aircon, with black dust clinging to the grille slats across the whole panel" },
   excerpt:
     `Aircon cleaning in Chiang Mai ranges from 300 up to ${p.wash.premium} THB. I break down what the difference pays for, and which steps each price level covers.`,
   keywords: [
     "aircon cleaning price Chiang Mai",
+    "aircon cleaning cost 2027",
     "aircon cleaning cost 2026",
     "wall-mounted aircon cleaning price",
     "cassette aircon cleaning price",
@@ -38,7 +39,7 @@ export const article: IntlArticle = {
       type: "callout",
       tone: "info",
       title: "The market ranges used for comparison",
-      text: "The market price ranges in this table come from my survey of the prices Chiang Mai shops advertised in 2026.",
+      text: "The market price ranges in this table come from my survey of the prices Chiang Mai shops advertised across 2026–2027.",
     },
 
     { type: "h2", text: "What aircon cleaning costs in Chiang Mai today" },

@@ -7,17 +7,17 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 
 export const article: IntlArticle = {
   slug: "rakha-lang-air-chiangmai-2569",
-  title: "2026年清迈空调清洗标准价格：各类机型参考价一览",
-  h1: "2026年空调清洗标准价格：各类机型参考价，以及拍板前如何比较服务范围",
+  title: "2027年清迈空调清洗标准价格：各类机型参考价一览",
+  h1: "2027年清迈空调清洗标准价格：各类机型参考价，以及拍板前如何比较服务范围",
   description:
-    "2026年壁挂式、吊顶式和四面出风嵌入式空调的清洗标准价格。我把清迈市场常见价格和我自己的收费公开放在一起对比，并告诉您如何核实报价具体包含哪些步骤。",
+    "2027年清迈壁挂式、吊顶式和四面出风嵌入式空调的清洗标准价格。把清迈市场常见价格和我自己的收费公开放在一起对比，并告诉您如何核实报价具体包含哪些步骤。",
   category: "价格与费用",
-  updated: "2026-09-29",
+  updated: "2026-12-25",
   readMins: 9,
   image: { src: "/work/lang-air-khwaen-003.jpg", alt: "仰拍吊顶式空调出风口，整片格栅叶片上都附着黑色积尘" },
   excerpt:
     `清迈的空调清洗价格从 300 泰铢到 ${p.wash.premium} 泰铢不等。我逐项说明差价花在哪里，以及每个价位包含哪些步骤。`,
-  keywords: ["清迈空调清洗价格", "2026空调清洗多少钱", "壁挂空调清洗费用", "吊顶空调清洗价格", "嵌入式空调清洗价格"],
+  keywords: ["清迈空调清洗价格", "2027空调清洗多少钱", "2026空调清洗多少钱", "壁挂空调清洗费用", "吊顶空调清洗价格", "嵌入式空调清洗价格"],
   relatedService: "lang-air-khwaen-cassette",
   relatedPrice: { href: "/zh/pricing", label: "查看空调清洗完整价目表" },
   relatedCases: ["mueang-four-units-wash-2569-06", "san-kamphaeng-midea-multi-wash-2569-06"],
@@ -32,7 +32,7 @@ export const article: IntlArticle = {
       type: "callout",
       tone: "info",
       title: "用于对比的市场价区间",
-      text: "表中的市场价区间来自我对 2026 年清迈店家公布价格的调查。",
+      text: "表中的市场价区间来自我对 2026–2027 年清迈店家公布价格的调查。",
     },
 
     { type: "h2", text: "目前清迈洗空调的价格区间" },
