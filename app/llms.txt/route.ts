@@ -59,6 +59,7 @@ function body() {
 
 - [English home](${U}/en): services, prices and how to book in English
 - [Prices in English](${U}/en/pricing)
+- [AC repair in Chiang Mai](${U}/en/repair): diagnostic fee, R32/R410A refrigerant pricing, 30-day warranty
 - [Installation and relocation](${U}/en/installation): units bought online welcome, warranty terms
 - [Washing machine drum clean](${U}/en/washing-machine)
 - [About Arm and the company](${U}/en/about): registered company details, who does the work
