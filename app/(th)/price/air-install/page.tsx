@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { p, btu, coverage } from "@/lib/site";
+import { site, p, btu, coverage } from "@/lib/site";
 import { marketPrices } from "@/lib/market-prices";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
 import { share, clipDesc } from "@/lib/seo";
@@ -16,18 +16,43 @@ import { MarketPrices } from "@/components/MarketPrices";
  */
 const fmt = (n: number) => n.toLocaleString("en-US");
 const all = marketPrices.flatMap((b) => b.units);
-const minPrice = fmt(Math.min(...all.map((u) => u.price)));
+const minPriceNum = Math.min(...all.map((u) => u.price));
+const maxPriceNum = Math.max(...all.map((u) => u.price));
+const minPrice = fmt(minPriceNum);
 const brandCount = new Set(all.map((u) => u.brand)).size;
 
-const title = `ราคาแอร์พร้อมติดตั้ง เชียงใหม่ อินเวอร์เตอร์ เริ่ม ${minPrice} บาท`;
-const description = `ราคาแอร์ติดผนังอินเวอร์เตอร์พร้อมติดตั้งในเชียงใหม่ ${all.length} รุ่น ${brandCount} ยี่ห้อ เริ่ม ${minPrice} บาท รวมขาแขวน ท่อไม่เกิน 4 เมตร รางครอบ แวคคั่มครบขั้นตอน งานติดตั้งรับประกัน 1 ปี สั่งรุ่นที่ต้องการทาง LINE ได้ทันที`;
+const title = `ราคาแอร์พร้อมติดตั้ง เชียงใหม่ อินเวอร์เตอร์ เริ่ม ${minPrice} บาท – ${site.name}`;
+const description = `ราคาแอร์ติดผนังอินเวอร์เตอร์พร้อมติดตั้งเชียงใหม่ โดย${site.name} ${all.length} รุ่น ${brandCount} ยี่ห้อ เริ่ม ${minPrice} บาท รวมขาแขวน ท่อไม่เกิน 4 เมตร รางครอบ แวคคั่มครบขั้นตอน งานติดตั้งแอร์เชียงใหม่รับประกัน 1 ปี`;
+
+const airInstallOfferSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "ราคาแอร์พร้อมติดตั้ง เชียงใหม่",
+  serviceType: "จำหน่ายและติดตั้งแอร์เชียงใหม่",
+  provider: {
+    "@type": "HVACBusiness",
+    name: site.name,
+    alternateName: "Pro Fresh Care",
+    url: site.url,
+    telephone: site.phoneRaw,
+  },
+  areaServed: coverage.map((c) => ({ "@type": "AdministrativeArea", name: c.amphoe })),
+  offers: {
+    "@type": "AggregateOffer",
+    priceCurrency: "THB",
+    lowPrice: minPriceNum,
+    highPrice: maxPriceNum,
+    offerCount: all.length,
+    url: `${site.url}/price/air-install`,
+  },
+};
 
 export const metadata: Metadata = {
   title,
   description: clipDesc(description),
   keywords: [
-    "ราคาแอร์พร้อมติดตั้ง เชียงใหม่", "แอร์พร้อมติดตั้ง เชียงใหม่", "ร้านแอร์ เชียงใหม่",
-    "แอร์เชียงใหม่", "ซื้อแอร์ เชียงใหม่", "แอร์อินเวอร์เตอร์ ราคา",
+    "ราคาแอร์พร้อมติดตั้ง เชียงใหม่", "แอร์พร้อมติดตั้ง เชียงใหม่", "ติดตั้งแอร์เชียงใหม่",
+    "ร้านแอร์ เชียงใหม่", "แอร์เชียงใหม่", "ซื้อแอร์ เชียงใหม่", "แอร์อินเวอร์เตอร์ ราคา",
   ],
   alternates: { canonical: "/price/air-install" },
   ...share({ title, description: clipDesc(description), path: "/price/air-install" }),
@@ -79,6 +104,7 @@ export default function AirInstallPricePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(trail))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(faqs))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(airInstallOfferSchema)} />
 
       <div className="bg-gradient-to-b from-brand-50 to-white">
         <Breadcrumbs trail={trail} />
@@ -92,7 +118,7 @@ export default function AirInstallPricePage() {
           </h1>
           <p className="lead mt-5">
             แอร์ติดผนังอินเวอร์เตอร์ {all.length} รุ่น {brandCount} ยี่ห้อ ขนาด 9,000–24,000 BTU เริ่ม {minPrice} บาท
-            ราคารวมตัวเครื่องและงานติดตั้งมาตรฐาน ติดตั้งถึงบ้านใน
+            โดย{site.name} ราคารวมตัวเครื่องและงานติดตั้งแอร์เชียงใหม่มาตรฐานถึงบ้านใน
             <Link href="/area" className="underline underline-offset-2">เขตบริการ {coverage.length} อำเภอ</Link>
           </p>
         </section>
