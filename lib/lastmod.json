@@ -54,7 +54,7 @@
     "app/(th)/price/repair/page.tsx": "2026-12-19",
     "app/(th)/price/washing-machine/page.tsx": "2026-12-19",
     "app/(th)/repair/[slug]/page.tsx": "2026-09-29",
-    "app/(th)/service/[slug]/page.tsx": "2026-12-19",
+    "app/(th)/service/[slug]/page.tsx": "2026-12-25",
     "app/(th)/videos/page.tsx": "2026-09-24",
     "app/(zh)/layout.tsx": "2026-07-31",
     "app/(zh)/zh/about/page.tsx": "2026-09-29",

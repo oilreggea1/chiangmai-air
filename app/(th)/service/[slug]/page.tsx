@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { site, services, areas, heroPhotos, servicePhotos, caseStudies, p, btu, coverage, coverageTotal, areaForTambon } from "@/lib/site";
+import { site, services, areas, reviews, heroPhotos, servicePhotos, caseStudies, p, btu, coverage, coverageTotal, areaForTambon } from "@/lib/site";
 import { articles } from "@/content/articles";
 import { repairGuides } from "@/lib/repair-guides";
 import { serviceSchema, faqSchema, breadcrumbSchema, howToSchema, videoSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { serviceIcons, IconPhone, IconLine, IconChevron, IconPin, IconCheck } from "@/components/Icons";
-import { CtaBand, FaqList, Breadcrumbs, CheckList, Steps, CaseStudies } from "@/components/Blocks";
+import { CtaBand, FaqList, Breadcrumbs, CheckList, Steps, CaseStudies, ReviewCard } from "@/components/Blocks";
 import { reels } from "@/components/ReelsShowcase";
 import { ReelCard } from "@/components/ReelCard";
 import { lastmodIso, thaiDate, SRC } from "@/lib/lastmod";
@@ -1000,6 +1000,22 @@ export default async function ServicePage({ params }: Props) {
                     <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {reviews.length > 0 && (
+        <section className="section bg-sand">
+          <div className="wrap max-w-4xl">
+            <h2 className="h2">ความเห็นจากลูกค้าจริงในเชียงใหม่</h2>
+            <p className="lead mt-3">
+              เสียงตอบรับจากลูกค้าที่เรียกใช้บริการกับ{site.name} ({site.leadTech})
+            </p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {reviews.map((r) => (
+                <ReviewCard key={r.name} {...r} />
               ))}
             </div>
           </div>

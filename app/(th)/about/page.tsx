@@ -146,6 +146,40 @@ export default function AboutPage() {
               ทั้งสองข้อนี้คือมาตรฐานที่ผมรักษาไว้ในทุกงาน ไม่ว่าจะเป็นงานขนาดใดก็ตาม
             </p>
           </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            {[
+              {
+                src: "/work/chang-arm-lang-air-01.jpg",
+                alt: "ช่างอาร์มลงมือล้างแอร์ถึงบ้านลูกค้าในเชียงใหม่พร้อมถุงครอบกันน้ำ",
+                cap: "ล้างแอร์เองทุกงาน พร้อมถุงครอบกันน้ำ",
+              },
+              {
+                src: "/work/chang-arm-tid-tang-rang-01.jpg",
+                alt: "ช่างอาร์มเก็บงานรางครอบท่อและติดตั้งแอร์หน้างานจริงในเชียงใหม่",
+                cap: "ติดตั้งแอร์และเก็บงานรางครอบท่อ",
+              },
+              {
+                src: "/work/ac-case-mueang-sharp-gauge-check-wash-2569-05-01.jpg",
+                alt: "การตรวจวัดแรงดันน้ำยาแอร์ด้วยเกจวัดจริงที่หน้างานในเชียงใหม่",
+                cap: "ต่อเกจวัดแรงดันจริงก่อนแจ้งราคา",
+              },
+            ].map((photo) => (
+              <figure key={photo.src} className="card overflow-hidden">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={600}
+                  height={450}
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  className="h-44 w-full object-cover"
+                />
+                <figcaption className="px-4 py-3 text-xs leading-6 text-ink-soft">
+                  {photo.cap}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
