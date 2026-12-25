@@ -18,6 +18,7 @@ function IntlFooter({ lang, year }: { lang: "en" | "zh-CN"; year: number }) {
     ? [
         { href: "/en", label: "Home" },
         { href: "/en/pricing", label: "Full price list" },
+        { href: "/en/cleaning", label: "Aircon cleaning" },
         { href: "/en/repair", label: "Air conditioner repair" },
         { href: "/en/installation", label: "Installation and relocation" },
         { href: "/en/washing-machine", label: "Washing machine deep clean" },

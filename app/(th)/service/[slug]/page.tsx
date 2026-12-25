@@ -149,7 +149,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = services.find((x) => x.slug === slug);
   if (!s) return {};
   // หน้าบริการที่มีฉบับอังกฤษ (24 ก.ย. 2569) ประกาศ hreflang คู่กัน ที่เหลือมีแค่ไทย
-  const enPath: Record<string, string> = { "tid-tang-air": "/en/installation", "lang-washing-machine": "/en/washing-machine", "som-air": "/en/repair" };
+  const enPath: Record<string, string> = { "lang-air": "/en/cleaning", "tid-tang-air": "/en/installation", "lang-washing-machine": "/en/washing-machine", "som-air": "/en/repair" };
   const zhPath: Record<string, string> = { "tid-tang-air": "/zh/installation", "lang-washing-machine": "/zh/washing-machine", "som-air": "/zh/repair" };
   const en = enPath[s.slug];
   const zh = zhPath[s.slug];

@@ -34,7 +34,7 @@ const T = {
     stepsH: "What I did", resultH: "Result",
     relatedH: "Similar cases", allCases: "See all case reports",
     ctaH: "Have a similar problem?", cta: "Send a photo, the model and your area on LINE and I will give you a price before we book.", line: "Message me on LINE",
-    svcPage: { "lang-air": "/en/pricing", "som-air": "/en/repair", "tid-tang-air": "/en/installation", "yai-air": "/en/installation", "lang-washing-machine": "/en/washing-machine", "lang-air-khwaen-cassette": "/en/pricing" } as Record<string, string>,
+    svcPage: { "lang-air": "/en/cleaning", "som-air": "/en/repair", "tid-tang-air": "/en/installation", "yai-air": "/en/installation", "lang-washing-machine": "/en/washing-machine", "lang-air-khwaen-cassette": "/en/pricing" } as Record<string, string>,
     svcLink: "About this service",
     thai: "อ่านรายงานนี้เป็นภาษาไทย",
   },

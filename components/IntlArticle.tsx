@@ -28,7 +28,7 @@ const T = {
     by: "Written by", read: (n: number) => `${n} min read`, updated: "Updated",
     faq: "Frequently asked questions", more: "More guides", intent: "Want a technician to check this?",
     line: "Send a photo or clip on LINE", locale: "en_US", inLang: "en",
-    svc: { "som-air": ["/en/repair", "AC repair in Chiang Mai"], "lang-air": ["/en/pricing", "Aircon cleaning prices"], "lang-air-khwaen-cassette": ["/en/pricing", "Cassette and suspended aircon cleaning prices"], "lang-washing-machine": ["/en/washing-machine", "Washing machine cleaning"], "tid-tang-air": ["/en/installation", "Aircon installation"], "yai-air": ["/en/installation", "Installation and relocation"] } as Record<string, [string, string]>,
+    svc: { "som-air": ["/en/repair", "AC repair in Chiang Mai"], "lang-air": ["/en/cleaning", "Aircon cleaning in Chiang Mai"], "lang-air-khwaen-cassette": ["/en/pricing", "Cassette and suspended aircon cleaning prices"], "lang-washing-machine": ["/en/washing-machine", "Washing machine cleaning"], "tid-tang-air": ["/en/installation", "Aircon installation"], "yai-air": ["/en/installation", "Installation and relocation"] } as Record<string, [string, string]>,
     areaBase: "/en/areas", caseBase: "/en/case-study",
     areasH: "Service areas covered",
     areasLead: "Same published prices across these areas in Chiang Mai, with no travel fee.",

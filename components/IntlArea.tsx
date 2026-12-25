@@ -106,6 +106,7 @@ const T = {
     base_: "I am based in San Kamphaeng", baseHome: "which is in this same district, so I can reach jobs here fastest.", baseAway: (f: string) => `and work in ${f} regularly.`, landmarks: "Landmarks in this area:",
     priceH: (n: string) => `Prices in ${n}`, priceLead: "The same price in every area I cover, with no travel fee.", allPrices: "See all prices and conditions",
     svcLinks: [
+      { href: "/en/cleaning", label: "Aircon cleaning details" },
       { href: "/en/repair", label: "AC repair details" },
       { href: "/en/installation", label: "Installation & relocation" },
       { href: "/en/washing-machine", label: "Washing machine & combo" },

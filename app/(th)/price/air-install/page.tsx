@@ -21,7 +21,7 @@ const maxPriceNum = Math.max(...all.map((u) => u.price));
 const minPrice = fmt(minPriceNum);
 const brandCount = new Set(all.map((u) => u.brand)).size;
 
-const title = `ราคาแอร์พร้อมติดตั้ง เชียงใหม่ อินเวอร์เตอร์ เริ่ม ${minPrice} บาท – ${site.name}`;
+const title = `ราคาแอร์พร้อมติดตั้ง เชียงใหม่ เริ่ม ${minPrice} บาท – ${site.name}`;
 const description = `ราคาแอร์ติดผนังอินเวอร์เตอร์พร้อมติดตั้งเชียงใหม่ โดย${site.name} ${all.length} รุ่น ${brandCount} ยี่ห้อ เริ่ม ${minPrice} บาท รวมขาแขวน ท่อไม่เกิน 4 เมตร รางครอบ แวคคั่มครบขั้นตอน งานติดตั้งแอร์เชียงใหม่รับประกัน 1 ปี`;
 
 const airInstallOfferSchema = {

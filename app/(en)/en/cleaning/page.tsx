@@ -22,13 +22,13 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/en/cleaning",
-    languages: { "th-TH": "/service/lang-air", "en-US": "/en/cleaning", "zh-CN": "/zh", "x-default": "/service/lang-air" },
+    languages: { "th-TH": "/service/lang-air", "en-US": "/en/cleaning", "x-default": "/service/lang-air" },
   },
   ...share({ title, description, path: "/en/cleaning", locale: "en_US", image: heroPhotos.en }),
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "Home", path: "/" },
   { name: "English", path: "/en" },
   { name: "Aircon Cleaning", path: "/en/cleaning" },
 ];

@@ -140,6 +140,7 @@ const intlNav: Record<
     // ทุกขนาดจอ แถบเคยล้นจอตั้งแต่ก่อนมีปุ่มภาษา จึงใช้ปุ่มเมนูทุกขนาดจอสำหรับหน้าอังกฤษ (จีนป้ายสั้น วางแถวเดียวได้ตั้งแต่ xl)
     links: [
       { href: "/en/pricing", label: "Prices" },
+      { href: "/en/cleaning", label: "Aircon cleaning" },
       { href: "/en/repair", label: "Repair" },
       { href: "/en/installation", label: "Installation" },
       { href: "/en/washing-machine", label: "Washing machines" },
