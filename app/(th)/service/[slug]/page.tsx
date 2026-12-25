@@ -191,8 +191,9 @@ export default async function ServicePage({ params }: Props) {
     };
   const Icon = serviceIcons[s.icon as keyof typeof serviceIcons];
   const isWashingMachine = s.slug === "lang-washing-machine";
-  const bookingLineUrl = isWashingMachine ? site.lineUrl2 : site.lineUrl;
-  const bookingLineId = isWashingMachine ? site.lineId2 : site.lineId;
+  const isWasherService = s.slug.startsWith("lang-washing-machine");
+  const bookingLineUrl = isWasherService ? site.lineUrl2 : site.lineUrl;
+  const bookingLineId = isWasherService ? site.lineId2 : site.lineId;
   const trail = [
     { name: "หน้าแรก", path: "/" },
     { name: `${s.name}เชียงใหม่`, path: `/service/${s.slug}` },
@@ -291,87 +292,6 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </section>
       </div>
-
-      {s.slug === "lang-air" && (
-        <section className="section bg-brand-50/70">
-          <div className="wrap max-w-4xl">
-            {/* ส่วน "ล้างแอร์ใกล้บ้านคุณ" (25 พ.ย. 2569)
-                GSC: คำกลุ่ม "ล้างแอร์ใกล้ฉัน" อันดับตก 4.6 → 9.5 ตั้งแต่ 6 พ.ย. และทั้งกลุ่มไปลงหน้าแรกหน้าเดียว
-                หน้านี้ไม่ติดคำกลุ่มนี้เลย จึงสรุป ร้าน·พื้นที่·ราคา·เวลา·ติดต่อ และลิงก์ทุกตำบลไว้ในหน้าล้างแอร์โดยตรง
-                ทุกค่าดึงจาก p / coverage / site ห้ามพิมพ์ตัวเลขหรือชื่ออำเภอเอง และห้ามแสดงระยะทาง */}
-            <h2 className="h2">ล้างแอร์ใกล้บ้านคุณในเชียงใหม่ ช่างเข้าล้างถึงบ้าน</h2>
-            <p className="lead mt-4">
-              หากคุณกำลังหาร้านล้างแอร์ใกล้บ้าน ตรวจสอบชื่อตำบลของคุณในรายการด้านล่างได้เลย
-              ทุกตำบลในรายการคิดราคาเดียวกันและไม่มีค่าเดินทาง ส่งตำแหน่งมาทาง LINE แล้วผมแจ้งวันและเวลาที่ว่างให้ทราบ
-            </p>
-            <dl className="card mt-7 divide-y divide-slate-100 text-[15px]">
-              {([
-                ["ร้าน", `${site.name} (${site.legalName}) ช่างเข้าล้างถึงบ้าน`],
-                ["พื้นที่", `${coverage.length} อำเภอ ${coverageTotal} ตำบล: ${[...coverage].sort((a, b) => Number("all" in b) - Number("all" in a)).map((c) => c.amphoe).join(" ")} ไม่คิดค่าเดินทาง`],
-                ["ราคา", `ล้างมาตรฐาน ${p.wash.std} บาท · 3 เครื่องขึ้นไป เครื่องละ ${p.wash.stdBulk} บาท · ถอดล้างทุกชิ้น ${p.wash.premium} บาท`],
-                ["เวลาทำการ", `${site.daysLabel} ${site.hours} · ${site.sundayShort}`],
-                ["ติดต่อ", `โทร ${site.phone} · LINE ${site.lineId}`],
-              ] as [string, string][]).map(([k, v]) => (
-                <div key={k} className="grid gap-1 px-4 py-3 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
-                  <dt className="font-bold text-ink">{k}</dt>
-                  <dd className="leading-7 text-ink-soft">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <h3 className="mt-10 text-lg font-bold">ตำบลที่ผมรับล้างแอร์ถึงบ้าน</h3>
-            <div className="mt-4 space-y-5">
-              {[...coverage].sort((a, b) => Number("all" in b) - Number("all" in a)).map((c) => (
-                <div key={c.amphoe}>
-                  <p className="text-sm font-bold text-ink">ล้างแอร์{c.amphoe.replace("อ.", "")}</p>
-                  <ul className="mt-2 flex flex-wrap gap-2">
-                    {c.tambons.map((t) => {
-                      const page = areaForTambon(t, c.amphoe);
-                      const cls = "inline-block rounded-full border border-brand-100 bg-white px-3 py-1 text-sm font-medium text-brand-800";
-                      return (
-                        <li key={t}>
-                          {page ? (
-                            <Link href={`/area/${page.slug}`} className={`${cls} hover:border-brand-300 hover:bg-brand-100`}>{t}</Link>
-                          ) : (
-                            <span className={cls}>{t}</span>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <a
-              href={site.lineUrl}
-              target="_blank"
-              rel="noopener"
-              className="btn-line mt-7 px-6 py-3.5"
-              data-cta="near-me-line"
-            >
-              <IconLine className="h-5 w-5" />
-              ส่งตำแหน่งทาง LINE {site.lineId}
-            </a>
-
-            {/* ทางแยกตามประเภทที่พัก (29 ก.ย. 2569) GSC ชี้ว่าคำ "ล้างแอร์คอนโด" ไปติดที่หน้าแรกแทนหน้าคอนโด
-                เพราะหน้าคอนโดแทบไม่มีลิงก์ภายในชี้เข้า จึงต้องลิงก์จากหน้าแม่ของกลุ่มคำล้างแอร์ */}
-            <h3 className="mt-10 text-lg font-bold">ล้างแอร์ตามประเภทที่พัก</h3>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                { href: "/customer/condo", t: "ล้างแอร์คอนโดเชียงใหม่", d: "ห้องไม่มีระเบียงก็ล้างได้ ประสานนิติบุคคลให้" },
-                { href: "/customer/ho-phak", t: "ล้างแอร์หอพักและห้องเช่า", d: "ล้างทั้งตึก แบ่งทำเป็นชั้นตามที่ผู้เช่าสะดวก" },
-                { href: "/customer/ran-ahan", t: "ล้างแอร์ร้านอาหารและคาเฟ่", d: "นัดก่อนเปิดร้านหรือหลังปิดร้านได้" },
-                { href: "/customer/office", t: "ล้างแอร์สำนักงาน", d: "ออกใบกำกับภาษีเต็มรูปในนามบริษัท" },
-                { href: "/service/lang-air-khwaen-cassette", t: "ล้างแอร์แขวนและ 4 ทิศทาง", d: `แขวนเริ่ม ${p.wash.suspended} บาท ทำทุกขั้นตอนอย่างละเอียด` },
-              ].map((x) => (
-                <Link key={x.href} href={x.href} className="card group flex flex-col p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift" data-cta={`lang-air-seg-${x.href.split("/").pop()}`}>
-                  <span className="font-bold group-hover:text-brand-700">{x.t}</span>
-                  <span className="mt-1.5 text-sm leading-6 text-ink-soft">{x.d}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* หน้าแม่ล้างเครื่องซักผ้า: แยกทางไปหน้าลูกตามชนิดเครื่อง
           วางไว้ต้นหน้าเพราะสิ่งแรกที่ลูกค้ารู้คือเครื่องที่บ้านเป็นฝาบนหรือฝาหน้า
@@ -549,8 +469,12 @@ export default async function ServicePage({ params }: Props) {
               </span>
               <span className="text-base text-ink-soft">บาท เริ่มต้น</span>
             </p>
-            <Link href="/price" className="btn-ghost mt-6 w-full" data-cta="service-price">
-              ดูตารางราคาละเอียดทุกรายการ
+            <Link
+              href={s.slug === "som-air" ? "/price/repair" : "/price"}
+              className="btn-ghost mt-6 w-full"
+              data-cta="service-price"
+            >
+              {s.slug === "som-air" ? "ดูราคาซ่อมแอร์แยกตามอาการ" : "ดูตารางราคาละเอียดทุกรายการ"}
               <IconChevron className="h-4 w-4" />
             </Link>
           </div>
@@ -836,6 +760,87 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {s.slug === "lang-air" && (
+        <section className="section bg-brand-50/70">
+          <div className="wrap max-w-4xl">
+            {/* ส่วน "ล้างแอร์ใกล้บ้านคุณ" (25 พ.ย. 2569) — วางหลังราคา/แพ็กเกจและขั้นตอนเพื่อให้คนเปิดมือถือเห็นราคาก่อน
+                GSC: คำกลุ่ม "ล้างแอร์ใกล้ฉัน" อันดับตก 4.6 → 9.5 ตั้งแต่ 6 พ.ย. และทั้งกลุ่มไปลงหน้าแรกหน้าเดียว
+                หน้านี้ไม่ติดคำกลุ่มนี้เลย จึงสรุป ร้าน·พื้นที่·ราคา·เวลา·ติดต่อ และลิงก์ทุกตำบลไว้ในหน้าล้างแอร์โดยตรง
+                ทุกค่าดึงจาก p / coverage / site ห้ามพิมพ์ตัวเลขหรือชื่ออำเภอเอง และห้ามแสดงระยะทาง */}
+            <h2 className="h2">ล้างแอร์ใกล้บ้านคุณในเชียงใหม่ ช่างเข้าล้างถึงบ้าน</h2>
+            <p className="lead mt-4">
+              หากคุณกำลังหาร้านล้างแอร์ใกล้บ้าน ตรวจสอบชื่อตำบลของคุณในรายการด้านล่างได้เลย
+              ทุกตำบลในรายการคิดราคาเดียวกันและไม่มีค่าเดินทาง ส่งตำแหน่งมาทาง LINE แล้วผมแจ้งวันและเวลาที่ว่างให้ทราบ
+            </p>
+            <dl className="card mt-7 divide-y divide-slate-100 text-[15px]">
+              {([
+                ["ร้าน", `${site.name} (${site.legalName}) ช่างเข้าล้างถึงบ้าน`],
+                ["พื้นที่", `${coverage.length} อำเภอ ${coverageTotal} ตำบล: ${[...coverage].sort((a, b) => Number("all" in b) - Number("all" in a)).map((c) => c.amphoe).join(" ")} ไม่คิดค่าเดินทาง`],
+                ["ราคา", `ล้างมาตรฐาน ${p.wash.std} บาท · 3 เครื่องขึ้นไป เครื่องละ ${p.wash.stdBulk} บาท · ถอดล้างทุกชิ้น ${p.wash.premium} บาท`],
+                ["เวลาทำการ", `${site.daysLabel} ${site.hours} · ${site.sundayShort}`],
+                ["ติดต่อ", `โทร ${site.phone} · LINE ${site.lineId}`],
+              ] as [string, string][]).map(([k, v]) => (
+                <div key={k} className="grid gap-1 px-4 py-3 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+                  <dt className="font-bold text-ink">{k}</dt>
+                  <dd className="leading-7 text-ink-soft">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <h3 className="mt-10 text-lg font-bold">ตำบลที่ผมรับล้างแอร์ถึงบ้าน</h3>
+            <div className="mt-4 space-y-5">
+              {[...coverage].sort((a, b) => Number("all" in b) - Number("all" in a)).map((c) => (
+                <div key={c.amphoe}>
+                  <p className="text-sm font-bold text-ink">ล้างแอร์{c.amphoe.replace("อ.", "")}</p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {c.tambons.map((t) => {
+                      const page = areaForTambon(t, c.amphoe);
+                      const cls = "inline-block rounded-full border border-brand-100 bg-white px-3 py-1 text-sm font-medium text-brand-800";
+                      return (
+                        <li key={t}>
+                          {page ? (
+                            <Link href={`/area/${page.slug}`} className={`${cls} hover:border-brand-300 hover:bg-brand-100`}>{t}</Link>
+                          ) : (
+                            <span className={cls}>{t}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <a
+              href={site.lineUrl}
+              target="_blank"
+              rel="noopener"
+              className="btn-line mt-7 px-6 py-3.5"
+              data-cta="near-me-line"
+            >
+              <IconLine className="h-5 w-5" />
+              ส่งตำแหน่งทาง LINE {site.lineId}
+            </a>
+
+            {/* ทางแยกตามประเภทที่พัก (29 ก.ย. 2569) GSC ชี้ว่าคำ "ล้างแอร์คอนโด" ไปติดที่หน้าแรกแทนหน้าคอนโด
+                เพราะหน้าคอนโดแทบไม่มีลิงก์ภายในชี้เข้า จึงต้องลิงก์จากหน้าแม่ของกลุ่มคำล้างแอร์ */}
+            <h3 className="mt-10 text-lg font-bold">ล้างแอร์ตามประเภทที่พัก</h3>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { href: "/customer/condo", t: "ล้างแอร์คอนโดเชียงใหม่", d: "ห้องไม่มีระเบียงก็ล้างได้ ประสานนิติบุคคลให้" },
+                { href: "/customer/ho-phak", t: "ล้างแอร์หอพักและห้องเช่า", d: "ล้างทั้งตึก แบ่งทำเป็นชั้นตามที่ผู้เช่าสะดวก" },
+                { href: "/customer/ran-ahan", t: "ล้างแอร์ร้านอาหารและคาเฟ่", d: "นัดก่อนเปิดร้านหรือหลังปิดร้านได้" },
+                { href: "/customer/office", t: "ล้างแอร์สำนักงาน", d: "ออกใบกำกับภาษีเต็มรูปในนามบริษัท" },
+                { href: "/service/lang-air-khwaen-cassette", t: "ล้างแอร์แขวนและ 4 ทิศทาง", d: `แขวนเริ่ม ${p.wash.suspended} บาท ทำทุกขั้นตอนอย่างละเอียด` },
+              ].map((x) => (
+                <Link key={x.href} href={x.href} className="card group flex flex-col p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift" data-cta={`lang-air-seg-${x.href.split("/").pop()}`}>
+                  <span className="font-bold group-hover:text-brand-700">{x.t}</span>
+                  <span className="mt-1.5 text-sm leading-6 text-ink-soft">{x.d}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* รายงานงานจริงจากโพสต์เพจ (24 ก.ย. 2569) ทุกบริการที่มีเคสวันจริง เรียงวันที่ใหม่สุดก่อน
           แต่ละเคส = หนึ่งโพสต์ = เครื่องเดียวกันตลอด มีวันที่และพื้นที่จริงจากโพสต์ */}

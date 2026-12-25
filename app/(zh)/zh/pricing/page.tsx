@@ -6,7 +6,7 @@ import { clipDesc, share } from "@/lib/seo";
 import { PriceCalculator } from "@/components/PriceCalculator";
 import { calcRows } from "@/lib/calc-rows";
 import { PaymentBox } from "@/components/PaymentBox";
-import { IconPhone, IconLine, IconCheck, IconChevron } from "@/components/Icons";
+import { IconPhone, IconLine, IconCheck, IconChevron, IconClock, IconShield } from "@/components/Icons";
 
 const title = "清迈空调清洗价格表 | Pro Fresh Care";
 const description = clipDesc(
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "首页", path: "/" },
   { name: "中文", path: "/zh" },
   { name: "价格", path: "/zh/pricing" },
 ];
@@ -168,6 +168,33 @@ export default function ZhPricingPage() {
               ดูราคาภาษาไทย
               <IconChevron className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section pt-0" lang="zh-CN">
+        <div className="wrap">
+          <div className="relative overflow-hidden rounded-3xl band-dark px-6 py-14 text-center sm:px-12">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">立即获取报价</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-8 text-brand-100">
+              把机器台数、大概匹数和清迈所在区域发到 LINE 给我，开工前我会把总价和可上门时间报给您确认。
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href={site.lineUrl} target="_blank" rel="noopener" data-cta="zh-price-band-line" className="btn-line px-7 py-4 text-lg">
+                <IconLine className="h-5 w-5" />
+                LINE {site.lineId}
+              </a>
+              <a href={`tel:${site.phoneTel}`} data-cta="zh-price-band-call" className="btn-call px-7 py-4 text-lg">
+                <IconPhone className="h-5 w-5" />
+                {site.phone}
+              </a>
+            </div>
+            <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 text-sm text-brand-200">
+              <IconClock className="h-4 w-4" />
+              周一至周六 8:00–18:00，其他时间可预约，另收附加费
+              <IconShield className="ml-2 h-4 w-4" />
+              可开具增值税发票
+            </p>
           </div>
         </div>
       </section>

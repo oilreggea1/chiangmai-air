@@ -16,6 +16,7 @@ export function CtaBand({
   lineUrl?: string;
   lineId?: string;
 }) {
+  const isWasher = lineId === site.lineId2 || lineUrl === site.lineUrl2;
   return (
     <section className="section">
       <div className="wrap">
@@ -52,6 +53,7 @@ export function CtaBand({
               {[
                 `ไม่มีค่าเดินทาง ${coverage.length} อำเภอ`,
                 "แจ้งราคาก่อนเริ่มงาน",
+                "ชำระหลังงานเสร็จ ไม่มีมัดจำ",
                 "รับประกันงาน 30 วัน – 1 ปี",
                 ...(site.taxInvoice ? ["ออกใบกำกับภาษีในนามบริษัทได้"] : []),
               ].map((badge) => (
@@ -64,7 +66,7 @@ export function CtaBand({
             <p className="mt-4 text-sm text-brand-200">
               {site.daysLabel} {site.hours} · {site.sundayShort}
             </p>
-            <SlotBookingLinks />
+            <SlotBookingLinks washer={isWasher} />
           </div>
         </div>
       </div>

@@ -7,6 +7,7 @@ import { clipDesc, share } from "@/lib/seo";
 import { areaText } from "@/content/areas-intl";
 import { IconPhone, IconLine, IconCheck, IconChevron, IconWrench, IconShield, IconClock, IconPin } from "@/components/Icons";
 import { RecentJobs } from "@/components/RecentJobs";
+import { PaymentBox } from "@/components/PaymentBox";
 
 /**
  * หน้าซ่อมแอร์ภาษาอังกฤษ (24 ก.ย. 2569)
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "Home", path: "/" },
   { name: "English", path: "/en" },
   { name: "Repair", path: "/en/repair" },
 ];
@@ -236,6 +237,8 @@ export default function EnRepairPage() {
         note="Before and after · report in Thai"
       />
 
+      <PaymentBox lang="en" />
+
       <section className="section bg-sand" lang="en">
         <div className="wrap max-w-3xl">
           <h2 className="h2">Where I work</h2>
@@ -289,6 +292,34 @@ export default function EnRepairPage() {
               Installation and relocation
               <IconChevron className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section pt-0" lang="en">
+        <div className="wrap">
+          <div className="relative overflow-hidden rounded-3xl band-dark px-6 py-14 text-center sm:px-12">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">Need your aircon checked?</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-8 text-brand-100">
+              Send the brand, what the unit is doing, and your area on LINE. Diagnostic is {p.repair.diagnostic} THB
+              and credited if you go ahead with the repair.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href={site.lineUrl} target="_blank" rel="noopener" data-cta="en-repair-band-line" className="btn-line px-7 py-4 text-lg">
+                <IconLine className="h-5 w-5" />
+                LINE {site.lineId}
+              </a>
+              <a href={`tel:${site.phoneTel}`} data-cta="en-repair-band-call" className="btn-call px-7 py-4 text-lg">
+                <IconPhone className="h-5 w-5" />
+                {site.phone}
+              </a>
+            </div>
+            <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 text-sm text-brand-200">
+              <IconClock className="h-4 w-4" />
+              Mon–Sat 8:00–18:00, other times by appointment at an extra charge
+              <IconShield className="ml-2 h-4 w-4" />
+              VAT tax invoice available
+            </p>
           </div>
         </div>
       </section>

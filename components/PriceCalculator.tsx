@@ -42,7 +42,7 @@ const S = {
     noteFixed: "This is what you pay during working hours. I confirm it again before I start.",
     noteRepair: "The repair itself is quoted after diagnosis and before any work, and the diagnostic fee comes off the bill if you go ahead. ",
     noteHours: "Work outside working hours carries an extra charge.", send: "Send this list on LINE to book",
-    sendNote: "The list is sent in Thai so the booking is handled quickly. Add anything else in English below it.",
+    sendNote: "Item names are sent in Thai so the booking is handled quickly. Fill in your date and area in English.",
     listH: "Your list", clear: "Clear all", remove: (l: string) => `Remove ${l}`,
     msgHead: "Booking request and price check", msgSymptom: "Problem noticed:", msgTotal: "Estimate", msgTail: "Preferred date:\nArea / building:",
   },
@@ -56,7 +56,7 @@ const S = {
     noteFixed: "这是工作时间内的实付价格，开工前我会再确认一次。",
     noteRepair: "维修费用在检测后、开修前报价；决定维修的话检测费从账单中扣除。",
     noteHours: "工作时间以外另收附加费。", send: "用 LINE 发送清单预约",
-    sendNote: "清单会以泰文发送，方便尽快安排。其他情况可以在下面用中文补充。",
+    sendNote: "项目名称会以泰文发送，方便尽快安排。日期和地址请直接用中文填写。",
     listH: "已选项目", clear: "全部清除", remove: (l: string) => `删除 ${l}`,
     msgHead: "预约及确认价格", msgSymptom: "故障情况：", msgTotal: "预估", msgTail: "方便的日期：\n地区 / 楼盘：",
   },
@@ -123,9 +123,22 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
   const th = S.th;
   const thTotal = summary.lo === summary.hi ? `${fmt(summary.lo)} ${th.baht}` : `${fmt(summary.lo)}–${fmt(summary.hi)} ${th.baht}`;
   const who = lang === "en" ? " (ลูกค้าจากหน้าภาษาอังกฤษ ตอบเป็นภาษาอังกฤษ)" : lang === "zh-CN" ? " (ลูกค้าจากหน้าภาษาจีน ตอบเป็นภาษาจีน)" : "";
+  const symptomPrompt =
+    lang === "th" ? th.msgSymptom : `${t.msgSymptom.replace(/[:：]\s*$/, "")} (${th.msgSymptom.replace(/:\s*$/, "")}):`;
+  const thTailLines = th.msgTail.split("\n");
+  const tailPrompt =
+    lang === "th"
+      ? th.msgTail
+      : t.msgTail
+          .split("\n")
+          .map((line, i) => {
+            const thLine = thTailLines[i];
+            return thLine ? `${line.replace(/[:：]\s*$/, "")} (${thLine.replace(/:\s*$/, "")}):` : line;
+          })
+          .join("\n");
   const message =
-    `${th.msgHead}${who}\n${summary.lines.join("\n")}${countIn("repair") > 0 ? `\n${th.msgSymptom}` : ""}\n${th.msgTotal} ${summary.from ? th.from : ""}${thTotal}\n` +
-    th.msgTail;
+    `${th.msgHead}${who}\n${summary.lines.join("\n")}${countIn("repair") > 0 ? `\n${symptomPrompt}` : ""}\n${th.msgTotal} ${summary.from ? th.from : ""}${thTotal}\n` +
+    tailPrompt;
 
   return (
     <div className="card p-4 sm:p-7">

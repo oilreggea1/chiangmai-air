@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { bookEveningUrl, bookSundayUrl } from "@/lib/line-book";
+import { bookEveningUrl, bookSundayUrl, bookEveningUrlWasher, bookSundayUrlWasher } from "@/lib/line-book";
 import { IconClock, IconLine } from "./Icons";
 
 /**
@@ -62,11 +62,13 @@ export function SlotBooking({ className = "" }: { className?: string }) {
  * รุ่นบรรทัดเดียวสำหรับวางบนพื้นเข้ม เช่นแถบ CTA ปิดท้ายทุกหน้า
  * ใช้เป็นลิงก์ข้อความ ไม่ใช่ปุ่ม เพื่อไม่ให้แย่งสายตาจากปุ่มโทรกับปุ่ม LINE ด้านบน
  */
-export function SlotBookingLinks() {
+export function SlotBookingLinks({ washer = false }: { washer?: boolean }) {
+  const eveningHref = washer ? bookEveningUrlWasher : bookEveningUrl;
+  const sundayHref = washer ? bookSundayUrlWasher : bookSundayUrl;
   return (
     <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
       <a
-        href={bookEveningUrl}
+        href={eveningHref}
         target="_blank"
         rel="noopener"
         className="inline-flex items-center gap-1.5 font-semibold text-ice underline-offset-4 hover:underline"
@@ -76,7 +78,7 @@ export function SlotBookingLinks() {
         จองคิวเย็นหลังเลิกงาน
       </a>
       <a
-        href={bookSundayUrl}
+        href={sundayHref}
         target="_blank"
         rel="noopener"
         className="inline-flex items-center gap-1.5 font-semibold text-ice underline-offset-4 hover:underline"

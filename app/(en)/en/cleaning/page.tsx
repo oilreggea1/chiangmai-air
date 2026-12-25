@@ -6,6 +6,7 @@ import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { IconPhone, IconLine, IconCheck, IconChevron, IconShield, IconClock, IconPin } from "@/components/Icons";
 import { RecentJobs } from "@/components/RecentJobs";
+import { PaymentBox } from "@/components/PaymentBox";
 
 const title = `Aircon Cleaning in Chiang Mai from ${p.wash.std} THB | Pro Fresh Care`;
 const description = clipDesc(
@@ -245,6 +246,8 @@ export default function EnCleaningPage() {
         </div>
       </section>
 
+      <PaymentBox lang="en" />
+
       <section className="section bg-sand" lang="en">
         <div className="wrap max-w-3xl">
           <h2 className="h2">Frequently asked questions</h2>
@@ -255,6 +258,34 @@ export default function EnCleaningPage() {
                 <p className="mt-3 text-[15px] leading-8 text-ink-soft">{f.a}</p>
               </details>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" lang="en">
+        <div className="wrap">
+          <div className="relative overflow-hidden rounded-3xl band-dark px-6 py-14 text-center sm:px-12">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">Book your aircon clean</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-8 text-brand-100">
+              Send a photo of your units, how many you have, and your area in Chiang Mai. I will confirm
+              the total price and next open slot before anyone comes out.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href={site.lineUrl} target="_blank" rel="noopener" data-cta="en-cleaning-band-line" className="btn-line px-7 py-4 text-lg">
+                <IconLine className="h-5 w-5" />
+                LINE {site.lineId}
+              </a>
+              <a href={`tel:${site.phoneTel}`} data-cta="en-cleaning-band-call" className="btn-call px-7 py-4 text-lg">
+                <IconPhone className="h-5 w-5" />
+                {site.phone}
+              </a>
+            </div>
+            <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 text-sm text-brand-200">
+              <IconClock className="h-4 w-4" />
+              Mon–Sat 8:00–18:00, other times by appointment at an extra charge
+              <IconShield className="ml-2 h-4 w-4" />
+              VAT tax invoice available
+            </p>
           </div>
         </div>
       </section>

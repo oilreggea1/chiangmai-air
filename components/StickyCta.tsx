@@ -12,11 +12,15 @@ export default function StickyCta({ lang = "th" }: { lang?: "th" | "en" | "zh-CN
   const pathname = usePathname();
   // ป้ายปุ่มตามภาษาของหน้า ของเดิมเป็นภาษาไทยทุกภาษา (19 ส.ค. 2569)
   const label = {
-    th: { call: "โทรถามคิว", air: "LINE ประเมินฟรี", washer: "LINE ประเมินฟรี" },
+    th: { call: "โทรถามคิว", air: "LINE ประเมินฟรี", washer: "LINE ล้างถังซักผ้า" },
     en: { call: "Call now", air: "LINE · aircon", washer: "LINE · washer" },
     "zh-CN": { call: "立即致电", air: "LINE 空调", washer: "LINE 洗衣机" },
   }[lang];
-  const isWashingMachine = pathname.includes("/service/lang-washing-machine");
+  const isWashingMachine =
+    pathname.startsWith("/service/lang-washing-machine") ||
+    pathname.startsWith("/price/washing-machine") ||
+    pathname.startsWith("/en/washing-machine") ||
+    pathname.startsWith("/zh/washing-machine");
   const lineUrl = isWashingMachine ? site.lineUrl2 : site.lineUrl;
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white lg:hidden">

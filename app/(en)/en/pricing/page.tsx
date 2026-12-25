@@ -6,7 +6,7 @@ import { clipDesc, share } from "@/lib/seo";
 import { PriceCalculator } from "@/components/PriceCalculator";
 import { calcRows } from "@/lib/calc-rows";
 import { PaymentBox } from "@/components/PaymentBox";
-import { IconPhone, IconLine, IconCheck, IconChevron } from "@/components/Icons";
+import { IconPhone, IconLine, IconCheck, IconChevron, IconClock, IconShield } from "@/components/Icons";
 
 const title = "Aircon Cleaning Prices in Chiang Mai | Pro Fresh Care";
 const description = clipDesc(
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "Home", path: "/" },
   { name: "English", path: "/en" },
   { name: "Prices", path: "/en/pricing" },
 ];
@@ -90,26 +90,34 @@ export default function EnPricingPage() {
 
       <section className="section pt-4" lang="en">
         <div className="wrap max-w-4xl space-y-6">
-          {pricing.map((g) => (
-            <div key={g.group} className="card p-6 sm:p-7">
-              <h2 className="text-lg font-bold sm:text-xl">{g.groupEn}</h2>
-              <ul className="mt-5 divide-y divide-slate-100">
-                {g.items.map((it) => (
-                  <li key={it.label} className="flex items-baseline justify-between gap-4 py-3">
-                    <span className="text-[15px] leading-7 text-ink-soft">{it.labelEn}</span>
-                    <span className="shrink-0 font-bold text-brand-700">{it.priceEn}</span>
-                  </li>
-                ))}
-              </ul>
-              {g.noteEn && <p className="mt-4 text-sm leading-7 text-ink-soft">{g.noteEn}</p>}
-              {"hrefEn" in g && g.hrefEn && (
-                <Link href={g.hrefEn} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
-                  {g.hrefEnLabel}
-                  <IconChevron className="h-4 w-4" />
-                </Link>
-              )}
-            </div>
-          ))}
+          {pricing.map((g) => {
+            const enLink =
+              "hrefEn" in g && g.hrefEn
+                ? { href: g.hrefEn, label: g.hrefEnLabel }
+                : g.href === "/service/lang-air"
+                  ? { href: "/en/cleaning", label: "Aircon cleaning details in English" }
+                  : null;
+            return (
+              <div key={g.group} className="card p-6 sm:p-7">
+                <h2 className="text-lg font-bold sm:text-xl">{g.groupEn}</h2>
+                <ul className="mt-5 divide-y divide-slate-100">
+                  {g.items.map((it) => (
+                    <li key={it.label} className="flex items-baseline justify-between gap-4 py-3">
+                      <span className="text-[15px] leading-7 text-ink-soft">{it.labelEn}</span>
+                      <span className="shrink-0 font-bold text-brand-700">{it.priceEn}</span>
+                    </li>
+                  ))}
+                </ul>
+                {g.noteEn && <p className="mt-4 text-sm leading-7 text-ink-soft">{g.noteEn}</p>}
+                {enLink && (
+                  <Link href={enLink.href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
+                    {enLink.label}
+                    <IconChevron className="h-4 w-4" />
+                  </Link>
+                )}
+              </div>
+            );
+          })}
           <p className="text-sm leading-7 text-ink-soft">
             All prices are in Thai baht and are what you pay, with no travel fee inside my service area.
             If any line is unclear, message me on LINE and I will explain it. I use a translation app, so short plain sentences work best.
@@ -180,6 +188,34 @@ export default function EnPricingPage() {
               ดูราคาภาษาไทย
               <IconChevron className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section pt-0" lang="en">
+        <div className="wrap">
+          <div className="relative overflow-hidden rounded-3xl band-dark px-6 py-14 text-center sm:px-12">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">Get a quote today</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-8 text-brand-100">
+              Send the number of units, roughly what size they are, and your area in Chiang Mai.
+              I confirm the total price before starting. LINE is easiest for English.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href={site.lineUrl} target="_blank" rel="noopener" data-cta="en-price-band-line" className="btn-line px-7 py-4 text-lg">
+                <IconLine className="h-5 w-5" />
+                LINE {site.lineId}
+              </a>
+              <a href={`tel:${site.phoneTel}`} data-cta="en-price-band-call" className="btn-call px-7 py-4 text-lg">
+                <IconPhone className="h-5 w-5" />
+                {site.phone}
+              </a>
+            </div>
+            <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 text-sm text-brand-200">
+              <IconClock className="h-4 w-4" />
+              Mon–Sat 8:00–18:00, other times by appointment at an extra charge
+              <IconShield className="ml-2 h-4 w-4" />
+              VAT tax invoice available
+            </p>
           </div>
         </div>
       </section>

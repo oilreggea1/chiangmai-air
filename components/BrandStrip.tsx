@@ -24,10 +24,12 @@ export function BrandStrip({
   title?: string;
   note?: string;
 }) {
+  // พื้นสว่างใช้ grayscale + contrast เพื่อคงโทนขาวดำเรียบโดยไม่กลืนรายละเอียดสีขาวในโลโก้ (เช่น หน้า LG)
+  // พื้นเข้มใช้ brightness-0 invert ของ Tailwind โดยตรงเพื่อให้โลโก้เป็นสีขาวคมชัด
   const mark =
     tone === "dark"
-      ? "opacity-85 [filter:brightness(0)_invert(1)]"
-      : "opacity-75 [filter:brightness(0)]";
+      ? "opacity-85 brightness-0 invert"
+      : "opacity-85 grayscale contrast-125";
   // ชื่อยี่ห้อเป็นตัวหนังสือจริง ต้องผ่านคอนทราสต์ ไม่ใช่จางตามโลโก้ได้
   // ink ที่ 55% บนพื้น sand ได้แค่ 3.90 ต่ำกว่าเกณฑ์ 4.5 จึงต้องใช้ 70% (6.11)
   const label = tone === "dark" ? "text-white/70" : "text-ink/70";
@@ -54,8 +56,8 @@ export function BrandStrip({
                 alt={`โลโก้แอร์ ${b.name}`}
                 width={160}
                 height={48}
-                loading="lazy"
-                className={`max-h-[1.375rem] w-auto max-w-full object-contain transition-opacity ${mark}`}
+                loading="eager"
+                className={`h-6 w-full max-w-[6rem] object-contain transition-opacity ${mark}`}
               />
             ) : (
               <span

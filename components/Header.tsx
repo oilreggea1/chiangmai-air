@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site, services, coverageTotal } from "@/lib/site";
-import { IconPhone, IconMenu, IconClose, IconSnow, IconChevron, IconGlobe } from "./Icons";
+import { IconPhone, IconLine, IconMenu, IconClose, IconSnow, IconChevron, IconGlobe } from "./Icons";
 
 /**
  * เมนูบนสุดของจอใหญ่
@@ -45,6 +45,7 @@ const navGroups: NavGroup[] = [
     match: ["/price", "/answers"],
     items: [
       { href: "/price", label: "ตารางราคาทั้งหมด" },
+      { href: "/price/air-install", label: "ราคาแอร์พร้อมติดตั้ง" },
       { href: "/price/repair", label: "ราคาซ่อมแอร์แยกตามอาการ" },
       { href: "/price/washing-machine", label: "ราคาล้างเครื่องซักผ้า" },
       { href: "/answers", label: "คำตอบเรื่องราคาจากช่าง" },
@@ -87,6 +88,7 @@ const mobileGroups: { heading: string; items: NavItem[] }[] = [
     heading: "ราคา",
     items: [
       { href: "/price", label: "ราคาค่าบริการทั้งหมด" },
+      { href: "/price/air-install", label: "ราคาแอร์พร้อมติดตั้ง" },
       { href: "/price/repair", label: "ราคาซ่อมแอร์แยกตามอาการ" },
       { href: "/price/washing-machine", label: "ราคาล้างเครื่องซักผ้า" },
     ],
@@ -132,30 +134,27 @@ const mobileGroups: { heading: string; items: NavItem[] }[] = [
 // ลิงก์ภาษา (中文 / English / ไทย) ย้ายไปอยู่ที่ LangSwitch แล้ว 10 ต.ค. 2569 ไม่ต้องใส่ซ้ำในรายการนี้
 const intlNav: Record<
   "en" | "zh-CN",
-  { links: NavItem[]; callLabel: string; menuLabel: string; closeLabel: string; inline: string; inlineHideBtn: string }
+  { links: NavItem[]; callLabel: string; lineLabel: string; menuLabel: string; closeLabel: string; inline: string; inlineHideBtn: string }
 > = {
   en: {
-    // 24 ก.ย. 2569 เพิ่ม Installation / Washing machines / About — โลโก้ลิงก์ไปหน้าแรกอยู่แล้วจึงตัด Home ออก
-    // 10 ต.ค. 2569 วัดจริง: ป้ายอังกฤษ 10 ลิงก์กว้าง 932px + โลโก้ + ปุ่มโทร/ภาษา ≈ 1,410px เกินกรอบ .wrap (1,152px)
-    // ทุกขนาดจอ แถบเคยล้นจอตั้งแต่ก่อนมีปุ่มภาษา จึงใช้ปุ่มเมนูทุกขนาดจอสำหรับหน้าอังกฤษ (จีนป้ายสั้น วางแถวเดียวได้ตั้งแต่ xl)
+    // ป้ายสั้น 9 ลิงก์ + ปุ่ม LINE/Call กะทัดรัด วางแถวเดียวได้พอดีใน .wrap (1,152px) ที่จอ xl (1,280px+)
     links: [
       { href: "/en/pricing", label: "Prices" },
-      { href: "/en/cleaning", label: "Aircon cleaning" },
+      { href: "/en/cleaning", label: "Cleaning" },
       { href: "/en/repair", label: "Repair" },
-      { href: "/en/installation", label: "Installation" },
-      { href: "/en/washing-machine", label: "Washing machines" },
-      { href: "/en/work", label: "Real jobs" },
-      { href: "/en/blog", label: "Guides" },
-      { href: "/en/areas", label: "Areas" },
+      { href: "/en/installation", label: "Install" },
+      { href: "/en/washing-machine", label: "Washer" },
       { href: "/en/condo", label: "Condos" },
-      { href: "/en/airbnb", label: "Airbnb & rentals" },
+      { href: "/en/areas", label: "Areas" },
+      { href: "/en/blog", label: "Guides" },
       { href: "/en/about", label: "About" },
     ],
     callLabel: "Call",
+    lineLabel: "LINE",
     menuLabel: "Open menu",
     closeLabel: "Close menu",
-    inline: "",
-    inlineHideBtn: "",
+    inline: "xl:flex",
+    inlineHideBtn: "xl:hidden",
   },
   "zh-CN": {
     links: [
@@ -170,6 +169,7 @@ const intlNav: Record<
       { href: "/zh/about", label: "关于" },
     ],
     callLabel: "电话",
+    lineLabel: "LINE",
     menuLabel: "打开菜单",
     closeLabel: "关闭菜单",
     inline: "xl:flex",
@@ -333,9 +333,10 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
   // ซึ่งเป็นวิธีที่ทำให้เมนูไทยพังโดยไม่ตั้งใจได้ง่ายที่สุด
   if (lang !== "th") {
     const t = intlNav[lang];
+    const intlLineUrl = pathname.includes("/washing-machine") ? site.lineUrl2 : site.lineUrl;
     return (
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 lg:bg-white/90 lg:backdrop-blur-md">
-        <div className="wrap flex h-16 items-center justify-between gap-3 sm:h-[4.5rem]">
+        <div className="wrap flex h-16 items-center justify-between gap-2 sm:h-[4.5rem]">
           <Link href={lang === "en" ? "/en" : "/zh"} onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2.5">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/30">
               <IconSnow className="h-6 w-6" />
@@ -350,13 +351,13 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
             </span>
           </Link>
 
-          <nav className={`hidden items-center gap-0.5 ${t.inline}`} aria-label={lang === "en" ? "Main menu" : "主菜单"}>
+          <nav className={`hidden items-center gap-0 ${t.inline}`} aria-label={lang === "en" ? "Main menu" : "主菜单"}>
             {t.links.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
                 aria-current={isActive(n.href) ? "page" : undefined}
-                className={`rounded-lg px-3 py-2 text-[15px] font-medium whitespace-nowrap transition-colors ${
+                className={`rounded-lg px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                   isActive(n.href) ? "bg-brand-50 text-brand-700" : "text-ink-soft hover:bg-slate-50 hover:text-ink"
                 }`}
               >
@@ -365,11 +366,28 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
             <LangSwitch lang={lang} compact />
-            <a href={`tel:${site.phoneTel}`} className="btn-call hidden px-3.5 py-2.5 text-[15px] whitespace-nowrap sm:inline-flex xl:px-4" data-cta="intl-header-call">
-              <IconPhone className="h-5 w-5 shrink-0" />
-              {site.phone}
+            <a
+              href={intlLineUrl}
+              target="_blank"
+              rel="noopener"
+              className="btn-line hidden px-3 py-2 text-sm whitespace-nowrap sm:inline-flex"
+              data-cta="intl-header-line"
+            >
+              <IconLine className="h-4 w-4 shrink-0" />
+              {t.lineLabel}
+            </a>
+            <a
+              href={`tel:${site.phoneTel}`}
+              title={site.phone}
+              aria-label={`${t.callLabel} ${site.phone}`}
+              className="btn-call hidden px-3 py-2 text-sm whitespace-nowrap sm:inline-flex"
+              data-cta="intl-header-call"
+            >
+              <IconPhone className="h-4 w-4 shrink-0" />
+              <span className="xl:hidden">{site.phone}</span>
+              <span className="hidden xl:inline">{t.callLabel}</span>
             </a>
             <button
               type="button"
@@ -400,10 +418,16 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
                   {n.label}
                 </Link>
               ))}
-              <a href={`tel:${site.phoneTel}`} className="btn-call mt-2" data-cta="intl-mobile-call">
-                <IconPhone className="h-5 w-5" />
-                {t.callLabel} {site.phone}
-              </a>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <a href={intlLineUrl} target="_blank" rel="noopener" className="btn-line" data-cta="intl-mobile-line">
+                  <IconLine className="h-5 w-5" />
+                  {t.lineLabel}
+                </a>
+                <a href={`tel:${site.phoneTel}`} className="btn-call" data-cta="intl-mobile-call">
+                  <IconPhone className="h-5 w-5" />
+                  {t.callLabel}
+                </a>
+              </div>
             </nav>
           </div>
         )}

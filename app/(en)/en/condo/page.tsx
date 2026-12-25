@@ -7,6 +7,7 @@ import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
 import { share } from "@/lib/seo";
 import { IconPhone, IconLine, IconCheck, IconChevron, IconSnow, IconShield, IconClock } from "@/components/Icons";
 import { RecentJobs } from "@/components/RecentJobs";
+import { PaymentBox } from "@/components/PaymentBox";
 
 /**
  * Condo aircon cleaning in English (29 ก.ย. 2569)
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "Home", path: "/" },
   { name: "English", path: "/en" },
   { name: "Condo aircon cleaning", path: "/en/condo" },
 ];
@@ -43,7 +44,7 @@ const points = [
   },
   {
     t: "Building rules and work hours",
-    d: "Most condos set work hours, and some ask for contractors to be registered in advance. Send me your building's rules and I book the slot inside those hours, with whatever details the juristic office asks for.",
+    d: "Most condos set work hours, and some ask for contractors to be registered in advance. Send me your building's rules and I book the slot inside those hours, with whatever details the juristic office asks for. You can also give my phone number to the juristic office — I can speak and coordinate with them directly in Thai.",
   },
   {
     t: "Outdoor units in a service shaft",
@@ -73,6 +74,10 @@ const faqs = [
   {
     q: "Do I need to be there?",
     a: "Not necessarily. If you leave a key with the juristic office or a friend, I can come at the agreed time and send you photos when the work is done. For the first visit it helps if you are there, so I can show you the condition of the unit.",
+  },
+  {
+    q: "My condo's juristic office requires advance contractor registration. Can you handle that?",
+    a: "Yes. Send me your building's requirements and I will provide the details they ask for. You can also pass my phone number directly to the juristic office so I can speak with them in Thai to coordinate the work slot and entry.",
   },
   {
     q: "Can I message you in English?",
@@ -209,6 +214,8 @@ export default function EnCondoPage() {
         lead="Photos from real jobs in Chiang Mai, from the condition I found on arrival to the finished result."
       />
 
+      <PaymentBox lang="en" />
+
       <section className="section" lang="en">
         <div className="wrap max-w-3xl">
           <h2 className="h2">Questions tenants and landlords ask</h2>
@@ -239,6 +246,34 @@ export default function EnCondoPage() {
               Areas I cover
               <IconChevron className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section pt-0" lang="en">
+        <div className="wrap">
+          <div className="relative overflow-hidden rounded-3xl band-dark px-6 py-14 text-center sm:px-12">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">Book your condo aircon clean</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-8 text-brand-100">
+              Send your condo name, floor, number of units, and any building work-hour rules on LINE.
+              I will confirm the total price and available times before coming out.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href={site.lineUrl} target="_blank" rel="noopener" data-cta="en-condo-band-line" className="btn-line px-7 py-4 text-lg">
+                <IconLine className="h-5 w-5" />
+                LINE {site.lineId}
+              </a>
+              <a href={`tel:${site.phoneTel}`} data-cta="en-condo-band-call" className="btn-call px-7 py-4 text-lg">
+                <IconPhone className="h-5 w-5" />
+                {site.phone}
+              </a>
+            </div>
+            <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 text-sm text-brand-200">
+              <IconClock className="h-4 w-4" />
+              Mon–Sat 8:00–18:00, other times by appointment at an extra charge
+              <IconShield className="ml-2 h-4 w-4" />
+              VAT tax invoice available
+            </p>
           </div>
         </div>
       </section>
