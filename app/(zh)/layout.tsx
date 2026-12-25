@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { Shell, baseMetadata, baseViewport } from "@/components/Shell";
 import { site } from "@/lib/site";
+import { shareImage } from "@/lib/seo";
 
 /** root layout ของหน้าภาษาจีน แยกออกมาเพื่อให้ <html lang> เป็น zh-CN ไม่ใช่ th */
 export const metadata: Metadata = {
@@ -15,6 +16,11 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     siteName: site.legalNameEn,
     url: `${site.url}/zh`,
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [shareImage.url],
   },
 };
 

@@ -263,7 +263,9 @@ function LangHint() {
     } catch {}
     const langs = (navigator.languages?.length ? navigator.languages : [navigator.language]).map((l) => l.toLowerCase());
     if (langs.some((l) => l.startsWith("th"))) return;
-    setWant(langs[0]?.startsWith("zh") ? "zh-CN" : "en");
+    const next = langs[0]?.startsWith("zh") ? "zh-CN" : "en";
+    const id = window.setTimeout(() => setWant(next), 0);
+    return () => window.clearTimeout(id);
   }, []);
   if (!want) return null;
   const close = () => {

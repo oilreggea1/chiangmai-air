@@ -302,7 +302,7 @@ export default function AboutPage() {
       <section className="section bg-sand">
         <div className="wrap">
           <h2 className="h2 text-center">ความเห็นจากลูกค้า</h2>
-          <div className="mx-auto mt-9 grid max-w-4xl gap-5 sm:grid-cols-2">
+          <div className={`mx-auto mt-9 grid gap-5 ${reviews.length > 1 ? "max-w-4xl sm:grid-cols-2" : "max-w-2xl"}`}>
             {reviews.map((r) => (
               <ReviewCard key={r.name} {...r} />
             ))}

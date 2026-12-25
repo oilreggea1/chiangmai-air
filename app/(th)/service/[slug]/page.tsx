@@ -1013,7 +1013,7 @@ export default async function ServicePage({ params }: Props) {
             <p className="lead mt-3">
               เสียงตอบรับจากลูกค้าที่เรียกใช้บริการกับ{site.name} ({site.leadTech})
             </p>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className={`mt-8 grid gap-5 ${reviews.length > 1 ? "sm:grid-cols-2" : "max-w-2xl"}`}>
               {reviews.map((r) => (
                 <ReviewCard key={r.name} {...r} />
               ))}
