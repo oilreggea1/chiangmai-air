@@ -95,7 +95,7 @@ export default function Home() {
               ที่ตั้ง ต.สันกำแพง · รับงานเมืองเชียงใหม่ สันทราย ครบทุกตำบล · หางดงฝั่งเหนือ สันกำแพง แม่ออน สารภี ดอยสะเก็ด
             </p>
 
-            <h1 className="mt-5 text-[clamp(2.15rem,1.3rem+3.2vw,3.5rem)] leading-[1.28] font-extrabold">
+            <h1 className="mt-5 text-[clamp(1.75rem,1.25rem+2.2vw,2.9rem)] leading-[1.32] font-extrabold text-balance">
               ช่างแอร์เชียงใหม่ ล้างแอร์ ซ่อมแอร์{" "}
               <span className="text-accent">ถึงบ้าน</span>
             </h1>
@@ -143,18 +143,40 @@ export default function Home() {
               <li>✓ รับประกันงานล้าง 30 วัน</li>
             </ul>
 
-            <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
               {[
                 {
-                  k: `เริ่ม ${p.wash.stdBulk}.-`,
-                  v: `เมื่อใช้บริการตั้งแต่ 3 เครื่องขึ้นไป · เครื่องเดียว ${p.wash.std}.-`,
+                  k: (
+                    <>
+                      เริ่ม <span className="whitespace-nowrap">{p.wash.stdBulk}.-</span>
+                    </>
+                  ),
+                  v: (
+                    <>
+                      เมื่อใช้บริการตั้งแต่ 3 เครื่องขึ้นไป · เครื่องเดียว{" "}
+                      <span className="whitespace-nowrap">{p.wash.std}.-</span>
+                    </>
+                  ),
+                  id: "wash-rate",
                 },
-                { k: "24 ชม.", v: "ปกติเข้าหน้างานได้ใน 24 ชม. ยกเว้นช่วง ก.พ.–เม.ย. ที่คิวแน่นทั้งจังหวัด" },
-                { k: "30 วัน", v: "รับประกันงานล้าง" },
-                { k: "ทุกยี่ห้อหลัก", v: "รับล้างและซ่อมแบรนด์ที่จำหน่ายในไทย" },
+                {
+                  k: <span className="whitespace-nowrap">24 ชม.</span>,
+                  v: "ปกติเข้าหน้างานได้ใน 24 ชม. ยกเว้นช่วง ก.พ.–เม.ย. ที่คิวแน่นทั้งจังหวัด",
+                  id: "sla",
+                },
+                {
+                  k: <span className="whitespace-nowrap">30 วัน</span>,
+                  v: "รับประกันงานล้าง",
+                  id: "warranty",
+                },
+                {
+                  k: "ทุกยี่ห้อหลัก",
+                  v: "รับล้างและซ่อมแบรนด์ที่จำหน่ายในไทย",
+                  id: "brands",
+                },
               ].map((s) => (
-                <div key={s.v} className="bento">
-                  <dt className="text-2xl font-extrabold text-brand-700 sm:text-[1.6rem]">{s.k}</dt>
+                <div key={s.id} className="bento">
+                  <dt className="text-xl font-extrabold text-brand-700 sm:text-2xl">{s.k}</dt>
                   <dd className="mt-1 text-sm leading-6 text-ink-soft">{s.v}</dd>
                 </div>
               ))}
@@ -329,7 +351,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {[
               {
                 name: "ล้างแอร์ธรรมดา", price: p.wash.std, unit: "บาท / เครื่อง",
@@ -358,35 +380,47 @@ export default function Home() {
                 note: "9k–12k BTU · รับประกันสูงสุด 1 ปี",
                 feats: ["แวคคั่มระบบเต็มขั้นตอน", "ขาแขวน ท่อ และรางครอบ", "ตั้งระดับกันน้ำหยด", `${btu.installLarge} BTU ราคา ${p.install.large}.-`],
               },
-            ].map((p) => (
+            ].map((pkg) => (
               <div
-                key={p.name}
-                className={`card relative flex flex-col p-6 ${p.popular ? "shadow-lift ring-2 ring-brand-500" : ""}`}
+                key={pkg.name}
+                className={`card relative flex flex-col p-6 ${pkg.popular ? "shadow-lift ring-2 ring-brand-500" : ""}`}
               >
                 {/* ป้ายอยู่ในการ์ด ไม่ลอยเหนือขอบ เพราะ .card มี overflow-hidden ป้ายที่ลอยจะถูกตัดครึ่ง */}
-                {p.popular && (
+                {pkg.popular && (
                   <span className="mb-3 self-start rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white">
                     ล้างละเอียดที่สุด
                   </span>
                 )}
-                <h3 className="text-lg font-bold">{p.name}</h3>
-                <p className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-4xl font-extrabold text-brand-700">{p.price}</span>
-                  <span className="text-sm text-ink-soft">{p.unit}</span>
+                <h3 className="text-lg font-bold">{pkg.name}</h3>
+                <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                  <span className="text-3xl font-extrabold whitespace-nowrap text-brand-700 sm:text-4xl">{pkg.price}</span>
+                  <span className="text-sm whitespace-nowrap text-ink-soft">{pkg.unit}</span>
                 </p>
-                <p className="mt-1.5 text-xs text-ink-soft">{p.note}</p>
+                <p className="mt-1.5 text-xs text-ink-soft">{pkg.note}</p>
                 <ul className="mt-5 flex-1 space-y-2.5">
-                  {p.feats.map((f) => (
+                  {pkg.feats.map((f) => (
                     <li key={f} className="flex items-start gap-2.5 text-sm leading-7 text-ink-soft">
                       <IconCheck className="mt-1.5 h-4 w-4 shrink-0 text-mint" />
                       {f}
                     </li>
                   ))}
                 </ul>
-                <Link href={p.href} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
-                  {p.linkLabel}
-                  <IconChevron className="h-4 w-4" />
-                </Link>
+                <div className="mt-6 flex flex-col gap-2.5">
+                  <a
+                    href={site.lineUrl}
+                    target="_blank"
+                    rel="noopener"
+                    className="btn-line w-full py-3 text-sm"
+                    data-cta="price-card-line"
+                  >
+                    <IconLine className="h-4 w-4" />
+                    จองคิวทาง LINE
+                  </a>
+                  <Link href={pkg.href} className="inline-flex min-h-11 items-center justify-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
+                    {pkg.linkLabel}
+                    <IconChevron className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -445,6 +479,51 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- ขั้นตอนการใช้บริการ 4 ขั้นตอน ---------- */}
+      <section className="section pt-0" id="process">
+        <div className="wrap">
+          <div className="max-w-2xl">
+            <p className="eyebrow">เรียกช่างไม่ยุ่งยาก</p>
+            <h2 className="h2 mt-4">ขั้นตอนการใช้บริการ 4 ขั้นตอนง่ายๆ</h2>
+            <p className="lead mt-3">
+              แจ้งอาการหรือจำนวนเครื่องได้ทันที ทราบราคาก่อนเริ่มงาน และชำระเมื่อตรวจรับงานเรียบร้อย
+            </p>
+          </div>
+          <ol className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                n: "1",
+                t: "ทัก LINE หรือโทรแจ้งอาการ",
+                d: "ส่งรูปแอร์หรืออาการที่พบ พร้อมแจ้งจำนวนเครื่องและพื้นที่ ประเมินเบื้องต้นให้ฟรี",
+              },
+              {
+                n: "2",
+                t: "ช่างเข้าหน้างานตรงเวลา",
+                d: "ยืนยันวันและช่วงเวลาที่ชัดเจน ไม่มีค่าเดินทางเพิ่มในเขตบริการ",
+              },
+              {
+                n: "3",
+                t: "ตรวจเช็กและแจ้งราคาก่อนทำ",
+                d: "แจ้งยอดรวมที่แน่นอนก่อนลงมือทุกครั้ง หากมีรายการเพิ่มขอความเห็นชอบก่อนเสมอ",
+              },
+              {
+                n: "4",
+                t: "ส่งมอบงานพร้อมรับประกัน",
+                d: "ทดสอบความเย็น เก็บพื้นที่เรียบร้อย ชำระหลังงานเสร็จ ไม่มีมัดจำ พร้อมรับประกันตามประเภทงาน",
+              },
+            ].map((step) => (
+              <li key={step.n} className="card flex flex-col p-6">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/15 text-base font-extrabold text-brand-700">
+                  {step.n}
+                </span>
+                <h3 className="mt-4 text-base font-bold text-ink">{step.t}</h3>
+                <p className="mt-2 text-sm leading-7 text-ink-soft">{step.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* ---------- งานจริง เล่าเป็นเรื่องทีละงาน แยกแอร์กับเครื่องซักผ้า (29 ก.ย. 2569)
            เดิมวางรูปงานเดียว 74 รูปเรียงติดกัน เจ้าของขอให้เป็นเรื่องของแต่ละงานแทน
            รูปครบทุกใบอยู่ในหน้าของแต่ละงาน /kon-lang/[id] ---------- */}
@@ -461,14 +540,17 @@ export default function Home() {
           <div className="mt-9 grid gap-4 sm:grid-cols-3">
             {homeTearDown.map((ph) => (
               <figure key={ph.src} className="card overflow-hidden">
-                <Image
-                  src={ph.src}
-                  alt={ph.alt}
-                  width={1108}
-                  height={1477}
-                  sizes="(max-width: 640px) 100vw, 33vw"
-                  className="aspect-[4/5] w-full object-cover"
-                />
+                <div className="aspect-[3/4] overflow-hidden bg-slate-100">
+                  <Image
+                    src={ph.src}
+                    alt={ph.alt}
+                    width={1108}
+                    height={1477}
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
                 <figcaption className="px-4 py-3 text-sm font-semibold text-ink">{ph.caption}</figcaption>
               </figure>
             ))}
@@ -559,7 +641,7 @@ export default function Home() {
             </p>
           </div>
 
-          <ul className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {featuredAreas.map((a) => (
               <li key={a.slug}>
                 <Link

@@ -60,7 +60,7 @@
 
   --color-sand: #F4F4F5;
 
---font-sans: var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
 
   /* เงาสามชั้น (ปรับ 24 ก.ย. 2569)
      ชั้นแรกบางมากแทนเส้นขอบ ชั้นกลางให้ความหนา ชั้นล่างฟุ้งกว้างให้การ์ดลอยจากพื้น
@@ -80,6 +80,8 @@
   body {
     background: #fff;
     color: var(--color-ink);
+    font-family: var(--font-sans), "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -100,11 +102,8 @@
 
   /* ระยะบรรทัดขั้นต่ำของหัวข้อไทย กันหางสระชนบรรทัดบนในจุดที่ลืมใส่คลาส leading
      ตัวที่ใส่ leading-* ไว้เองจะทับค่านี้ตามปกติ (Tailwind utility ชนะ base) */
-  h1, h2, h3, h4 {
-    line-height: 1.38;
-  }
-
-  h1, h2, h3 {
+  h1, h2, h3, .h2 {
+    line-height: 1.35;
     text-wrap: balance;
     /* ไม่ตั้ง letter-spacing ติดลบกับหัวข้อไทย (แก้ 24 ก.ย. 2569)
        ฟอนต์ไทยวางวรรณยุกต์ไว้เหนือพยัญชนะ การบีบระยะทำให้รูปวรรณยุกต์ซ้อนตัวข้างเคียง
@@ -112,12 +111,16 @@
     letter-spacing: 0;
   }
 
+  h4 {
+    line-height: 1.38;
+  }
+
   html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3,
   html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 {
     letter-spacing: -0.018em;
   }
 
-  p {
+  p, .lead {
     text-wrap: pretty;
   }
 
@@ -191,21 +194,7 @@
     pointer-events: none;
   }
 
-  /* ไฟส่องตามเมาส์ ตัวแปร --mx --my ตั้งจาก components/Spotlight.tsx ที่ห่อไว้ใน Shell */
-  .card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    background: radial-gradient(16rem 16rem at var(--mx, 50%) var(--my, 0%), rgb(125 211 252 / 0.22), transparent 60%);
-  }
-
   @media (hover: hover) and (pointer: fine) {
-    .card:hover::after { opacity: 1; }
     .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
   }
 
@@ -254,58 +243,26 @@
 
   /* ไม่บีบระยะตัวอักษรเพิ่มจากฐาน เพราะวรรณยุกต์ไทยจะเบียดพยัญชนะ */
   .h2 {
-    @apply text-[1.55rem] leading-[1.38] font-bold sm:text-[1.95rem] lg:text-[2.25rem];
+    @apply text-[1.55rem] leading-[1.35] font-bold sm:text-[1.95rem] lg:text-[2.25rem];
+    text-wrap: balance;
   }
 
   /* ข้อความนำ: ไทยอ่านสบายที่ระยะบรรทัดราวสองเท่าของขนาดตัวอักษร ห้ามบีบให้แน่นกว่านี้ */
   .lead {
     @apply text-[1.02rem] leading-[2] text-ink-soft sm:text-[1.13rem] sm:leading-[1.95];
+    text-wrap: pretty;
+  }
+
+  .nowrap {
+    white-space: nowrap;
   }
 }
 
-/* ============================================================
-   ชุดเอฟเฟกต์แบบเว็บยุคปัจจุบัน (25 ก.ย. 2569)
-   เจ้าของบอกว่ารอบขัดผิวยังไม่เห็นความต่าง รอบนี้จึงเพิ่มของที่เห็นทันที
-   ทุกตัวใช้สีชุดเดิม ไม่แตะเนื้อหา ไม่แตะราคา และปิดเองเมื่อผู้ใช้ตั้งค่าลดการเคลื่อนไหว
-   ============================================================ */
-
-/* พื้นหลังแสงเหนือ: วงแสงใต้เนื้อหา ทำให้พื้นไม่ตายเป็นสีเรียบ
-   10 ต.ค. 2569 เลิกให้วงแสงขยับ (เจ้าของบอกเว็บหน่วง) วงแสงกว้าง 46rem + blur(70px) ที่ขยับไม่หยุด
-   บังคับให้เครื่องวาดชั้นเบลอใหม่ตลอดเวลา มือถือรุ่นกลาง-ล่างจะเลื่อนจอกระตุก ภาพนิ่งหน้าตาเหมือนเดิม */
-/* ห้ามตั้ง position ที่นี่ เพราะกฎนี้อยู่นอก @layer จึงทับคลาส absolute ของ Tailwind
-   แล้วชั้นตกแต่งจะกลายเป็น relative ไปกินที่ในสายเนื้อหาและดันหน้าลงทั้งหน้า (เจอมาแล้ว 25 ก.ย. 2569) */
-.aurora { isolation: isolate; overflow: hidden; }
-.aurora::before,
-.aurora::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.55;
-  pointer-events: none;
-}
-.aurora::before {
-  width: 46rem; height: 46rem;
-  top: -20rem; right: -14rem;
-  background: radial-gradient(circle at 30% 30%, #7dd3fc 0%, #38bdf8 35%, transparent 70%);
-}
-.aurora::after {
-  width: 38rem; height: 38rem;
-  top: 6rem; left: -16rem;
-  background: radial-gradient(circle at 60% 40%, #38bdf8 0%, #0284c7 45%, transparent 72%);
-  opacity: 0.32;
-}
-
-/* ผิวเนียนแบบฟิล์ม ลดการไล่เฉดเป็นวงบนจอใหญ่ และให้พื้นมีเนื้อ ไม่แบนเกินไป */
-.grain::after {
-  content: "";
-  position: absolute; inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.35;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+/* พื้นหลังแสงฟ้าอ่อนแบบ Pure CSS radial gradient (น้ำหนักเบา ไม่มีเลเยอร์เบลอหนักหรือฟิลเตอร์ SVG) */
+.aurora {
+  background:
+    radial-gradient(48rem 28rem at 85% 0%, rgb(125 211 252 / 0.24), transparent 70%),
+    radial-gradient(40rem 26rem at 10% 18%, rgb(14 165 233 / 0.12), transparent 72%);
 }
 
 /* คำเน้นในหัวเรื่องของทุกหน้า (span.text-accent ใน h1) เป็นตัวอักษรไล่เฉดอัตโนมัติ */
@@ -339,19 +296,6 @@ h1 .text-accent, .text-shine {
   mask-composite: exclude;
   pointer-events: none;
 }
-
-/* ไฟส่องตามเมาส์บนการ์ด ตัวแปร --mx --my ตั้งโดย components/Spotlight.tsx */
-.spot { overflow: hidden; }
-.spot::after {
-  content: "";
-  position: absolute; inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  background: radial-gradient(18rem 18rem at var(--mx, 50%) var(--my, 0%), rgb(125 211 252 / 0.28), transparent 62%);
-}
-.spot:hover::after { opacity: 1; }
 
 /* ตัวเลขสถิติแบบเบนโตะ ช่องละกล่อง แทนการวางเป็นแถวเปล่า ๆ */
 .bento {
@@ -434,7 +378,7 @@ header.sticky::after {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .aurora::before, .aurora::after, .text-shine, h1 .text-accent { animation: none !important; }
+  .text-shine, h1 .text-accent { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

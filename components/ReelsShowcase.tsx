@@ -77,7 +77,7 @@ export function IntlReels({
           <h2 className="h2 mt-4">{heading}</h2>
           <p className="lead mt-3">{lead}</p>
         </div>
-        <ul className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mx-auto mt-10 flex max-w-4xl gap-4 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:pb-0 [&>li]:w-[72vw] [&>li]:max-w-[260px] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-auto sm:[&>li]:max-w-none">
           {named.map((reel, i) => (
             <ReelCard key={reel.id} id={reel.id} title={reel.title} eager={i === 0} lang={lang} />
           ))}
@@ -112,7 +112,7 @@ export function ReelsShowcase({ limit = reels.length }: { limit?: number }) {
           </p>
         </div>
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:pb-0 [&>li]:w-[72vw] [&>li]:max-w-[260px] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-auto sm:[&>li]:max-w-none">
           {visibleReels.map((reel, i) => (
             <ReelCard key={reel.id} id={reel.id} title={reel.title} eager={i === 0} />
           ))}

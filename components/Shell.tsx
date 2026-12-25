@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Thai } from "next/font/google";
+import { IBM_Plex_Sans_Thai } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyCta from "@/components/StickyCta";
-import Spotlight from "@/components/Spotlight";
 import ConversionTracker from "@/components/ConversionTracker";
 import { site } from "@/lib/site";
 import { localBusinessSchema, personSchema, websiteSchema, jsonLd } from "@/lib/schema";
@@ -19,14 +18,11 @@ import { Analytics } from "@vercel/analytics/next";
  *
  * ส่วนที่เหมือนกันทุกภาษาอยู่ในไฟล์นี้ที่เดียว เพื่อไม่ให้ทั้งสามชุดค่อย ๆ เพี้ยนออกจากกัน
  */
-const thai = Noto_Sans_Thai({
-  // Preload เฉพาะชุดอักษรไทยซึ่งเป็นเนื้อหาหลัก เพื่อลดการแย่งแบนด์วิดท์ช่วงแรก
-  subsets: ["thai"],
-  // Variable font ใช้ไฟล์ชุดเดียวครอบคลุมน้ำหนักทั้งหมด ลดคำขอฟอนต์ช่วงเรนเดอร์แรก
-  weight: "variable",
-  variable: "--font-thai",
-  // ไม่สลับฟอนต์ช้าหลังข้อความแสดงแล้ว ช่วยป้องกันข้อความ Hero กลายเป็น LCP รอบใหม่
-  display: "optional",
+const ibmPlexSansThai = IBM_Plex_Sans_Thai({
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-sans",
 });
 
 /** เมตาที่เหมือนกันทุกภาษา ภาษาแต่ละชุดเอาไปกระจายต่อแล้วเติมส่วนของตัวเอง */
@@ -69,30 +65,24 @@ const SKIP: Record<string, string> = {
 
 export function Shell({ lang, children }: { lang: "th" | "en" | "zh-CN"; children: React.ReactNode }) {
   return (
-    <html lang={lang} className={thai.variable}>
+    <html lang={lang} className={ibmPlexSansThai.variable}>
       <body className="font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(localBusinessSchema())} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personSchema())} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(websiteSchema())} />
         <a
-          href="#main"
+          href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white"
         >
           {SKIP[lang]}
         </a>
         <Header lang={lang} />
-        {/*
-          ชั้นตกแต่งของทั้งเว็บ (25 ก.ย. 2569)
-          วางที่ Shell ที่เดียว ทุกหน้าจึงได้พื้นหลังแสงเหนือและไฟส่องการ์ดเหมือนกันหมด
-          ไม่ต้องไปแก้ทีละหน้า และถอดออกทีเดียวได้ถ้าเจ้าของไม่ชอบ
-          Spotlight เป็น client component ที่ฟัง pointer เพียงตัวเดียว ไม่กระทบความเร็ว
-        */}
-        <Spotlight className="relative isolate">
-          <div aria-hidden="true" className="aurora grain pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem]" />
-          <main id="main" className="relative z-[1] pb-24 lg:pb-0">
+        <div className="relative isolate">
+          <div aria-hidden="true" className="aurora pointer-events-none absolute inset-x-0 top-0 -z-10 h-[36rem]" />
+          <main id="main-content" className="relative z-[1]">
             {children}
           </main>
-        </Spotlight>
+        </div>
         <Footer lang={lang} />
         <StickyCta lang={lang} />
         <ConversionTracker />

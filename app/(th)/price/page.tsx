@@ -112,14 +112,37 @@ export default function PricePage() {
           <p className="lead mt-3 text-center">
             ส่วนต่างของราคามาจากจำนวนขั้นตอนและเวลาที่ใช้ต่อเครื่อง
           </p>
-          <div className="mt-9 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
-            <table className="w-full border-collapse text-left">
+          {/* มือถือ: การ์ดทีละขั้นตอน อ่านเทียบชัดโดยไม่โดนตัดขอบที่ 320px–375px */}
+          <ul className="mt-9 space-y-3 sm:hidden">
+            {washCompare.map((row) => (
+              <li key={row.step} className="card p-4">
+                <p className="text-[15px] font-bold text-ink">{row.step}</p>
+                <dl className="mt-3 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3">
+                  <div className="rounded-xl bg-slate-50 px-3 py-2 text-center">
+                    <dt className="text-xs font-semibold text-ink-soft">ล้างธรรมดา</dt>
+                    <dd className="mt-1.5 text-sm font-semibold whitespace-nowrap">
+                      <Cell value={row.normal} />
+                    </dd>
+                  </div>
+                  <div className="rounded-xl bg-brand-50/80 px-3 py-2 text-center">
+                    <dt className="text-xs font-bold text-brand-700">Premium Full Wash</dt>
+                    <dd className="mt-1.5 text-sm font-bold whitespace-nowrap">
+                      <Cell value={row.premium} highlight />
+                    </dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-9 hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-card sm:block">
+            <table className="w-full min-w-[540px] border-collapse text-left">
               <caption className="sr-only">ตารางเปรียบเทียบล้างแอร์ธรรมดากับล้างแอร์พรีเมี่ยม</caption>
               <thead>
                 <tr className="bg-slate-50">
                   <th scope="col" className="px-4 py-4 text-sm font-bold sm:px-6">ขั้นตอน</th>
-                  <th scope="col" className="px-3 py-4 text-center text-sm font-bold sm:px-6">ล้างธรรมดา</th>
-                  <th scope="col" className="bg-brand-600 px-3 py-4 text-center text-sm font-bold text-white sm:px-6">
+                  <th scope="col" className="px-3 py-4 text-center text-sm font-bold whitespace-nowrap sm:px-6">ล้างธรรมดา</th>
+                  <th scope="col" className="bg-brand-600 px-3 py-4 text-center text-sm font-bold whitespace-nowrap text-white sm:px-6">
                     Premium Full Wash
                   </th>
                 </tr>
@@ -128,10 +151,10 @@ export default function PricePage() {
                 {washCompare.map((row) => (
                   <tr key={row.step}>
                     <th scope="row" className="px-4 py-4 text-[15px] font-medium sm:px-6">{row.step}</th>
-                    <td className="px-3 py-4 text-center text-sm sm:px-6">
+                    <td className="px-3 py-4 text-center text-sm whitespace-nowrap sm:px-6">
                       <Cell value={row.normal} />
                     </td>
-                    <td className="bg-brand-50/60 px-3 py-4 text-center text-sm font-semibold sm:px-6">
+                    <td className="bg-brand-50/60 px-3 py-4 text-center text-sm font-semibold whitespace-nowrap sm:px-6">
                       <Cell value={row.premium} highlight />
                     </td>
                   </tr>

@@ -159,7 +159,7 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
               role="tab"
               aria-selected={on}
               onClick={() => setTab(g)}
-              className={`flex h-10 items-center justify-center gap-1.5 rounded-lg px-1 text-[13px] font-bold sm:text-sm transition-colors ${on ? "bg-white text-ink shadow-sm" : "text-ink-soft hover:text-ink"}`}
+              className={`flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-1 text-[13px] font-bold sm:text-sm transition-colors ${on ? "bg-white text-ink shadow-sm" : "text-ink-soft hover:text-ink"}`}
             >
               {label}
               {n > 0 && <span className="rounded-full bg-brand-600 px-1.5 text-xs leading-5 text-white">{n}</span>}
@@ -189,9 +189,9 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
                 <p className="text-[13px] leading-5 text-ink-soft">{price}{r.hint && <> · {r.hint}</>}</p>
               </div>
               <div className="flex shrink-0 items-center" role="group" aria-label={t.qtyAria(r.label)}>
-                <button type="button" onClick={() => step(r.key, -1)} className="h-10 w-9 rounded-xl border border-slate-200 text-lg font-bold text-ink hover:bg-slate-50 sm:w-10" aria-label={t.minus}>−</button>
+                <button type="button" onClick={() => step(r.key, -1)} className="h-11 w-11 rounded-xl border border-slate-200 text-lg font-bold text-ink hover:bg-slate-50" aria-label={t.minus}>−</button>
                 <span className="w-7 text-center text-base font-bold tabular-nums" aria-live="polite">{q}</span>
-                <button type="button" onClick={() => step(r.key, 1)} className="h-10 w-9 rounded-xl border border-slate-200 text-lg font-bold text-ink hover:bg-slate-50 sm:w-10" aria-label={t.plus}>+</button>
+                <button type="button" onClick={() => step(r.key, 1)} className="h-11 w-11 rounded-xl border border-slate-200 text-lg font-bold text-ink hover:bg-slate-50" aria-label={t.plus}>+</button>
               </div>
             </li>
           );
@@ -205,9 +205,9 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
           <>
             {/* สรุปรายการที่เลือกจากทุกแท็บ (9 พ.ย. 2569) — เจ้าของบอกว่าเห็นแต่ยอดรวม ไม่รู้ว่ากดอะไรไปบ้าง
                 โดยเฉพาะเมื่อเลือกข้ามแท็บ รายการในแท็บอื่นมองไม่เห็นเลย */}
-            <div className="flex items-baseline justify-between gap-3">
+            <div className="flex items-center justify-between gap-3">
               <p className="text-sm font-bold text-ink">{t.listH}</p>
-              <button type="button" onClick={() => setQty({})} className="text-xs font-semibold text-brand-700 hover:underline">
+              <button type="button" onClick={() => setQty({})} className="inline-flex min-h-11 items-center px-3 text-xs font-semibold text-brand-700 hover:underline">
                 {t.clear}
               </button>
             </div>
@@ -226,7 +226,7 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
                   <button
                     type="button"
                     onClick={() => setQty((q) => ({ ...q, [it.key]: 0 }))}
-                    className="mt-3.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg text-ink-soft hover:bg-slate-100 hover:text-ink"
+                    className="mt-2 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-soft hover:bg-slate-100 hover:text-ink"
                     aria-label={t.remove(it.label)}
                   >
                     ×

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { site } from "@/lib/site";
+import { site } from "@/lib/site-client";
 
 function channelOf(href: string) {
   if (href.startsWith("tel:")) return "phone";

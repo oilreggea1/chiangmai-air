@@ -24,7 +24,7 @@ export function JobStoryCard({ job, lang = "th" }: { job: Job; lang?: "th" | Lan
       className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
     >
       {cover && (
-        <div className="relative">
+        <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
           <Image
             src={cover.src}
             alt={photoAlt(job, job.before[0] ? "before" : "after", 0, cover.alt)}
@@ -32,7 +32,7 @@ export function JobStoryCard({ job, lang = "th" }: { job: Job; lang?: "th" | Lan
             height={480}
             loading="lazy"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="aspect-[4/3] w-full object-cover"
+            className="h-full w-full object-cover"
           />
           <span className="absolute top-3 left-3 rounded-lg bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">
             ก่อน{job.verb}
@@ -77,7 +77,7 @@ function IntlJobStoryCard({ job, lang }: { job: Job; lang: Lang }) {
     // หน้า /en|zh/work/[id] เป็น noindex จึงลิงก์ไปจุดยึดในหน้ารวมที่ index ได้แทน (crawl budget, 19 ธ.ค. 2569)
     <Link href={`${base}#job-${job.id}`} id={`job-${job.id}`} className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift">
       {cover && (
-        <div className="relative">
+        <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
           <Image
             src={cover.src}
             alt={`${title}, ${intlDate(job.date, lang)}, ${ph.before}`}
@@ -85,7 +85,7 @@ function IntlJobStoryCard({ job, lang }: { job: Job; lang: Lang }) {
             height={480}
             loading="lazy"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="aspect-[4/3] w-full object-cover"
+            className="h-full w-full object-cover"
           />
           <span className="absolute top-3 left-3 rounded-lg bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">{ph.before}</span>
         </div>

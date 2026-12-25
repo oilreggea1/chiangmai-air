@@ -71,7 +71,7 @@ export function MarketPricesGrid({ bands }: { bands: MarketGridBand[] }) {
             type="button"
             onClick={() => setSelectedSize("all")}
             aria-pressed={selectedSize === "all"}
-            className={`min-h-10 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
               selectedSize === "all"
                 ? "bg-brand-600 text-white shadow-sm"
                 : "bg-white text-ink-soft ring-1 ring-slate-200 hover:bg-slate-50 hover:text-ink"
@@ -87,7 +87,7 @@ export function MarketPricesGrid({ bands }: { bands: MarketGridBand[] }) {
                 type="button"
                 onClick={() => setSelectedSize(b.size)}
                 aria-pressed={active}
-                className={`min-h-10 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
+                className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                   active
                     ? "bg-brand-600 text-white shadow-sm"
                     : "bg-white text-ink-soft ring-1 ring-slate-200 hover:bg-slate-50 hover:text-ink"
@@ -107,7 +107,7 @@ export function MarketPricesGrid({ bands }: { bands: MarketGridBand[] }) {
             id="market-brand-filter"
             value={selectedBrand}
             onChange={(e) => setSelectedBrand(e.target.value)}
-            className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-semibold text-ink focus:border-brand-500 focus:outline-none sm:w-auto"
+            className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-semibold text-ink focus:border-brand-500 focus:outline-none sm:w-auto"
           >
             <option value="all">ทุกยี่ห้อ</option>
             {brands.map((brand) => (
@@ -127,7 +127,7 @@ export function MarketPricesGrid({ bands }: { bands: MarketGridBand[] }) {
           <button
             type="button"
             onClick={reset}
-            className="font-semibold text-brand-700 hover:underline"
+            className="inline-flex min-h-11 items-center px-3 font-semibold text-brand-700 hover:underline"
           >
             ล้างตัวกรอง
           </button>
@@ -190,9 +190,9 @@ export function MarketPricesGrid({ bands }: { bands: MarketGridBand[] }) {
                           rel="noopener"
                           data-cta="air-package-line"
                           aria-label={`สั่ง ${u.brand} ${u.model} พร้อมติดตั้งทาง LINE`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#06C755] text-white hover:brightness-95"
+                          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#06C755] text-white hover:brightness-95"
                         >
-                          <IconLine className="h-4 w-4" />
+                          <IconLine className="h-5 w-5" />
                         </a>
                       </span>
                     </li>

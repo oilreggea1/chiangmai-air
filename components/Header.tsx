@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { site, services, coverageTotal } from "@/lib/site";
+import { site, navServices, coverageTotal } from "@/lib/site-client";
 import { IconPhone, IconLine, IconMenu, IconClose, IconSnow, IconChevron, IconGlobe } from "./Icons";
 
 /**
@@ -27,10 +27,9 @@ const navGroups: NavGroup[] = [
     label: "บริการ",
     match: ["/service", "/brand", "/customer", "/duan"],
     items: [
-      ...services.map((s) => ({
+      ...navServices.map((s) => ({
         href: `/service/${s.slug}`,
         label: s.navLabel ?? `${s.name}เชียงใหม่`,
-        hint: s.priceLabel,
       })),
       { href: "/brand", label: "ล้าง–ซ่อม ทุกยี่ห้อ" },
       { href: "/customer", label: "บ้านใหม่ คอนโด หอพัก" },
@@ -82,7 +81,7 @@ const mobileQuick = [
 const mobileGroups: { heading: string; items: NavItem[] }[] = [
   {
     heading: "บริการ",
-    items: services.map((s) => ({ href: `/service/${s.slug}`, label: s.navLabel ?? `${s.name}เชียงใหม่` })),
+    items: navServices.map((s) => ({ href: `/service/${s.slug}`, label: s.navLabel ?? `${s.name}เชียงใหม่` })),
   },
   {
     heading: "ราคา",
@@ -228,9 +227,9 @@ function LangSwitch({ lang, compact = false }: { lang: Lang; compact?: boolean }
     <div
       role="group"
       aria-label="Language · ภาษา · 语言"
-      className={`flex shrink-0 items-center rounded-xl border border-slate-200 bg-white/70 py-0.5 pr-0.5 ${compact ? "pl-0.5 sm:pl-2" : "pl-2 lg:max-xl:pl-0.5"}`}
+      className={`flex shrink-0 items-center rounded-xl border border-slate-200 bg-white/70 py-0.5 pr-0.5 ${compact ? "pl-0.5 sm:pl-2" : "pl-0.5 sm:pl-2 lg:max-xl:pl-0.5"}`}
     >
-      <IconGlobe className={`h-4 w-4 shrink-0 text-ink-soft ${compact ? "hidden sm:block" : "lg:max-xl:hidden"}`} />
+      <IconGlobe className={`h-4 w-4 shrink-0 text-ink-soft ${compact ? "hidden sm:block" : "hidden sm:block lg:max-xl:hidden"}`} />
       {langOpts
         .filter((o) => o.code !== lang)
         .map((o) => (
@@ -240,7 +239,7 @@ function LangSwitch({ lang, compact = false }: { lang: Lang; compact?: boolean }
             hrefLang={o.htmlLang}
             lang={o.htmlLang}
             data-cta={`lang-${o.code}`}
-            className="grid min-h-10 min-w-9 place-items-center rounded-lg px-1.5 text-sm sm:min-w-10 sm:px-2 font-semibold whitespace-nowrap text-ink transition-colors hover:bg-slate-50 hover:text-brand-700"
+            className="grid min-h-11 min-w-10 place-items-center rounded-lg px-1.5 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:bg-slate-50 hover:text-brand-700 sm:px-2"
           >
             {o.short}
           </a>
@@ -276,13 +275,13 @@ function LangHint() {
   };
   const o = langOpts.find((x) => x.code === want)!;
   return (
-    <div className="absolute inset-x-0 top-full border-b border-brand-100 bg-brand-50/95 backdrop-blur" lang={o.htmlLang}>
-      <div className="wrap flex items-center justify-between gap-3 py-2 text-sm">
-        <a href={alt[o.hreflang] ?? o.home} hrefLang={o.htmlLang} data-cta={`lang-hint-${o.code}`} className="flex items-center gap-2 font-semibold text-brand-700">
+    <div className="border-b border-brand-100 bg-brand-50" lang={o.htmlLang}>
+      <div className="wrap flex items-center justify-between gap-2 py-1 text-sm">
+        <a href={alt[o.hreflang] ?? o.home} hrefLang={o.htmlLang} data-cta={`lang-hint-${o.code}`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700">
           <IconGlobe className="h-4 w-4 shrink-0" />
           {want === "en" ? "This page is available in English →" : "本页有中文版 →"}
         </a>
-        <button type="button" onClick={close} aria-label={want === "en" ? "Close" : "关闭"} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-ink-soft hover:bg-white">
+        <button type="button" onClick={close} aria-label={want === "en" ? "Close" : "关闭"} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-soft hover:bg-white">
           <IconClose className="h-4 w-4" />
         </button>
       </div>
@@ -336,16 +335,16 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
     const intlLineUrl = pathname.includes("/washing-machine") ? site.lineUrl2 : site.lineUrl;
     return (
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 lg:bg-white/90 lg:backdrop-blur-md">
-        <div className="wrap flex h-16 items-center justify-between gap-2 sm:h-[4.5rem]">
-          <Link href={lang === "en" ? "/en" : "/zh"} onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2.5">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/30">
-              <IconSnow className="h-6 w-6" />
+        <div className="wrap flex h-16 items-center justify-between gap-1.5 sm:h-[4.5rem] sm:gap-2">
+          <Link href={lang === "en" ? "/en" : "/zh"} onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-1.5 sm:shrink-0 sm:gap-2.5">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/30 sm:h-10 sm:w-10">
+              <IconSnow className="h-5 w-5 sm:h-6 sm:w-6" />
             </span>
-            <span className="leading-snug">
-              <span className="block text-[15px] font-extrabold tracking-normal whitespace-nowrap sm:text-base">
+            <span className="min-w-0 leading-snug">
+              <span className="block truncate text-sm font-extrabold tracking-normal whitespace-nowrap sm:text-base">
                 Pro Fresh Care
               </span>
-              <span className="block text-xs font-medium whitespace-nowrap text-ink-soft">
+              <span className="hidden truncate text-xs font-medium whitespace-nowrap text-ink-soft min-[380px]:block">
                 {lang === "en" ? "Aircon service · Chiang Mai" : "清迈空调服务"}
               </span>
             </span>
@@ -438,7 +437,7 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 lg:bg-white/90 lg:backdrop-blur-md">
       {!open && <LangHint />}
-      <div className="wrap flex h-16 items-center justify-between gap-3 sm:h-[4.5rem]">
+      <div className="wrap flex h-16 items-center justify-between gap-1.5 sm:h-[4.5rem] sm:gap-3">
         {/*
           ไม่ใส่ aria-label ที่ลิงก์นี้ (18 ส.ค. 2569)
 
@@ -453,16 +452,16 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex shrink-0 items-center gap-2.5"
+          className="flex min-w-0 items-center gap-1.5 sm:shrink-0 sm:gap-2.5"
         >
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/30">
-            <IconSnow className="h-6 w-6" />
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/30 sm:h-10 sm:w-10">
+            <IconSnow className="h-5 w-5 sm:h-6 sm:w-6" />
           </span>
-          <span className="leading-snug">
-            <span className="block text-[15px] font-extrabold tracking-normal whitespace-nowrap sm:text-base">
+          <span className="min-w-0 leading-snug">
+            <span className="block truncate text-sm font-extrabold tracking-normal whitespace-nowrap sm:text-base">
               โปรเฟรชแคร์
             </span>
-            <span className="block text-xs font-medium whitespace-nowrap text-ink-soft">
+            <span className="hidden truncate text-xs font-medium whitespace-nowrap text-ink-soft min-[360px]:block">
               ช่างแอร์เชียงใหม่ ถึงบ้าน
             </span>
           </span>
@@ -534,7 +533,7 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <LangSwitch lang="th" />
           <a
             href={`tel:${site.phoneTel}`}
