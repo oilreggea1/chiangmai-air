@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { site } from "@/lib/site";
+import { site, coverage } from "@/lib/site";
 import { IconPhone, IconLine, IconChevron, IconStar, IconCheck } from "./Icons";
 import { SlotBookingLinks } from "./SlotBooking";
 
@@ -48,7 +48,20 @@ export function CtaBand({
                 LINE ส่งรูปประเมินฟรี
               </a>
             </div>
-            <p className="mt-6 text-sm text-brand-200">
+            <ul className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-brand-100 sm:text-sm">
+              {[
+                `ไม่มีค่าเดินทาง ${coverage.length} อำเภอ`,
+                "แจ้งราคาก่อนเริ่มงาน",
+                "รับประกันงาน 30 วัน – 1 ปี",
+                ...(site.taxInvoice ? ["ออกใบกำกับภาษีในนามบริษัทได้"] : []),
+              ].map((badge) => (
+                <li key={badge} className="inline-flex items-center gap-1.5">
+                  <IconCheck className="h-4 w-4 shrink-0 text-mint" />
+                  <span>{badge}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-brand-200">
               {site.daysLabel} {site.hours} · {site.sundayShort}
             </p>
             <SlotBookingLinks />
