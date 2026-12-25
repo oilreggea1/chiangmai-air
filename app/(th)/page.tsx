@@ -255,7 +255,7 @@ export default function Home() {
                   ),
                   v: (
                     <>
-                      ล้าง 3 เครื่องขึ้นไป · เดี่ยว <span className="whitespace-nowrap">{p.wash.std}.-</span>
+                      ล้าง 3 เครื่องขึ้นไป · <span className="whitespace-nowrap">เดี่ยว {p.wash.std}.-</span>
                     </>
                   ),
                 },
@@ -473,7 +473,11 @@ export default function Home() {
                     </div>
                     <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{s.short}</p>
                     <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm leading-snug font-semibold text-brand-700">
-                      <span>{s.priceLabel}</span>
+                      <span>
+                        {s.slug === "khai-air"
+                          ? `พร้อมติดตั้งเริ่ม ${p.install.small}.- · ดูราคารายรุ่น`
+                          : s.priceLabel}
+                      </span>
                       <IconChevron className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
@@ -519,22 +523,22 @@ export default function Home() {
                   รวมขาแขวน ท่อไม่เกิน 4 เมตร และรางครอบ พร้อมแวคคั่มระบบเต็มขั้นตอน
                 </p>
               </div>
-              <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col">
                 <a
                   href={site.lineUrl}
                   target="_blank"
                   rel="noopener"
-                  className="btn-line"
+                  className="btn-line whitespace-nowrap"
                   data-cta="home-99-line"
                 >
                   <IconLine className="h-5 w-5" />
                   แจ้งวันของถึงทาง LINE
                 </a>
-                <Link href="/customer/sue-air-online" className="btn-ghost" data-cta="home-99-page">
+                <Link href="/customer/sue-air-online" className="btn-ghost whitespace-nowrap" data-cta="home-99-page">
                   ดูรายละเอียดการติดตั้ง
                   <IconChevron className="h-4 w-4" />
                 </Link>
-                <Link href="/service/tid-tang-air" className="btn-ghost" data-cta="home-install-service">
+                <Link href="/service/tid-tang-air" className="btn-ghost whitespace-nowrap" data-cta="home-install-service">
                   ราคาติดตั้งแอร์ทุกขนาด BTU
                   <IconChevron className="h-4 w-4" />
                 </Link>
@@ -612,7 +616,7 @@ export default function Home() {
               pkg.popular ? (
                 <div
                   key={pkg.name}
-                  className="relative flex h-full flex-col rounded-[24px] bg-gradient-to-b from-[#0F294A] to-[#0B1E38] p-7 text-white shadow-[0_28px_60px_-15px_rgba(14,116,144,0.35)] ring-2 ring-sky-400 sm:p-8 md:col-span-2 lg:col-span-1 lg:-my-3"
+                  className="relative flex h-full flex-col rounded-[24px] bg-gradient-to-b from-[#0F294A] to-[#0B1E38] p-7 text-white shadow-[0_28px_60px_-15px_rgba(14,116,144,0.35)] ring-2 ring-sky-400 sm:p-8 md:order-first md:col-span-2 lg:order-none lg:col-span-1 lg:-my-3"
                 >
                   <span className="mb-4 inline-flex self-start rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 px-3.5 py-1 text-xs font-extrabold text-slate-950">
                     {pkg.tag}
@@ -682,7 +686,7 @@ export default function Home() {
                       href={site.lineUrl}
                       target="_blank"
                       rel="noopener"
-                      className="btn-line w-full py-3 text-sm"
+                      className="btn-line min-h-12 w-full py-3.5 text-sm"
                       data-cta="price-card-line"
                     >
                       <IconLine className="h-4 w-4" />
