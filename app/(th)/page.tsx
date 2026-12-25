@@ -4,12 +4,35 @@ import { calcRows } from "@/lib/calc-rows";
 import Link from "next/link";
 import { condoDirectory } from "@/lib/condo-directory";
 import Image from "next/image";
-import { site, services, areas, reviews, faqs, edges, heroPhotos, homeTearDown, p, btu, coverage as districtCoverage } from "@/lib/site";
+import {
+  site,
+  services,
+  areas,
+  reviews,
+  faqs,
+  edges,
+  heroPhotos,
+  homeTearDown,
+  p,
+  btu,
+  coverage as districtCoverage,
+  coverageTotal,
+} from "@/lib/site";
 import { articles } from "@/content/articles";
+import { workCases } from "@/lib/work-cases";
+import { marketPrices } from "@/lib/market-prices";
 import { faqSchema, jsonLd } from "@/lib/schema";
 import { thaiDate } from "@/lib/lastmod";
 import {
-  serviceIcons, IconPhone, IconLine, IconCheck, IconPin, IconChevron, IconClock, IconShield, } from "@/components/Icons";
+  serviceIcons,
+  IconPhone,
+  IconLine,
+  IconCheck,
+  IconPin,
+  IconChevron,
+  IconClock,
+  IconShield,
+} from "@/components/Icons";
 import { CtaBand, FaqList, ReviewCard } from "@/components/Blocks";
 import { SlotBooking } from "@/components/SlotBooking";
 import { PreSmokeBooking } from "@/components/PreSmokeBooking";
@@ -22,10 +45,12 @@ import { ReelsShowcase } from "@/components/ReelsShowcase";
 const featuredServices = ["lang-air", "som-air", "tid-tang-air", "yai-air", "khai-air", "lang-washing-machine"]
   .map((slug) => services.find((service) => service.slug === slug))
   .filter((service): service is (typeof services)[number] => Boolean(service));
+const marketModelCount = marketPrices.reduce((sum, band) => sum + band.units.length, 0);
 const featuredAreaSlugs = ["san-kamphaeng", "ton-pao", "mueang-chiang-mai", "saraphi", "doi-saket", "san-phra-net"];
 const featuredAreas = featuredAreaSlugs
   .map((slug) => areas.find((area) => area.slug === slug))
   .filter((area): area is (typeof areas)[number] => Boolean(area));
+
 // แสดงให้ครบ ไม่ตัดเหลือ 6 ข้อเหมือนเดิม
 // คนที่ค้นคำว่า "ช่างแอร์เชียงใหม่" ยังไม่รู้จักใครเลย สิ่งที่เขาอยากรู้คือ
 // เลือกช่างอย่างไร ราคาเท่าไร รับประกันไหม ซึ่งเป็นข้อที่เคยถูกตัดทิ้ง
@@ -48,6 +73,15 @@ const homeEdges = edges.map((edge, index) => ({
   ][index],
 }));
 
+const serviceTags: Record<string, string> = {
+  "lang-air": "บริการยอดนิยม",
+  "som-air": "เข้าไวใน 24 ชม.",
+  "tid-tang-air": "ประกันสูงสุด 1 ปี",
+  "yai-air": "เก็บน้ำยาครบ",
+  "khai-air": `${marketModelCount} รุ่นพร้อมติด`,
+  "lang-washing-machine": "ถอดถังล้าง 100%",
+};
+
 export const metadata: Metadata = {
   // 19 ธ.ค. 2569 (3-AI SEO Council, GSC 10,192 imp / CTR 2.0%): หน้าแรกถือคีย์ "ช่างแอร์เชียงใหม่" คำเดียว
   // ไม่ขึ้นต้นด้วย "ล้างแอร์เริ่ม…" แล้ว เพื่อไม่แย่งคีย์ "ล้างแอร์เชียงใหม่" กับ /service/lang-air (de-cannibalization)
@@ -66,16 +100,10 @@ export const metadata: Metadata = {
   },
 };
 
-
-
-
 /**
  * สร้างหน้าใหม่วันละครั้ง (13 ก.ย. 2569)
  *
  * เดิมหน้าแรกเป็น static ล้วน HTML ที่ Vercel เสิร์ฟจึงค้างตั้งแต่ deploy ครั้งล่าสุด
- * วัดจริงเมื่อ 13 ก.ย. พบว่าอายุแคชอยู่ที่ 13 วัน ทำให้โปร 9.9 ที่หมดเขตไปแล้ว
- * ยังถูกส่งให้ Googlebot อยู่ทุกครั้ง ทั้งที่โค้ดมีชั้นซ่อนฝั่งเบราว์เซอร์ไว้แล้ว
- *
  * ตั้งให้สร้างใหม่วันละครั้ง เนื้อหาที่ผูกกับวันจึงค้างได้ไม่เกินหนึ่งวัน
  * ไม่กระทบความเร็ว เพราะผู้เข้าชมยังได้หน้าจากแคชเหมือนเดิม
  */
@@ -86,38 +114,70 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(homeFaqs))} />
 
-      {/* ---------- HERO ---------- */}
-      <section className="hero-mesh relative overflow-hidden">
-        <div className="wrap relative grid gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:pt-20 lg:pb-24">
-          <div>
-            <p className="eyebrow">
-              <IconPin className="h-4 w-4" />
-              ที่ตั้ง ต.สันกำแพง · รับงานเมืองเชียงใหม่ สันทราย ครบทุกตำบล · หางดงฝั่งเหนือ สันกำแพง แม่ออน สารภี ดอยสะเก็ด
+      {/* ---------- 1. DEEP NAVY MODERN SPLIT HERO ---------- */}
+      <section className="hero-navy relative overflow-hidden text-white">
+        <div className="wrap relative grid gap-10 pt-10 pb-20 sm:pt-14 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-14 lg:pt-16 lg:pb-28">
+          <div className="min-w-0">
+            <p className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-sky-300/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-sky-100 backdrop-blur-md">
+              <IconPin className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+              <span>
+                ที่ตั้ง ต.สันกำแพง · ไม่มีค่าเดินทาง {districtCoverage.length} อำเภอ {coverageTotal} ตำบล เชียงใหม่
+              </span>
             </p>
 
-            <h1 className="mt-5 text-[clamp(1.75rem,1.25rem+2.2vw,2.9rem)] leading-[1.32] font-extrabold text-balance">
+            <h1 className="mt-5 text-[clamp(1.9rem,1.35rem+2.4vw,3.25rem)] leading-[1.28] font-extrabold text-white text-balance">
               ช่างแอร์เชียงใหม่ ล้างแอร์ ซ่อมแอร์{" "}
-              <span className="text-accent">ถึงบ้าน</span>
+              <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-sky-300 bg-clip-text text-transparent">
+                ถึงบ้าน
+              </span>
             </h1>
 
             {/*
               คำว่า ติดตั้งแอร์ / ย้ายแอร์ / เติมน้ำยาแอร์ เป็นลิงก์ไปหน้าที่ตั้งใจให้ติดคำนั้น (24 ก.ย. 2569)
-              Search Console บอกว่า Google เอาหน้าแรกไปติดคำพวกนี้แทนหน้าเฉพาะ
-              (ติดตั้งแอร์ เชียงใหม่: หน้าแรก 169 แสดงผล vs หน้า tid-tang-air 6 · ย้ายแอร์: หน้าแรก 13 vs yai-air 4
-              · เติมน้ำยาแอร์: หน้าแรก 105 vs price/repair 15) เพราะหน้าแรกพูดถึงคำเหล่านี้เป็นข้อความเฉย ๆ
-              โดยไม่ชี้ไปหน้าเฉพาะเลย ลิงก์พร้อมข้อความตรงคำจึงเป็นการบอก Google ว่าหน้าไหนคือหน้าหลักของคำนั้น
+              เพื่อส่งสัญญาณชัดไปยังหน้าเฉพาะของแต่ละบริการ
             */}
-            <p className="lead mt-5 max-w-xl">
+            <p className="mt-5 max-w-xl text-base leading-[1.9] text-slate-200 sm:text-[1.1rem]">
               ผมช่างอาร์ม ช่างผู้รับผิดชอบงานของโปรเฟรชแคร์ รับล้างแอร์ ซ่อมแอร์{" "}
-              <Link href="/service/tid-tang-air" className="font-semibold text-brand-700 hover:underline">ติดตั้งแอร์</Link>{" "}
-              <Link href="/service/yai-air" className="font-semibold text-brand-700 hover:underline">ย้ายแอร์</Link>{" "}
+              <Link
+                href="/service/tid-tang-air"
+                className="font-semibold text-sky-300 underline decoration-sky-400/50 underline-offset-4 hover:text-white"
+              >
+                ติดตั้งแอร์
+              </Link>{" "}
+              <Link
+                href="/service/yai-air"
+                className="font-semibold text-sky-300 underline decoration-sky-400/50 underline-offset-4 hover:text-white"
+              >
+                ย้ายแอร์
+              </Link>{" "}
               และล้างเครื่องซักผ้าทั่วเชียงใหม่ ผมแจ้งราคาให้ครบก่อนเริ่มงานทุกครั้ง{" "}
-              <Link href="/price/repair" className="font-semibold text-brand-700 hover:underline">ตรวจวัดน้ำยาให้ดูก่อนเติม</Link>{" "}
+              <Link
+                href="/price/repair"
+                className="font-semibold text-sky-300 underline decoration-sky-400/50 underline-offset-4 hover:text-white"
+              >
+                ตรวจวัดน้ำยาให้ดูก่อนเติม
+              </Link>{" "}
               และหากการซ่อมไม่คุ้มกับอายุเครื่อง ผมจะแจ้งตามจริง
             </p>
 
+            <ul className="mt-6 flex max-w-xl flex-wrap gap-2">
+              {[
+                "แจ้งราคาก่อนทำ",
+                `ไม่มีค่าเดินทาง ${districtCoverage.length} อำเภอ`,
+                "รับประกันงานล้าง 30 วัน",
+              ].map((pill) => (
+                <li
+                  key={pill}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-xs font-semibold text-sky-50 sm:text-sm"
+                >
+                  <IconCheck className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
+                  <span>{pill}</span>
+                </li>
+              ))}
+            </ul>
+
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={`tel:${site.phoneTel}`} className="btn-call px-7 py-4 text-lg" data-cta="hero-call">
+              <a href={`tel:${site.phoneTel}`} className="btn-warm px-7 py-4 text-base sm:text-lg" data-cta="hero-call">
                 <IconPhone className="h-5 w-5" />
                 โทรถามคิววันนี้
               </a>
@@ -125,7 +185,7 @@ export default function Home() {
                 href={site.lineUrl}
                 target="_blank"
                 rel="noopener"
-                className="btn-line px-7 py-4 text-lg"
+                className="btn-line px-7 py-4 text-base sm:text-lg"
                 data-cta="hero-line"
               >
                 <IconLine className="h-5 w-5" />
@@ -133,19 +193,60 @@ export default function Home() {
               </a>
             </div>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-ink-soft">
+            <p className="mt-3.5 max-w-xl text-sm leading-6 text-slate-300">
               ส่งรูปแอร์หรือคลิปอาการ พร้อมแจ้งจำนวนเครื่องและพื้นที่ให้บริการ
               ผมประเมินเบื้องต้นให้ฟรี สอบถามก่อนตัดสินใจได้
             </p>
-            <ul className="mt-4 flex max-w-xl flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-brand-700">
-              <li>✓ แจ้งราคาก่อนทำ</li>
-              <li>✓ ไม่มีค่าเดินทางเพิ่มในพื้นที่บริการ</li>
-              <li>✓ รับประกันงานล้าง 30 วัน</li>
-            </ul>
+          </div>
 
-            <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
+          {/* Right column: Layered photo composition with 2 floating glass cards (strictly inside bounds at 320px/375px) */}
+          <div className="relative min-w-0">
+            <div className="overflow-hidden rounded-[28px] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.55)] ring-1 ring-white/20">
+              <Image
+                src={heroPhotos.home.src}
+                alt={heroPhotos.home.alt}
+                width={900}
+                height={1200}
+                // รูปนี้คือ LCP ของหน้าแรก ต้องคง priority ไว้เสมอ (วัดจริง A/B 18 ส.ค. 2569)
+                priority
+                sizes="(max-width: 1024px) 100vw, 44vw"
+                className="h-[23rem] w-full object-cover sm:h-[30rem]"
+                style={{ objectPosition: heroPhotos.home.position }}
+              />
+            </div>
+
+            {/* Floating Glass Card #1 (Top-Right) */}
+            <div className="absolute top-3 right-3 max-w-[calc(100%-1.5rem)] rounded-2xl bg-white/92 px-3.5 py-2.5 text-slate-900 shadow-2xl ring-1 ring-white/60 backdrop-blur-md sm:top-4 sm:right-4 sm:px-4 sm:py-3">
+              <p className="text-sm font-extrabold text-slate-900 sm:text-base">
+                ล้างแอร์เริ่ม <span className="whitespace-nowrap text-brand-700">{p.wash.stdBulk}.-</span>
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-slate-600">
+                3 เครื่องขึ้นไป · เดี่ยว <span className="whitespace-nowrap font-bold text-slate-800">{p.wash.std}.-</span>
+              </p>
+            </div>
+
+            {/* Floating Glass Card #2 (Bottom-Left) */}
+            <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl border border-white/20 bg-[#0B192C]/88 px-4 py-3 text-white shadow-2xl backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:py-3.5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-400/20 text-sky-300 ring-1 ring-sky-300/30">
+                <IconShield className="h-5 w-5" />
+              </span>
+              <span className="min-w-0 text-xs leading-snug sm:text-sm">
+                <strong className="block font-bold text-white">แจ้งราคาก่อนเริ่มงานทุกครั้ง</strong>
+                <span className="mt-0.5 block text-slate-200">ไม่เติมน้ำยาถ้าไม่พร่อง · ชำระหลังงานเสร็จ</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 2. FLOATING FULL-WIDTH TRUST METRICS BAR ---------- */}
+      <section className="relative z-10 bg-sand pb-6 sm:pb-8" aria-label="จุดเด่นและมาตรฐานบริการ">
+        <div className="wrap">
+          <div className="-mt-10 rounded-[24px] border border-slate-200/90 bg-white p-5 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.14)] sm:-mt-12 sm:p-7">
+            <dl className="grid grid-cols-2 gap-x-5 gap-y-5 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-slate-200/80">
               {[
                 {
+                  id: "rate",
                   k: (
                     <>
                       เริ่ม <span className="whitespace-nowrap">{p.wash.stdBulk}.-</span>
@@ -153,76 +254,48 @@ export default function Home() {
                   ),
                   v: (
                     <>
-                      เมื่อใช้บริการตั้งแต่ 3 เครื่องขึ้นไป · เครื่องเดียว{" "}
-                      <span className="whitespace-nowrap">{p.wash.std}.-</span>
+                      ล้าง 3 เครื่องขึ้นไป · เดี่ยว <span className="whitespace-nowrap">{p.wash.std}.-</span>
                     </>
                   ),
-                  id: "wash-rate",
                 },
                 {
-                  k: <span className="whitespace-nowrap">24 ชม.</span>,
-                  v: "ปกติเข้าหน้างานได้ใน 24 ชม. ยกเว้นช่วง ก.พ.–เม.ย. ที่คิวแน่นทั้งจังหวัด",
-                  id: "sla",
+                  id: "proof",
+                  k: (
+                    <span className="whitespace-nowrap">
+                      {workCases.length} เคส · {jobs.length} งาน
+                    </span>
+                  ),
+                  v: "ภาพหน้างานจริงก่อน–หลัง",
                 },
                 {
-                  k: <span className="whitespace-nowrap">30 วัน</span>,
-                  v: "รับประกันงานล้าง",
                   id: "warranty",
+                  k: <span className="whitespace-nowrap">30–60 วัน</span>,
+                  v: "รับประกันน้ำหยด · ติดตั้งสูงสุด 1 ปี",
                 },
                 {
-                  k: "ทุกยี่ห้อหลัก",
-                  v: "รับล้างและซ่อมแบรนด์ที่จำหน่ายในไทย",
-                  id: "brands",
+                  id: "coverage",
+                  k: (
+                    <span className="whitespace-nowrap">
+                      {districtCoverage.length} อำเภอ · {coverageTotal} ตำบล
+                    </span>
+                  ),
+                  v: "ไม่มีค่าเดินทาง · ออกใบกำกับภาษีได้",
                 },
-              ].map((s) => (
-                <div key={s.id} className="bento">
-                  <dt className="text-xl font-extrabold text-brand-700 sm:text-2xl">{s.k}</dt>
-                  <dd className="mt-1 text-sm leading-6 text-ink-soft">{s.v}</dd>
+              ].map((m) => (
+                <div key={m.id} className="min-w-0 lg:px-6 lg:first:pl-2 lg:last:pr-2">
+                  <dt className="text-lg font-extrabold text-brand-700 sm:text-xl lg:text-[1.35rem]">{m.k}</dt>
+                  <dd className="mt-1 text-xs leading-6 text-ink-soft sm:text-sm">{m.v}</dd>
                 </div>
               ))}
             </dl>
-          </div>
-
-          <div className="relative">
-            <div className="overflow-hidden rounded-3xl shadow-lift ring-1 ring-slate-200">
-              <Image
-                src={heroPhotos.home.src}
-                alt={heroPhotos.home.alt}
-                width={900}
-                height={1200}
-                // รูปนี้คือ LCP ของหน้าแรก คือสิ่งที่ Google จับเวลาว่าหน้าโหลดเสร็จเมื่อไร
-                // ของเดิมตั้ง loading="lazy" กับ fetchPriority="low" ซึ่งสั่งให้เบราว์เซอร์
-                // ถ่วงรูปที่สำคัญที่สุดไว้ท้ายคิว ทำให้ LCP ช้ากว่าหน้าอื่นที่ใช้ priority ราว 1-2 วินาที
-                //
-                // เคยลองเปลี่ยนเป็น preload เฉพาะจอใหญ่ (18 ส.ค. 2569) เพราะบนมือถือ
-                // Lighthouse บอกว่า LCP เป็นย่อหน้าข้อความ ไม่ใช่รูปนี้ จึงคิดว่า preload เสียเปล่า
-                // วัดจริง 3 รอบต่อฝั่งแล้วกลับแย่ลง: LCP มือถือ 3,456 -> 4,524 ms (แกว่ง ±311)
-                // คะแนนดิบ 89/92/89 -> 78/81/81 ไม่ทับกันเลย จึงถอนกลับมาใช้ priority
-                // ห้ามลองซ้ำโดยไม่วัด ต่อให้เหตุผลบนกระดาษดูเข้าท่าแค่ไหน
-                priority
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                className="h-[24rem] w-full object-cover sm:h-[30rem]"
-                style={{ objectPosition: heroPhotos.home.position }}
-              />
-            </div>
-            <div className="card glass absolute -bottom-5 left-4 flex items-center gap-3 px-4 py-3 sm:left-6">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70">
-                <IconShield className="h-5 w-5" />
-              </span>
-              <span className="text-sm leading-snug">
-                <strong className="block text-ink">แจ้งราคาก่อนเริ่มงาน</strong>
-                <span className="text-ink-soft">หากพบรายการเพิ่มเติมที่หน้างาน ผมจะแจ้งและขอความเห็นชอบก่อนดำเนินการ</span>
-              </span>
-            </div>
           </div>
         </div>
       </section>
 
       {/* ลำดับหน้าแรก (29 ก.ย. 2569 เจ้าของสั่ง "เสนอก่อน ตามด้วยรีวิว"):
-          บริการ → จองคิวติดตั้ง → ราคา → จุดต่าง → งานจริง → ความเห็นลูกค้า → ลิงก์ผลงาน
-          ห้ามย้ายรูปงานจริงกลับขึ้นไปไว้ใต้ HERO */}
-      {/* ---------- บริการ ---------- */}
-      <section className="section bg-sand" id="services">
+          บริการ → จองคิวติดตั้ง → ราคา → จุดต่าง/ขั้นตอน → งานจริง → ความเห็นลูกค้า → ลิงก์ผลงาน */}
+      {/* ---------- 3. SERVICES ASYMMETRIC BENTO GRID ---------- */}
+      <section className="section bg-sand pt-10 sm:pt-14" id="services">
         <div className="wrap">
           <div className="max-w-2xl">
             <p className="eyebrow">
@@ -232,36 +305,141 @@ export default function Home() {
             <h2 className="h2 mt-4">ดูแลงานแอร์และเครื่องซักผ้าถึงบ้าน</h2>
             <p className="lead mt-3">
               ตั้งแต่การล้างแอร์ประจำปี ซ่อมอาการเสีย{" "}
-              <Link href="/service/tid-tang-air" className="font-semibold text-brand-700 hover:underline">ติดตั้งเครื่องใหม่</Link>{" "}
-              <Link href="/service/yai-air" className="font-semibold text-brand-700 hover:underline">ย้ายแอร์</Link>{" "}
-              <Link href="/customer/condo" className="font-semibold text-brand-700 hover:underline">ล้างแอร์คอนโด</Link>{" "}
+              <Link href="/service/tid-tang-air" className="font-semibold text-brand-700 hover:underline">
+                ติดตั้งเครื่องใหม่
+              </Link>{" "}
+              <Link href="/service/yai-air" className="font-semibold text-brand-700 hover:underline">
+                ย้ายแอร์
+              </Link>{" "}
+              <Link href="/customer/condo" className="font-semibold text-brand-700 hover:underline">
+                ล้างแอร์คอนโด
+              </Link>{" "}
               ขายแอร์ใหม่และมือสองแบบ{" "}
-              <Link href="/service/khai-air" className="font-semibold text-brand-700 hover:underline">ร้านแอร์เชียงใหม่</Link>{" "}
+              <Link href="/service/khai-air" className="font-semibold text-brand-700 hover:underline">
+                ร้านแอร์เชียงใหม่
+              </Link>{" "}
               ไปจนถึงการถอดล้างถังเครื่องซักผ้า ราคาที่แสดงคือราคาที่ชำระจริง ไม่มีค่าเดินทางเพิ่มในพื้นที่บริการ
             </p>
-            {/* ทางเข้าหน้าคอนโด (30 ก.ย. 2569) เจ้าของหาหน้าคอนโดไม่เจอ เพราะเดิมมีลิงก์แค่ท้ายเว็บ */}
-            <Link href="/condo" className="card group mt-6 flex items-center justify-between gap-4 p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift" data-cta="home-condo-dir">
-              <span>
-                <span className="block text-lg font-bold text-ink group-hover:text-brand-700">อยู่คอนโด? ค้นชื่ออาคารของคุณ</span>
-                <span className="mt-1 block text-sm leading-6 text-ink-soft">คอนโด {condoDirectory.length} โครงการในเชียงใหม่ ทุกอาคารมีหน้าของตัวเอง พร้อมข้อมูลอาคารและราคาล้างแอร์ถึงห้อง</span>
-              </span>
-              <IconChevron className="h-5 w-5 shrink-0 text-brand-700" />
-            </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {/* ทางเข้าหน้าคอนโด (30 ก.ย. 2569) */}
+          <Link
+            href="/condo"
+            className="card group mt-7 flex items-center justify-between gap-4 rounded-[22px] border border-sky-200/80 bg-white p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift sm:p-6"
+            data-cta="home-condo-dir"
+          >
+            <span className="flex items-start gap-3.5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70">
+                <IconPin className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-base font-bold text-ink group-hover:text-brand-700 sm:text-lg">
+                  อยู่คอนโด? ค้นชื่ออาคารของคุณ
+                </span>
+                <span className="mt-1 block text-sm leading-6 text-ink-soft">
+                  คอนโด {condoDirectory.length} โครงการในเชียงใหม่ ทุกอาคารมีหน้าของตัวเอง พร้อมข้อมูลอาคารและราคาล้างแอร์ถึงห้อง
+                </span>
+              </span>
+            </span>
+            <IconChevron className="h-5 w-5 shrink-0 text-brand-700 transition-transform group-hover:translate-x-1" />
+          </Link>
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-12">
             {featuredServices.map((s) => {
               const Icon = serviceIcons[s.icon as keyof typeof serviceIcons];
+              const tag = serviceTags[s.slug];
+
+              if (s.slug === "lang-air") {
+                return (
+                  <Link
+                    key={s.slug}
+                    href={`/service/${s.slug}`}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0F294A] via-[#0E3A63] to-[#0C4A6E] p-7 text-white shadow-lift ring-1 ring-sky-400/30 transition-all hover:-translate-y-0.5 sm:p-8 lg:col-span-7"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-400/20 text-sky-200 ring-1 ring-sky-300/30">
+                          <Icon className="h-6 w-6" />
+                        </span>
+                        {tag && (
+                          <span className="rounded-full border border-sky-300/30 bg-sky-400/20 px-3 py-1 text-xs font-bold text-sky-100">
+                            {tag}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-5 text-2xl font-extrabold text-white">
+                        {s.navLabel ?? `${s.name}เชียงใหม่`}
+                      </h3>
+                      <p className="mt-2.5 max-w-xl text-sm leading-7 text-sky-100/90 sm:text-[15px]">
+                        {s.short}
+                      </p>
+                    </div>
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/20 px-4 py-1.5 text-sm font-bold text-sky-100 ring-1 ring-sky-300/30">
+                        {s.priceLabel}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-sky-200 group-hover:text-white">
+                        ดูรายละเอียดและขั้นตอน
+                        <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              }
+
+              if (s.slug === "lang-washing-machine") {
+                return (
+                  <Link
+                    key={s.slug}
+                    href={`/service/${s.slug}`}
+                    className="group flex flex-col gap-5 rounded-[24px] border border-sky-200/80 bg-gradient-to-r from-white via-white to-sky-50 p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift sm:flex-row sm:items-center sm:justify-between sm:p-7 lg:col-span-12"
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70 transition-colors group-hover:bg-brand-700 group-hover:text-white">
+                        <Icon className="h-6 w-6" />
+                      </span>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-lg font-bold text-ink group-hover:text-brand-700 sm:text-xl">
+                            {s.navLabel ?? `${s.name}เชียงใหม่`}
+                          </h3>
+                          {tag && (
+                            <span className="rounded-full border border-sky-200/80 bg-sky-50 px-2.5 py-0.5 text-xs font-bold text-brand-700">
+                              {tag}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1.5 text-sm leading-7 text-ink-soft">{s.short}</p>
+                      </div>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-brand-700 ring-1 ring-sky-200/80 group-hover:bg-brand-700 group-hover:text-white">
+                      {s.priceLabel}
+                      <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                );
+              }
+
+              const spanClass = s.slug === "som-air" ? "lg:col-span-5" : "lg:col-span-4";
               return (
                 <Link
                   key={s.slug}
                   href={`/service/${s.slug}`}
-                  className="card group flex flex-col p-6 transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                  className={`card group flex flex-col rounded-[24px] p-6 transition-all hover:-translate-y-0.5 hover:shadow-lift ${spanClass}`}
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70 transition-colors group-hover:bg-brand-700 group-hover:text-white group-hover:ring-brand-700">
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold">{s.navLabel ?? `${s.name}เชียงใหม่`}</h3>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70 transition-colors group-hover:bg-brand-700 group-hover:text-white">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    {tag && (
+                      <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-ink-soft">
+                        {tag}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-4 text-lg font-bold text-ink group-hover:text-brand-700">
+                    {s.navLabel ?? `${s.name}เชียงใหม่`}
+                  </h3>
                   <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{s.short}</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
                     {s.priceLabel}
@@ -271,6 +449,7 @@ export default function Home() {
               );
             })}
           </div>
+
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/price" className="btn-ghost" data-cta="home-price-all">
               ดูบริการและราคาทั้งหมด
@@ -284,26 +463,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- จองคิวติดตั้งล่วงหน้า (บริการประจำ ไม่ผูกกับวันแคมเปญ)
-           โปรตามฤดูกาล (9.9 / 10.10 / 11.11) ให้ห่อด้วย <PromoWindow until="..."> แล้ววางไว้เหนือการ์ดนี้
-           และต้องถอดโค้ดออกจริงเมื่อจบแคมเปญ เพราะหน้านี้ prerender ไว้ล่วงหน้า
-           ถ้าปล่อยไว้ ตัว HTML ที่ส่งให้ Google ยังมีโปรที่หมดอายุติดอยู่ แม้ผู้ใช้จะไม่เห็น ---------- */}
-      <section className="section bg-white" id="install-booking">
+      {/* ---------- จองคิวติดตั้งล่วงหน้า (บริการประจำ ไม่ผูกกับวันแคมเปญ) ---------- */}
+      <section className="section bg-sand pt-0" id="install-booking">
         <div className="wrap space-y-5">
-          {/* จองคิวก่อนหมอกควัน (11 พ.ย. 2569) ราคาปกติ ไม่ใช่โปรลดราคา — ซ่อนอัตโนมัติหลัง 31 ม.ค. 2570
-              แต่ต้องถอดโค้ดออกจริงต้น ก.พ. 2570 ตามกติกา PromoWindow ด้านบน */}
+          {/* จองคิวก่อนหมอกควัน (11 พ.ย. 2569) ราคาปกติ ไม่ใช่โปรลดราคา — ซ่อนอัตโนมัติหลัง 31 ม.ค. 2570 */}
           <PromoWindow until="2027-01-31T23:59:59+07:00">
             <PreSmokeBooking />
           </PromoWindow>
 
-          <div className="card overflow-hidden border border-sky-200/70 bg-gradient-to-br from-white to-sky-50/60 p-6 sm:p-8">
+          <div className="card overflow-hidden rounded-[24px] border border-sky-200/80 bg-white p-6 sm:p-8">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
                 <p className="eyebrow">
                   <IconClock className="h-3.5 w-3.5" />
                   สั่งแอร์ออนไลน์มาเอง
                 </p>
-                <h2 className="mt-3 text-xl font-extrabold sm:text-2xl">
+                <h2 className="mt-3 text-xl font-extrabold text-ink sm:text-2xl">
                   กดสั่งแอร์จาก Shopee, Lazada หรือ TikTok แล้ว จองคิวติดตั้งล่วงหน้าได้
                 </h2>
                 <p className="mt-3 text-[15px] leading-8 text-ink-soft">
@@ -323,31 +498,22 @@ export default function Home() {
                   <IconLine className="h-5 w-5" />
                   แจ้งวันของถึงทาง LINE
                 </a>
-                <Link
-                  href="/customer/sue-air-online"
-                  className="btn-ghost"
-                  data-cta="home-99-page"
-                >
+                <Link href="/customer/sue-air-online" className="btn-ghost" data-cta="home-99-page">
                   ดูรายละเอียดการติดตั้ง
                   <IconChevron className="h-4 w-4" />
                 </Link>
-                <Link
-                  href="/service/tid-tang-air"
-                  className="btn-ghost"
-                  data-cta="home-install-service"
-                >
+                <Link href="/service/tid-tang-air" className="btn-ghost" data-cta="home-install-service">
                   ราคาติดตั้งแอร์ทุกขนาด BTU
                   <IconChevron className="h-4 w-4" />
                 </Link>
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* ---------- ราคา ---------- */}
-      <section className="section bg-sand" id="price">
+      {/* ---------- 4. STANDOUT BEST-SELLER PRICING SECTION ---------- */}
+      <section className="section bg-white" id="price">
         <div className="wrap">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">
@@ -360,19 +526,31 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
             {[
               {
-                name: "ล้างแอร์ธรรมดา", price: p.wash.std, unit: "บาท / เครื่อง",
-                href: "/service/lang-air", linkLabel: "รายละเอียดล้างแอร์เชียงใหม่",
-                note: "9,000–18,000 BTU · รับประกัน 30 วัน",
-                feats: ["ล้างฟิลเตอร์และหน้ากาก", "ล้างคอยล์เย็น–คอยล์ร้อน", "ฉีดล้างใบพัดกรงกระรอก", `3 เครื่องขึ้นไป เครื่องละ ${p.wash.stdBulk}.-`],
+                name: "ล้างแอร์ธรรมดา",
+                tag: "คุ้มค่าที่สุด",
+                price: p.wash.std,
+                unit: "บาท / เครื่อง",
+                href: "/service/lang-air",
+                linkLabel: "รายละเอียดล้างแอร์เชียงใหม่",
+                note: `${btu.washStd} BTU · รับประกัน 30 วัน`,
+                feats: [
+                  "ล้างฟิลเตอร์และหน้ากาก",
+                  "ล้างคอยล์เย็น–คอยล์ร้อน",
+                  "ฉีดล้างใบพัดกรงกระรอก",
+                  `3 เครื่องขึ้นไป เครื่องละ ${p.wash.stdBulk}.-`,
+                ],
+                popular: false,
               },
               {
-                // ราคานี้เคยพิมพ์ไว้ตรง ๆ ว่า 2,000 แล้วค้างเมื่อเจ้าของปรับราคา 5 ส.ค. 2569
-                // ตัวดักราคาจับไม่ได้เพราะคำว่า "บาท" อยู่คนละฟิลด์ ตอนนี้ดึงจาก p แล้ว
-                name: "Premium Full Wash", price: p.wash.premium, unit: "บาท / เครื่อง",
-                href: "/service/lang-air", linkLabel: "ล้างธรรมดากับถอดล้างต่างกันอย่างไร",
+                name: "Premium Full Wash",
+                tag: "ล้างละเอียดที่สุด",
+                price: p.wash.premium,
+                unit: "บาท / เครื่อง",
+                href: "/service/lang-air",
+                linkLabel: "ล้างธรรมดากับถอดล้างต่างกันอย่างไร",
                 note: `ถอดล้าง 100% · ${p.wash.premiumNote} · รับประกัน 60 วัน`,
                 feats: [
                   "ถอดชิ้นส่วนล้างแยกทุกชิ้น",
@@ -383,59 +561,116 @@ export default function Home() {
                 popular: true,
               },
               {
-                name: "ติดตั้งแอร์ใหม่", price: p.install.small, unit: "บาท เริ่มต้น",
-                // ลิงก์ไปหน้าติดตั้งโดยตรง เพื่อให้ Google เลิกเอาหน้าแรกไปติดคำ "ติดตั้งแอร์ เชียงใหม่"
-                href: "/service/tid-tang-air", linkLabel: "ติดตั้งแอร์เชียงใหม่ รวมอะไรบ้าง",
-                note: "9k–12k BTU · รับประกันสูงสุด 1 ปี",
-                feats: ["แวคคั่มระบบเต็มขั้นตอน", "ขาแขวน ท่อ และรางครอบ", "ตั้งระดับกันน้ำหยด", `${btu.installLarge} BTU ราคา ${p.install.large}.-`],
+                name: "ติดตั้งแอร์ใหม่",
+                tag: "รวมอุปกรณ์ครบ",
+                price: p.install.small,
+                unit: "บาท เริ่มต้น",
+                href: "/service/tid-tang-air",
+                linkLabel: "ติดตั้งแอร์เชียงใหม่ รวมอะไรบ้าง",
+                note: `${btu.installSmall} BTU · รับประกันสูงสุด 1 ปี`,
+                feats: [
+                  "แวคคั่มระบบเต็มขั้นตอน",
+                  "ขาแขวน ท่อ และรางครอบ",
+                  "ตั้งระดับกันน้ำหยด",
+                  `${btu.installLarge} BTU ราคา ${p.install.large}.-`,
+                ],
+                popular: false,
               },
-            ].map((pkg) => (
-              <div
-                key={pkg.name}
-                className={`card relative flex flex-col p-6 ${pkg.popular ? "shadow-lift ring-2 ring-brand-500" : ""}`}
-              >
-                {/* ป้ายอยู่ในการ์ด ไม่ลอยเหนือขอบ เพราะ .card มี overflow-hidden ป้ายที่ลอยจะถูกตัดครึ่ง */}
-                {pkg.popular && (
-                  <span className="mb-3 self-start rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white">
-                    ล้างละเอียดที่สุด
+            ].map((pkg) =>
+              pkg.popular ? (
+                <div
+                  key={pkg.name}
+                  className="relative flex flex-col rounded-[24px] bg-gradient-to-b from-[#0F294A] to-[#0B1E38] p-7 text-white shadow-[0_28px_60px_-15px_rgba(14,116,144,0.35)] ring-2 ring-sky-400 sm:p-8 lg:-my-3"
+                >
+                  <span className="mb-4 inline-flex self-start rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 px-3.5 py-1 text-xs font-extrabold text-slate-950">
+                    {pkg.tag}
                   </span>
-                )}
-                <h3 className="text-lg font-bold">{pkg.name}</h3>
-                <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                  <span className="text-3xl font-extrabold whitespace-nowrap text-brand-700 sm:text-4xl">{pkg.price}</span>
-                  <span className="text-sm whitespace-nowrap text-ink-soft">{pkg.unit}</span>
-                </p>
-                <p className="mt-1.5 text-xs text-ink-soft">{pkg.note}</p>
-                <ul className="mt-5 flex-1 space-y-2.5">
-                  {pkg.feats.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm leading-7 text-ink-soft">
-                      <IconCheck className="mt-1.5 h-4 w-4 shrink-0 text-mint" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex flex-col gap-2.5">
-                  <a
-                    href={site.lineUrl}
-                    target="_blank"
-                    rel="noopener"
-                    className="btn-line w-full py-3 text-sm"
-                    data-cta="price-card-line"
-                  >
-                    <IconLine className="h-4 w-4" />
-                    จองคิวทาง LINE
-                  </a>
-                  <Link href={pkg.href} className="inline-flex min-h-11 items-center justify-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
-                    {pkg.linkLabel}
-                    <IconChevron className="h-4 w-4" />
-                  </Link>
+                  <h3 className="text-xl font-extrabold text-white">{pkg.name}</h3>
+                  <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                    <span className="text-3xl font-extrabold whitespace-nowrap text-white sm:text-4xl">
+                      {pkg.price}
+                    </span>
+                    <span className="text-sm whitespace-nowrap text-sky-200">{pkg.unit}</span>
+                  </p>
+                  <p className="mt-1.5 text-xs text-sky-200/90">{pkg.note}</p>
+                  <ul className="mt-6 flex-1 space-y-2.5">
+                    {pkg.feats.map((f) => (
+                      <li key={f} className="flex items-start gap-2.5 text-sm leading-7 text-slate-100">
+                        <IconCheck className="mt-1.5 h-4 w-4 shrink-0 text-emerald-300" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-7 flex flex-col gap-2.5">
+                    <a
+                      href={site.lineUrl}
+                      target="_blank"
+                      rel="noopener"
+                      className="btn-line w-full py-3.5 text-sm"
+                      data-cta="price-card-line"
+                    >
+                      <IconLine className="h-4 w-4" />
+                      จองคิวทาง LINE
+                    </a>
+                    <Link
+                      href={pkg.href}
+                      className="inline-flex min-h-11 items-center justify-center gap-1 text-sm font-semibold text-sky-200 hover:text-white hover:underline"
+                    >
+                      {pkg.linkLabel}
+                      <IconChevron className="h-4 w-4" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ) : (
+                <div
+                  key={pkg.name}
+                  className="relative flex flex-col rounded-[24px] border border-slate-200/90 bg-slate-50/80 p-7 transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                >
+                  <span className="mb-4 inline-flex self-start rounded-full border border-sky-200/80 bg-sky-50 px-3 py-1 text-xs font-bold text-brand-700">
+                    {pkg.tag}
+                  </span>
+                  <h3 className="text-lg font-bold text-ink">{pkg.name}</h3>
+                  <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                    <span className="text-3xl font-extrabold whitespace-nowrap text-brand-700 sm:text-4xl">
+                      {pkg.price}
+                    </span>
+                    <span className="text-sm whitespace-nowrap text-ink-soft">{pkg.unit}</span>
+                  </p>
+                  <p className="mt-1.5 text-xs text-ink-soft">{pkg.note}</p>
+                  <ul className="mt-5 flex-1 space-y-2.5">
+                    {pkg.feats.map((f) => (
+                      <li key={f} className="flex items-start gap-2.5 text-sm leading-7 text-ink-soft">
+                        <IconCheck className="mt-1.5 h-4 w-4 shrink-0 text-mint" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6 flex flex-col gap-2.5">
+                    <a
+                      href={site.lineUrl}
+                      target="_blank"
+                      rel="noopener"
+                      className="btn-line w-full py-3 text-sm"
+                      data-cta="price-card-line"
+                    >
+                      <IconLine className="h-4 w-4" />
+                      จองคิวทาง LINE
+                    </a>
+                    <Link
+                      href={pkg.href}
+                      className="inline-flex min-h-11 items-center justify-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+                    >
+                      {pkg.linkLabel}
+                      <IconChevron className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
+              ),
+            )}
           </div>
 
           {/* เครื่องคิดค่าบริการ ลูกค้าหลายเครื่องเห็นยอดรวมทันทีและส่งรายการเข้า LINE ได้ */}
-          <div className="mx-auto mt-10 max-w-3xl">
+          <div className="mx-auto mt-12 max-w-3xl rounded-[28px] bg-sand p-2.5 ring-1 ring-slate-200/80 sm:p-4">
             <PriceCalculator rows={calcRows()} lineAir={site.lineId} lineWasher={site.lineId2} />
           </div>
 
@@ -452,30 +687,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- จุดต่างจากคู่แข่ง (Bento Grid 7+5 / 5+7) ---------- */}
-      <section className="section bg-white">
+      {/* ---------- 5. DEEP NAVY VISUAL BREAK: HIGHLIGHTS BENTO + 4-STEP PROCESS ---------- */}
+      <section className="section bg-[#0B192C] text-white">
         <div className="wrap">
           <div className="max-w-2xl">
-            <p className="eyebrow">
-              <IconShield className="h-3.5 w-3.5" />
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-sky-100">
+              <IconShield className="h-3.5 w-3.5 text-sky-300" />
               เทียบแล้วต่างอย่างไร
             </p>
-            <h2 className="h2 mt-4">4 เรื่องที่ผมให้ความสำคัญเป็นพิเศษ</h2>
+            <h2 className="h2 mt-4 text-white">4 เรื่องที่ผมให้ความสำคัญเป็นพิเศษ</h2>
           </div>
+
           <div className="mt-9 grid gap-5 lg:grid-cols-12">
             {homeEdges.map((e, idx) => {
               const Icon = serviceIcons[e.icon as keyof typeof serviceIcons];
-              const featured = idx === 0 || idx === 3;
-              const span = featured ? "lg:col-span-7 bg-gradient-to-br from-white to-sky-50/60" : "lg:col-span-5";
+              const span = idx === 0 || idx === 3 ? "lg:col-span-7" : "lg:col-span-5";
               return (
-                <div key={e.title} className={`card flex gap-4 p-6 transition-all hover:-translate-y-0.5 ${span}`}>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70">
+                <div key={e.title} className={`card-dark-glass flex gap-4 p-6 sm:p-7 ${span}`}>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-sky-400/15 text-sky-300 ring-1 ring-sky-300/30">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div className="flex flex-col">
-                    <h3 className="font-bold text-ink">{e.title}</h3>
-                    <p className="mt-1.5 flex-1 text-sm leading-7 text-ink-soft">{e.detail}</p>
-                    <Link href={e.link.href} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
+                    <h3 className="font-bold text-white">{e.title}</h3>
+                    <p className="mt-1.5 flex-1 text-sm leading-7 text-slate-300">{e.detail}</p>
+                    <Link
+                      href={e.link.href}
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-sky-300 hover:text-white hover:underline"
+                    >
                       {e.link.label}
                       <IconChevron className="h-4 w-4" />
                     </Link>
@@ -484,67 +722,71 @@ export default function Home() {
               );
             })}
           </div>
+
           <div className="mt-8">
-            <Link href="/price/repair" className="btn-ghost" data-cta="home-price-repair">
+            <Link
+              href="/price/repair"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5.5 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-sky-300/50 hover:bg-white/15"
+              data-cta="home-price-repair"
+            >
               ดูตารางราคาซ่อมแอร์
               <IconChevron className="h-4 w-4" />
             </Link>
           </div>
-        </div>
-      </section>
 
-      {/* ---------- ขั้นตอนการใช้บริการ 4 ขั้นตอน ---------- */}
-      <section className="section bg-sand" id="process">
-        <div className="wrap">
-          <div className="max-w-2xl">
-            <p className="eyebrow">
-              <IconClock className="h-3.5 w-3.5" />
-              เรียกช่างไม่ยุ่งยาก
-            </p>
-            <h2 className="h2 mt-4">ขั้นตอนการใช้บริการ 4 ขั้นตอนง่ายๆ</h2>
-            <p className="lead mt-3">
-              แจ้งอาการหรือจำนวนเครื่องได้ทันที ทราบราคาก่อนเริ่มงาน และชำระเมื่อตรวจรับงานเรียบร้อย
-            </p>
+          <div aria-hidden="true" className="my-14 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent sm:my-16" />
+
+          {/* ขั้นตอนการใช้บริการ 4 ขั้นตอน */}
+          <div id="process">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-sky-100">
+                <IconClock className="h-3.5 w-3.5 text-sky-300" />
+                เรียกช่างไม่ยุ่งยาก
+              </p>
+              <h2 className="h2 mt-4 text-white">ขั้นตอนการใช้บริการ 4 ขั้นตอนง่ายๆ</h2>
+              <p className="mt-3 text-base leading-8 text-slate-300 sm:text-lg">
+                แจ้งอาการหรือจำนวนเครื่องได้ทันที ทราบราคาก่อนเริ่มงาน และชำระเมื่อตรวจรับงานเรียบร้อย
+              </p>
+            </div>
+
+            <ol className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  n: "01",
+                  t: "ทัก LINE หรือโทรแจ้งอาการ",
+                  d: "ส่งรูปแอร์หรืออาการที่พบ พร้อมแจ้งจำนวนเครื่องและพื้นที่ ประเมินเบื้องต้นให้ฟรี",
+                },
+                {
+                  n: "02",
+                  t: "ช่างเข้าหน้างานตรงเวลา",
+                  d: "ยืนยันวันและช่วงเวลาที่ชัดเจน ไม่มีค่าเดินทางเพิ่มในเขตบริการ",
+                },
+                {
+                  n: "03",
+                  t: "ตรวจเช็กและแจ้งราคาก่อนทำ",
+                  d: "แจ้งยอดรวมที่แน่นอนก่อนลงมือทุกครั้ง หากมีรายการเพิ่มขอความเห็นชอบก่อนเสมอ",
+                },
+                {
+                  n: "04",
+                  t: "ส่งมอบงานพร้อมรับประกัน",
+                  d: "ทดสอบความเย็น เก็บพื้นที่เรียบร้อย ชำระหลังงานเสร็จ ไม่มีมัดจำ พร้อมรับประกันตามประเภทงาน",
+                },
+              ].map((step) => (
+                <li key={step.n} className="card-dark-glass flex flex-col p-6">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-cyan-300 text-sm font-extrabold text-slate-950 shadow-[0_8px_20px_-6px_rgba(56,189,248,0.6)]">
+                    {step.n}
+                  </span>
+                  <h3 className="mt-4 text-base font-bold text-white">{step.t}</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-300">{step.d}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                n: "1",
-                t: "ทัก LINE หรือโทรแจ้งอาการ",
-                d: "ส่งรูปแอร์หรืออาการที่พบ พร้อมแจ้งจำนวนเครื่องและพื้นที่ ประเมินเบื้องต้นให้ฟรี",
-              },
-              {
-                n: "2",
-                t: "ช่างเข้าหน้างานตรงเวลา",
-                d: "ยืนยันวันและช่วงเวลาที่ชัดเจน ไม่มีค่าเดินทางเพิ่มในเขตบริการ",
-              },
-              {
-                n: "3",
-                t: "ตรวจเช็กและแจ้งราคาก่อนทำ",
-                d: "แจ้งยอดรวมที่แน่นอนก่อนลงมือทุกครั้ง หากมีรายการเพิ่มขอความเห็นชอบก่อนเสมอ",
-              },
-              {
-                n: "4",
-                t: "ส่งมอบงานพร้อมรับประกัน",
-                d: "ทดสอบความเย็น เก็บพื้นที่เรียบร้อย ชำระหลังงานเสร็จ ไม่มีมัดจำ พร้อมรับประกันตามประเภทงาน",
-              },
-            ].map((step) => (
-              <li key={step.n} className="card flex flex-col p-6 transition-all hover:-translate-y-0.5">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-sky-50 text-base font-extrabold text-brand-700 ring-1 ring-sky-200/70">
-                  {step.n}
-                </span>
-                <h3 className="mt-4 text-base font-bold text-ink">{step.t}</h3>
-                <p className="mt-2 text-sm leading-7 text-ink-soft">{step.d}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
-      {/* ---------- งานจริง เล่าเป็นเรื่องทีละงาน แยกแอร์กับเครื่องซักผ้า (29 ก.ย. 2569)
-           เดิมวางรูปงานเดียว 74 รูปเรียงติดกัน เจ้าของขอให้เป็นเรื่องของแต่ละงานแทน
-           รูปครบทุกใบอยู่ในหน้าของแต่ละงาน /kon-lang/[id] ---------- */}
-      <section className="section bg-white">
+      {/* ---------- 6. งานจริง เล่าเป็นเรื่องทีละงาน ---------- */}
+      <section className="section bg-sand">
         <div className="wrap">
           <div className="max-w-2xl">
             <p className="eyebrow">
@@ -556,8 +798,8 @@ export default function Home() {
               กดดูแต่ละงานได้ครบทุกรูป ตั้งแต่สภาพเครื่องตอนผมไปถึง ระหว่างทำงาน จนถึงตอนทำเสร็จ
             </p>
           </div>
-          {/* รูปแยกชิ้นส่วนที่เจ้าของส่งมาเอง 10 ต.ค. 2569 (คำบรรยายอยู่ที่ homeTearDown ใน lib/site.ts) */}
-          <div className="mt-9 grid gap-4 sm:grid-cols-3">
+
+          <div className="mt-9 grid gap-5 sm:grid-cols-3">
             {homeTearDown.map((ph) => (
               <figure key={ph.src} className="card overflow-hidden">
                 <div className="aspect-[3/4] overflow-hidden bg-slate-100">
@@ -575,11 +817,15 @@ export default function Home() {
               </figure>
             ))}
           </div>
+
           {(["air", "washer"] as const).map((g) => (
             <div key={g} className="mt-10">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <h3 className="text-xl font-extrabold text-ink">{groups[g].label}</h3>
-                <Link href={`/kon-lang#${g}`} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
+                <Link
+                  href={`/kon-lang#${g}`}
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+                >
                   ดู{groups[g].label}ทั้งหมด {jobsIn(g).length} งาน
                   <IconChevron className="h-4 w-4" />
                 </Link>
@@ -596,7 +842,7 @@ export default function Home() {
       </section>
 
       {/* ---------- รีวิว ---------- */}
-      <section className="section bg-sand">
+      <section className="section bg-white">
         <div className="wrap">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">
@@ -614,12 +860,12 @@ export default function Home() {
               <ReviewCard key={r.name} {...r} />
             ))}
           </div>
-          <div className="mt-8 text-center">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/case-study" className="btn-ghost">
               อ่านรีวิวงานจริง ก่อน–หลัง ทุกเคส
               <IconChevron className="h-4 w-4" />
             </Link>
-            <a href={site.facebook} target="_blank" rel="noopener" className="btn-ghost sm:ml-3">
+            <a href={site.facebook} target="_blank" rel="noopener" className="btn-ghost">
               ดูผลงานจริงบน Facebook
               <IconChevron className="h-4 w-4" />
             </a>
@@ -760,10 +1006,10 @@ export default function Home() {
               <li key={a.slug}>
                 <Link
                   href={`/blog/${a.slug}`}
-                  className="card group flex h-full flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                  className="card group flex h-full flex-col p-6 transition-all hover:-translate-y-0.5 hover:shadow-lift"
                 >
                   <span className="text-xs font-bold text-brand-600">{a.category}</span>
-                  <h3 className="mt-2 font-bold group-hover:text-brand-700">{a.h1}</h3>
+                  <h3 className="mt-2 font-bold text-ink group-hover:text-brand-700">{a.h1}</h3>
                   <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{a.excerpt}</p>
                   <span className="mt-3 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
                     <span className="inline-flex items-center gap-1.5">
