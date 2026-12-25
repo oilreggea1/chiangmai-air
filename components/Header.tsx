@@ -334,7 +334,7 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
     const t = intlNav[lang];
     const intlLineUrl = pathname.includes("/washing-machine") ? site.lineUrl2 : site.lineUrl;
     return (
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 lg:bg-white/90 lg:backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-slate-900/[0.06] bg-white/82 backdrop-blur-md shadow-[0_1px_12px_-4px_rgba(15,23,42,0.06)]">
         <div className="wrap flex h-16 items-center justify-between gap-1.5 sm:h-[4.5rem] sm:gap-2">
           <Link href={lang === "en" ? "/en" : "/zh"} onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-1.5 sm:shrink-0 sm:gap-2.5">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/30 sm:h-10 sm:w-10">
@@ -435,7 +435,7 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 lg:bg-white/90 lg:backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-slate-900/[0.06] bg-white/82 backdrop-blur-md shadow-[0_1px_12px_-4px_rgba(15,23,42,0.06)]">
       {!open && <LangHint />}
       <div className="wrap flex h-16 items-center justify-between gap-1.5 sm:h-[4.5rem] sm:gap-3">
         {/*

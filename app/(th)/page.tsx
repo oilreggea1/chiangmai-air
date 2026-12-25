@@ -87,7 +87,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(homeFaqs))} />
 
       {/* ---------- HERO ---------- */}
-      <section className="relative overflow-hidden">
+      <section className="hero-mesh relative overflow-hidden">
         <div className="wrap relative grid gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:pt-20 lg:pb-24">
           <div>
             <p className="eyebrow">
@@ -206,8 +206,8 @@ export default function Home() {
               />
             </div>
             <div className="card glass absolute -bottom-5 left-4 flex items-center gap-3 px-4 py-3 sm:left-6">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-mint/12 text-mint">
-                <IconShield className="h-6 w-6" />
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70">
+                <IconShield className="h-5 w-5" />
               </span>
               <span className="text-sm leading-snug">
                 <strong className="block text-ink">แจ้งราคาก่อนเริ่มงาน</strong>
@@ -222,10 +222,13 @@ export default function Home() {
           บริการ → จองคิวติดตั้ง → ราคา → จุดต่าง → งานจริง → ความเห็นลูกค้า → ลิงก์ผลงาน
           ห้ามย้ายรูปงานจริงกลับขึ้นไปไว้ใต้ HERO */}
       {/* ---------- บริการ ---------- */}
-      <section className="section" id="services">
+      <section className="section bg-sand" id="services">
         <div className="wrap">
           <div className="max-w-2xl">
-            <p className="eyebrow">งานที่ผมรับ</p>
+            <p className="eyebrow">
+              <IconShield className="h-3.5 w-3.5" />
+              งานที่ผมรับ
+            </p>
             <h2 className="h2 mt-4">ดูแลงานแอร์และเครื่องซักผ้าถึงบ้าน</h2>
             <p className="lead mt-3">
               ตั้งแต่การล้างแอร์ประจำปี ซ่อมอาการเสีย{" "}
@@ -253,9 +256,9 @@ export default function Home() {
                 <Link
                   key={s.slug}
                   href={`/service/${s.slug}`}
-                  className="card group flex flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                  className="card group flex flex-col p-6 transition-all hover:-translate-y-0.5 hover:shadow-lift"
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-200/70 transition-all group-hover:from-brand-600 group-hover:to-brand-800 group-hover:text-white group-hover:ring-brand-700">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70 transition-colors group-hover:bg-brand-700 group-hover:text-white group-hover:ring-brand-700">
                     <Icon className="h-6 w-6" />
                   </span>
                   <h3 className="mt-4 text-lg font-bold">{s.navLabel ?? `${s.name}เชียงใหม่`}</h3>
@@ -285,7 +288,7 @@ export default function Home() {
            โปรตามฤดูกาล (9.9 / 10.10 / 11.11) ให้ห่อด้วย <PromoWindow until="..."> แล้ววางไว้เหนือการ์ดนี้
            และต้องถอดโค้ดออกจริงเมื่อจบแคมเปญ เพราะหน้านี้ prerender ไว้ล่วงหน้า
            ถ้าปล่อยไว้ ตัว HTML ที่ส่งให้ Google ยังมีโปรที่หมดอายุติดอยู่ แม้ผู้ใช้จะไม่เห็น ---------- */}
-      <section className="section pt-0" id="install-booking">
+      <section className="section bg-white" id="install-booking">
         <div className="wrap space-y-5">
           {/* จองคิวก่อนหมอกควัน (11 พ.ย. 2569) ราคาปกติ ไม่ใช่โปรลดราคา — ซ่อนอัตโนมัติหลัง 31 ม.ค. 2570
               แต่ต้องถอดโค้ดออกจริงต้น ก.พ. 2570 ตามกติกา PromoWindow ด้านบน */}
@@ -293,10 +296,13 @@ export default function Home() {
             <PreSmokeBooking />
           </PromoWindow>
 
-          <div className="card overflow-hidden border-2 border-brand-200 bg-brand-50/60 p-6 sm:p-8">
+          <div className="card overflow-hidden border border-sky-200/70 bg-gradient-to-br from-white to-sky-50/60 p-6 sm:p-8">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <p className="eyebrow">สั่งแอร์ออนไลน์มาเอง</p>
+                <p className="eyebrow">
+                  <IconClock className="h-3.5 w-3.5" />
+                  สั่งแอร์ออนไลน์มาเอง
+                </p>
                 <h2 className="mt-3 text-xl font-extrabold sm:text-2xl">
                   กดสั่งแอร์จาก Shopee, Lazada หรือ TikTok แล้ว จองคิวติดตั้งล่วงหน้าได้
                 </h2>
@@ -344,7 +350,10 @@ export default function Home() {
       <section className="section bg-sand" id="price">
         <div className="wrap">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">อัตราค่าบริการ</p>
+            <p className="eyebrow">
+              <IconCheck className="h-3.5 w-3.5" />
+              อัตราค่าบริการ
+            </p>
             <h2 className="h2 mt-4">อัตราค่าบริการยอดนิยม</h2>
             <p className="lead mt-3">
               ราคาที่แสดงคือราคาที่ชำระจริง หากหน้างานมีค่าใช้จ่ายเพิ่มเติม ผมแจ้งให้ทราบและขอความเห็นชอบก่อนเสมอ
@@ -443,25 +452,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- จุดต่างจากคู่แข่ง ---------- */}
-      <section className="section">
+      {/* ---------- จุดต่างจากคู่แข่ง (Bento Grid 7+5 / 5+7) ---------- */}
+      <section className="section bg-white">
         <div className="wrap">
           <div className="max-w-2xl">
-            <p className="eyebrow">เทียบแล้วต่างอย่างไร</p>
+            <p className="eyebrow">
+              <IconShield className="h-3.5 w-3.5" />
+              เทียบแล้วต่างอย่างไร
+            </p>
             <h2 className="h2 mt-4">4 เรื่องที่ผมให้ความสำคัญเป็นพิเศษ</h2>
           </div>
-          <div className="mt-9 grid gap-5 sm:grid-cols-2">
-            {homeEdges.map((e) => {
+          <div className="mt-9 grid gap-5 lg:grid-cols-12">
+            {homeEdges.map((e, idx) => {
               const Icon = serviceIcons[e.icon as keyof typeof serviceIcons];
+              const featured = idx === 0 || idx === 3;
+              const span = featured ? "lg:col-span-7 bg-gradient-to-br from-white to-sky-50/60" : "lg:col-span-5";
               return (
-                <div key={e.title} className="card flex gap-4 p-6">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">
-                    <Icon className="h-6 w-6" />
+                <div key={e.title} className={`card flex gap-4 p-6 transition-all hover:-translate-y-0.5 ${span}`}>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70">
+                    <Icon className="h-5 w-5" />
                   </span>
-                  <div>
-                    <h3 className="font-bold">{e.title}</h3>
-                    <p className="mt-1.5 text-sm leading-7 text-ink-soft">{e.detail}</p>
-                    <Link href={e.link.href} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
+                  <div className="flex flex-col">
+                    <h3 className="font-bold text-ink">{e.title}</h3>
+                    <p className="mt-1.5 flex-1 text-sm leading-7 text-ink-soft">{e.detail}</p>
+                    <Link href={e.link.href} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
                       {e.link.label}
                       <IconChevron className="h-4 w-4" />
                     </Link>
@@ -480,10 +494,13 @@ export default function Home() {
       </section>
 
       {/* ---------- ขั้นตอนการใช้บริการ 4 ขั้นตอน ---------- */}
-      <section className="section pt-0" id="process">
+      <section className="section bg-sand" id="process">
         <div className="wrap">
           <div className="max-w-2xl">
-            <p className="eyebrow">เรียกช่างไม่ยุ่งยาก</p>
+            <p className="eyebrow">
+              <IconClock className="h-3.5 w-3.5" />
+              เรียกช่างไม่ยุ่งยาก
+            </p>
             <h2 className="h2 mt-4">ขั้นตอนการใช้บริการ 4 ขั้นตอนง่ายๆ</h2>
             <p className="lead mt-3">
               แจ้งอาการหรือจำนวนเครื่องได้ทันที ทราบราคาก่อนเริ่มงาน และชำระเมื่อตรวจรับงานเรียบร้อย
@@ -512,8 +529,8 @@ export default function Home() {
                 d: "ทดสอบความเย็น เก็บพื้นที่เรียบร้อย ชำระหลังงานเสร็จ ไม่มีมัดจำ พร้อมรับประกันตามประเภทงาน",
               },
             ].map((step) => (
-              <li key={step.n} className="card flex flex-col p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/15 text-base font-extrabold text-brand-700">
+              <li key={step.n} className="card flex flex-col p-6 transition-all hover:-translate-y-0.5">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-sky-50 text-base font-extrabold text-brand-700 ring-1 ring-sky-200/70">
                   {step.n}
                 </span>
                 <h3 className="mt-4 text-base font-bold text-ink">{step.t}</h3>
@@ -527,10 +544,13 @@ export default function Home() {
       {/* ---------- งานจริง เล่าเป็นเรื่องทีละงาน แยกแอร์กับเครื่องซักผ้า (29 ก.ย. 2569)
            เดิมวางรูปงานเดียว 74 รูปเรียงติดกัน เจ้าของขอให้เป็นเรื่องของแต่ละงานแทน
            รูปครบทุกใบอยู่ในหน้าของแต่ละงาน /kon-lang/[id] ---------- */}
-      <section className="section bg-sand">
+      <section className="section bg-white">
         <div className="wrap">
           <div className="max-w-2xl">
-            <p className="eyebrow">รูปจากหน้างานจริง</p>
+            <p className="eyebrow">
+              <IconCheck className="h-3.5 w-3.5" />
+              รูปจากหน้างานจริง
+            </p>
             <h2 className="h2 mt-4">งานจริงล่าสุด แยกตามประเภทงาน</h2>
             <p className="lead mt-3">
               กดดูแต่ละงานได้ครบทุกรูป ตั้งแต่สภาพเครื่องตอนผมไปถึง ระหว่างทำงาน จนถึงตอนทำเสร็จ
@@ -576,10 +596,13 @@ export default function Home() {
       </section>
 
       {/* ---------- รีวิว ---------- */}
-      <section className="section">
+      <section className="section bg-sand">
         <div className="wrap">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">ลูกค้าใช้บริการจริง</p>
+            <p className="eyebrow">
+              <IconShield className="h-3.5 w-3.5" />
+              ลูกค้าใช้บริการจริง
+            </p>
             <h2 className="h2 mt-4">ความเห็นจากลูกค้าในเชียงใหม่</h2>
             <p className="lead mt-3">
               ความเห็นจากลูกค้าที่เรียกผมไปดูแลแอร์ถึงบ้านในเชียงใหม่
@@ -626,11 +649,11 @@ export default function Home() {
       </section>
 
       {/* ---------- พื้นที่บริการ ---------- */}
-      <section className="section" id="area">
+      <section className="section bg-white" id="area">
         <div className="wrap">
           <div className="max-w-2xl">
             <p className="eyebrow">
-              <IconPin className="h-4 w-4" />
+              <IconPin className="h-3.5 w-3.5" />
               พื้นที่ให้บริการ
             </p>
             <h2 className="h2 mt-4">พื้นที่ให้บริการ</h2>
@@ -646,11 +669,13 @@ export default function Home() {
               <li key={a.slug}>
                 <Link
                   href={`/area/${a.slug}`}
-                  className="card group flex h-full items-start gap-3 p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                  className="card group flex h-full items-start gap-3.5 p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift"
                 >
-                  <IconPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" />
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70">
+                    <IconPin className="h-4 w-4" />
+                  </span>
                   <span>
-                    <span className="block font-bold group-hover:text-brand-700">
+                    <span className="block font-bold text-ink group-hover:text-brand-700">
                       ช่างแอร์{a.name}
                     </span>
                     <span className="mt-0.5 block text-xs leading-6 text-ink-soft">{a.full}</span>
@@ -671,9 +696,13 @@ export default function Home() {
       <ReelsShowcase limit={3} />
 
       {/* ---------- เนื้อหา SEO ---------- */}
-      <section className="section bg-sand">
+      <section className="section bg-white">
         <div className="wrap max-w-3xl">
-          <h2 className="h2">ช่างแอร์เชียงใหม่ โซนสันกำแพงและต้นเปา</h2>
+          <p className="eyebrow">
+            <IconPin className="h-3.5 w-3.5" />
+            พื้นที่หลักสันกำแพง–ต้นเปา
+          </p>
+          <h2 className="h2 mt-4">ช่างแอร์เชียงใหม่ โซนสันกำแพงและต้นเปา</h2>
           <div className="mt-5 space-y-5 text-[15px] leading-8 text-ink-soft sm:text-base sm:leading-9">
             <p>
               หากคุณกำลังมองหา <strong className="text-ink">ช่างแอร์สันกำแพง</strong> ที่ตั้งอยู่ในพื้นที่จริง{" "}
@@ -714,10 +743,13 @@ export default function Home() {
       </section>
 
       {/* ---------- บทความ ---------- */}
-      <section className="section">
+      <section className="section bg-sand">
         <div className="wrap">
           <div className="max-w-2xl">
-            <p className="eyebrow">คลังความรู้</p>
+            <p className="eyebrow">
+              <IconClock className="h-3.5 w-3.5" />
+              คลังความรู้
+            </p>
             <h2 className="h2 mt-4">ความรู้เรื่องแอร์ที่ควรทราบก่อนเรียกช่าง</h2>
             <p className="lead mt-3">
               อาการหลายอย่างตรวจสอบหรือแก้ไขเองได้ก่อนเรียกช่าง อ่านวิธีตรวจเบื้องต้นได้ครับ
@@ -753,7 +785,7 @@ export default function Home() {
         </div>
       </section>
 
-      <FaqList items={homeFaqs} title="คำถามที่พบบ่อย" />
+      <FaqList items={homeFaqs} title="คำถามที่พบบ่อย" surface="white" />
       <CtaBand />
     </>
   );

@@ -20,15 +20,7 @@ export function CtaBand({
   return (
     <section className="section">
       <div className="wrap">
-        <div className="relative overflow-hidden rounded-3xl band-dark px-6 py-14 text-center sm:px-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-white/10 blur-2xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-brand-400/20 blur-3xl"
-          />
+        <div className="relative overflow-hidden rounded-3xl band-dark px-6 py-14 text-center ring-1 ring-white/10 shadow-deep sm:px-12">
           <div className="relative">
             <h2 className="text-2xl leading-[1.38] font-bold text-white sm:text-3xl">{title}</h2>
             <p className="mx-auto mt-3 max-w-2xl text-base leading-8 text-brand-100">{subtitle}</p>
@@ -99,20 +91,30 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
 export function FaqList({
   items,
   title = "คำถามที่พบบ่อย",
+  surface = "sand",
 }: {
   items: { q: string; a: string }[];
   title?: string;
+  surface?: "sand" | "white";
 }) {
   return (
-    <section className="section bg-sand" id="faq">
+    <section className={`section ${surface === "sand" ? "bg-sand" : "bg-white"}`} id="faq">
       <div className="wrap max-w-3xl">
-        <h2 className="h2 text-center">{title}</h2>
-        <div className="mt-8 space-y-3">
+        <div className="text-center">
+          <p className="eyebrow">
+            <IconCheck className="h-3.5 w-3.5" />
+            คำตอบก่อนตัดสินใจ
+          </p>
+          <h2 className="h2 mt-4">{title}</h2>
+        </div>
+        <div className="mt-9 space-y-3.5">
           {items.map((f) => (
-            <details key={f.q} className="card group px-5 py-4 open:shadow-lift sm:px-6">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-semibold sm:text-lg">
-                {f.q}
-                <IconChevron className="mt-1 h-5 w-5 shrink-0 text-brand-500 transition-transform group-open:rotate-90" />
+            <details key={f.q} className="card group rounded-2xl px-5 py-4 transition-all hover:border-sky-200/80 open:shadow-lift sm:px-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink sm:text-lg">
+                <span>{f.q}</span>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sky-50 text-brand-700 ring-1 ring-sky-200/60 transition-transform group-open:rotate-90">
+                  <IconChevron className="h-4 w-4" />
+                </span>
               </summary>
               <p className="mt-3 text-[15px] leading-8 text-ink-soft">{f.a}</p>
             </details>
@@ -143,11 +145,16 @@ export function ReviewCard({
   sourceUrl?: string;
 }) {
   return (
-    <figure className="card flex h-full flex-col p-6">
-      <div role="img" className="flex gap-0.5 text-amber-400" aria-label={`ให้คะแนน ${rating} จาก 5 ดาว`}>
-        {Array.from({ length: rating }, (_, i) => (
-          <IconStar key={i} className="h-5 w-5" />
-        ))}
+    <figure className="card flex h-full flex-col rounded-2xl p-6 sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div role="img" className="flex gap-0.5 text-amber-400" aria-label={`ให้คะแนน ${rating} จาก 5 ดาว`}>
+          {Array.from({ length: rating }, (_, i) => (
+            <IconStar key={i} className="h-5 w-5" />
+          ))}
+        </div>
+        <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700 ring-1 ring-sky-200/70">
+          รีวิวลูกค้าจริง
+        </span>
       </div>
       <blockquote lang={lang} className="mt-4 flex-1 text-[15px] leading-8 text-ink">
         &ldquo;{text}&rdquo;

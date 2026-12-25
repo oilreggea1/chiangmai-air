@@ -23,7 +23,7 @@ export default function StickyCta({ lang = "th" }: { lang?: "th" | "en" | "zh-CN
     pathname.startsWith("/zh/washing-machine");
   const lineUrl = isWashingMachine ? site.lineUrl2 : site.lineUrl;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-900/[0.08] bg-white/85 backdrop-blur-md shadow-[0_-8px_24px_-8px_rgba(15,23,42,0.1)] lg:hidden">
       <div className="grid grid-cols-2 gap-2 px-2.5 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:px-3">
         <a
           href={`tel:${site.phoneTel}`}
