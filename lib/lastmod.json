@@ -26,7 +26,7 @@
     "app/(th)/area/[slug]/page.tsx": "2026-12-19",
     "app/(th)/area/page.tsx": "2026-11-25",
     "app/(th)/blog/[slug]/page.tsx": "2026-12-19",
-    "app/(th)/blog/page.tsx": "2026-09-29",
+    "app/(th)/blog/page.tsx": "2026-12-25",
     "app/(th)/brand/[slug]/page.tsx": "2026-09-29",
     "app/(th)/brand/page.tsx": "2026-09-24",
     "app/(th)/case-study/[slug]/page.tsx": "2026-12-19",

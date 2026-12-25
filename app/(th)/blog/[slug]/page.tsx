@@ -48,8 +48,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       path: `/blog/${a.slug}`,
       publishedTime: a.updated,
       modifiedTime: a.updated,
-      // บทความที่มีภาพนำของตัวเองให้ใช้ภาพนั้น ที่เหลือใช้การ์ดกลาง
-      image: a.image,
+      // ใช้ภาพปกบทความสไตล์แอด 1200×630 ของแต่ละบทความ เพื่อให้แชร์ LINE/Facebook เด่นชัด
+      image: { src: `/blog-covers/${a.slug}.webp`, alt: a.h1 },
     }),
   };
 }
@@ -93,7 +93,9 @@ export default async function ArticlePage({ params }: Props) {
           inLanguage: "th-TH",
           keywords: a.keywords.join(", "),
           articleSection: a.category,
-          ...(a.image ? { image: `${site.url}${a.image.src}` } : {}),
+          image: a.image
+            ? [`${site.url}/blog-covers/${a.slug}.webp`, `${site.url}${a.image.src}`]
+            : `${site.url}/blog-covers/${a.slug}.webp`,
           author: { "@id": PERSON_ID },
           publisher: { "@id": `${site.url}/#business` },
         })}
@@ -105,22 +107,20 @@ export default async function ArticlePage({ params }: Props) {
           <p className="eyebrow">{a.category}</p>
           <h1 className="mt-5 text-[clamp(1.95rem,1.3rem+2.4vw,2.85rem)] leading-[1.32] font-extrabold">{a.h1}</h1>
           <p className="lead mt-5">{a.excerpt}</p>
-          {a.image && (
-            <figure className="mt-7 overflow-hidden rounded-2xl ring-1 ring-slate-200">
-              <Image
-                src={a.image.src}
-                alt={a.image.alt}
-                width={1200}
-                height={800}
-                priority
-                sizes="(max-width: 768px) 100vw, 720px"
-                className="aspect-[3/2] w-full bg-slate-100 object-cover"
-              />
-              <figcaption className="bg-white px-4 py-2.5 text-xs leading-5 text-ink-soft">
-                {a.image.alt}
-              </figcaption>
-            </figure>
-          )}
+          <figure className="mt-7 overflow-hidden rounded-2xl bg-slate-900 shadow-lg ring-1 ring-slate-200/80">
+            <Image
+              src={`/blog-covers/${a.slug}.webp`}
+              alt={a.h1}
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 768px) 100vw, 720px"
+              className="aspect-[1200/630] w-full object-cover"
+            />
+            <figcaption className="bg-white px-4 py-2.5 text-xs leading-5 text-ink-soft">
+              {a.image?.alt ?? a.h1}
+            </figcaption>
+          </figure>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-soft">
             <span className="inline-flex items-center gap-1.5">
               <IconEngineer className="h-4 w-4 text-brand-600" />
@@ -267,11 +267,24 @@ export default async function ArticlePage({ params }: Props) {
                 <li key={r.slug}>
                   <Link
                     href={`/blog/${r.slug}`}
-                    className="card group flex h-full flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                    className="card group flex h-full flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
                   >
-                    <span className="text-xs font-bold text-brand-600">{r.category}</span>
-                    <h3 className="mt-2 font-bold group-hover:text-brand-700">{r.h1}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{r.excerpt}</p>
+                    <div className="overflow-hidden bg-slate-900">
+                      <Image
+                        src={`/blog-covers/${r.slug}.webp`}
+                        alt={r.h1}
+                        width={1200}
+                        height={630}
+                        loading="lazy"
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <span className="text-xs font-bold text-brand-600">{r.category}</span>
+                      <h3 className="mt-2 font-bold group-hover:text-brand-700">{r.h1}</h3>
+                      <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{r.excerpt}</p>
+                    </div>
                   </Link>
                 </li>
               ))}

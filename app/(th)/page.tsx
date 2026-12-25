@@ -1007,18 +1007,31 @@ export default function Home() {
               <li key={a.slug}>
                 <Link
                   href={`/blog/${a.slug}`}
-                  className="card group flex h-full flex-col p-6 transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                  className="card group flex h-full flex-col overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lift"
                 >
-                  <span className="text-xs font-bold text-brand-600">{a.category}</span>
-                  <h3 className="mt-2 font-bold text-ink group-hover:text-brand-700">{a.h1}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{a.excerpt}</p>
-                  <span className="mt-3 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
-                    <span className="inline-flex items-center gap-1.5">
-                      <IconClock className="h-4 w-4" />
-                      อ่าน {a.readMins} นาที
+                  <div className="overflow-hidden bg-slate-900">
+                    <Image
+                      src={`/blog-covers/${a.slug}.webp`}
+                      alt={a.h1}
+                      width={1200}
+                      height={630}
+                      loading="lazy"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <span className="text-xs font-bold text-brand-600">{a.category}</span>
+                    <h3 className="mt-2 font-bold text-ink group-hover:text-brand-700">{a.h1}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{a.excerpt}</p>
+                    <span className="mt-3 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
+                      <span className="inline-flex items-center gap-1.5">
+                        <IconClock className="h-4 w-4" />
+                        อ่าน {a.readMins} นาที
+                      </span>
+                      <time dateTime={a.updated}>อัปเดต {thaiDate(a.updated)}</time>
                     </span>
-                    <time dateTime={a.updated}>อัปเดต {thaiDate(a.updated)}</time>
-                  </span>
+                  </div>
                 </Link>
               </li>
             ))}

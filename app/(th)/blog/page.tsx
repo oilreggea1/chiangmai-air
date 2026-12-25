@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { site } from "@/lib/site";
 import { articles, categories, articlesByCategory } from "@/content/articles";
 import { breadcrumbSchema, jsonLd } from "@/lib/schema";
@@ -29,6 +30,7 @@ const catColor: Record<string, string> = {
   "ดูแลรักษา": "bg-brand-100 text-brand-800",
   "ราคาและค่าใช้จ่าย": "bg-mint/15 text-emerald-800",
   "เลือกซื้อแอร์": "bg-violet-100 text-violet-800",
+  "เครื่องซักผ้า": "bg-cyan-100 text-cyan-900",
 };
 
 export default function BlogIndex() {
@@ -51,6 +53,7 @@ export default function BlogIndex() {
             "@type": "BlogPosting",
             headline: a.title,
             url: `${site.url}/blog/${a.slug}`,
+            image: `${site.url}/blog-covers/${a.slug}.webp`,
             datePublished: a.updated,
             dateModified: a.updated,
           })),
@@ -75,30 +78,37 @@ export default function BlogIndex() {
       <section className="wrap pt-2">
         <Link
           href={`/blog/${featured.slug}`}
-          className="card group grid gap-6 overflow-hidden p-6 transition-all hover:shadow-lift sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center"
+          className="card group grid gap-6 overflow-hidden p-5 transition-all hover:shadow-lift sm:p-7 lg:grid-cols-[1.1fr_1.15fr] lg:items-center"
         >
-          <div>
-            <span className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${catColor[featured.category]}`}>
+          <div className="order-2 lg:order-1">
+            <span className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${catColor[featured.category] ?? "bg-brand-100 text-brand-800"}`}>
               {featured.category}
             </span>
             <h2 className="mt-4 text-xl font-extrabold group-hover:text-brand-700 sm:text-2xl">
               {featured.h1}
             </h2>
             <p className="mt-3 text-[15px] leading-8 text-ink-soft">{featured.excerpt}</p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
-              อ่านบทความ
-              <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </span>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+                อ่านบทความ
+                <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-ink-soft">
+                <IconClock className="h-4 w-4" />
+                อ่าน {featured.readMins} นาที
+              </span>
+            </div>
           </div>
-          <div className="rounded-2xl bg-gradient-to-br from-brand-700 to-brand-500 p-6 text-white">
-            <p className="text-sm font-semibold text-brand-100">บทความที่คนเชียงใหม่ควรอ่านที่สุด</p>
-            <p className="mt-2 text-[15px] leading-8">
-              หัวข้อที่มีการกล่าวถึงไม่มากในเชียงใหม่ ทั้งที่เป็นสถานการณ์ซึ่งเกิดขึ้นทุกปี
-            </p>
-            <p className="mt-4 inline-flex items-center gap-2 text-sm text-brand-100">
-              <IconClock className="h-4 w-4" />
-              อ่าน {featured.readMins} นาที
-            </p>
+          <div className="order-1 overflow-hidden rounded-2xl bg-slate-900 shadow-md ring-1 ring-slate-200/80 lg:order-2">
+            <Image
+              src={`/blog-covers/${featured.slug}.webp`}
+              alt={featured.h1}
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 1024px) 100vw, 580px"
+              className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
           </div>
         </Link>
       </section>
@@ -116,19 +126,32 @@ export default function BlogIndex() {
                   <li key={a.slug}>
                     <Link
                       href={`/blog/${a.slug}`}
-                      className="card group flex h-full flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                      className="card group flex h-full flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
                     >
-                      <span className={`self-start rounded-full px-2.5 py-1 text-xs font-bold ${catColor[a.category]}`}>
-                        {a.category}
-                      </span>
-                      <h3 className="mt-3.5 text-base font-bold group-hover:text-brand-700 sm:text-lg">
-                        {a.h1}
-                      </h3>
-                      <p className="mt-2.5 flex-1 text-sm leading-7 text-ink-soft">{a.excerpt}</p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-ink-soft">
-                        <IconClock className="h-4 w-4" />
-                        อ่าน {a.readMins} นาที
-                      </span>
+                      <div className="overflow-hidden bg-slate-900">
+                        <Image
+                          src={`/blog-covers/${a.slug}.webp`}
+                          alt={a.h1}
+                          width={1200}
+                          height={630}
+                          loading="lazy"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div className="flex flex-1 flex-col p-5">
+                        <span className={`self-start rounded-full px-2.5 py-1 text-xs font-bold ${catColor[a.category] ?? "bg-brand-100 text-brand-800"}`}>
+                          {a.category}
+                        </span>
+                        <h3 className="mt-3 text-base font-bold group-hover:text-brand-700 sm:text-lg">
+                          {a.h1}
+                        </h3>
+                        <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{a.excerpt}</p>
+                        <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-ink-soft">
+                          <IconClock className="h-4 w-4" />
+                          อ่าน {a.readMins} นาที
+                        </span>
+                      </div>
                     </Link>
                   </li>
                 ))}
