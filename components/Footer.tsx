@@ -365,7 +365,7 @@ export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
                 <IconPhone className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
                 <span>
                   <span className="block text-xs font-normal text-ink-soft">เบอร์หลัก</span>
-                  {site.phone}
+                  <span className="whitespace-nowrap">{site.phone}</span>
                 </span>
               </a>
             </li>
@@ -374,7 +374,7 @@ export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
                 <IconPhone className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
                 <span>
                   <span className="block text-xs font-normal text-ink-soft">เบอร์สำรอง</span>
-                  {site.phone2}
+                  <span className="whitespace-nowrap">{site.phone2}</span>
                 </span>
               </a>
             </li>
@@ -383,7 +383,7 @@ export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
                 <IconLine className="mt-0.5 h-5 w-5 shrink-0 text-[#06C755]" />
                 <span>
                   <span className="block text-xs font-normal text-ink-soft">LINE ส่งรูปประเมินงานแอร์ฟรี</span>
-                  {site.lineId}
+                  <span className="whitespace-nowrap">{site.lineId}</span>
                 </span>
               </a>
             </li>
@@ -392,7 +392,7 @@ export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
                 <IconLine className="mt-0.5 h-5 w-5 shrink-0 text-[#06C755]" />
                 <span>
                   <span className="block text-xs font-normal text-ink-soft">LINE จองคิวล้างถังซักผ้า</span>
-                  {site.lineId2}
+                  <span className="whitespace-nowrap">{site.lineId2}</span>
                 </span>
               </a>
             </li>

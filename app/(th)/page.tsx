@@ -211,7 +211,7 @@ export default function Home() {
                 // รูปนี้คือ LCP ของหน้าแรก ต้องคง priority ไว้เสมอ (วัดจริง A/B 18 ส.ค. 2569)
                 priority
                 sizes="(max-width: 1024px) 100vw, 44vw"
-                className="h-[23rem] w-full object-cover sm:h-[30rem]"
+                className="aspect-[4/3] w-full object-cover sm:aspect-[16/10] lg:aspect-[4/4.5]"
                 style={{ objectPosition: heroPhotos.home.position }}
               />
             </div>
@@ -345,7 +345,7 @@ export default function Home() {
             <IconChevron className="h-5 w-5 shrink-0 text-brand-700 transition-transform group-hover:translate-x-1" />
           </Link>
 
-          <div className="mt-8 grid gap-5 lg:grid-cols-12">
+          <div className="mt-8 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-12">
             {featuredServices.map((s) => {
               const Icon = serviceIcons[s.icon as keyof typeof serviceIcons];
               const tag = serviceTags[s.slug];
@@ -355,7 +355,7 @@ export default function Home() {
                   <Link
                     key={s.slug}
                     href={`/service/${s.slug}`}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0F294A] via-[#0E3A63] to-[#0C4A6E] text-white shadow-lift ring-1 ring-sky-400/30 transition-all hover:-translate-y-0.5 lg:col-span-7"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0F294A] via-[#0E3A63] to-[#0C4A6E] text-white shadow-lift ring-1 ring-sky-400/30 transition-all hover:-translate-y-0.5 md:col-span-2 lg:col-span-7"
                   >
                     <div className="overflow-hidden bg-slate-950">
                       <Image
@@ -368,14 +368,14 @@ export default function Home() {
                         className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     </div>
-                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div className="flex flex-1 flex-col p-6 sm:p-7">
                       <div>
-                        <div className="flex items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <h3 className="text-xl font-extrabold text-white sm:text-2xl">
                             {s.navLabel ?? `${s.name}เชียงใหม่`}
                           </h3>
                           {tag && (
-                            <span className="shrink-0 rounded-full border border-sky-300/30 bg-sky-400/20 px-3 py-1 text-xs font-bold text-sky-100">
+                            <span className="shrink-0 whitespace-nowrap rounded-full border border-sky-300/30 bg-sky-400/20 px-3 py-1 text-xs font-bold text-sky-100">
                               {tag}
                             </span>
                           )}
@@ -384,13 +384,13 @@ export default function Home() {
                           {s.short}
                         </p>
                       </div>
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/20 px-4 py-1.5 text-sm font-bold text-sky-100 ring-1 ring-sky-300/30">
                           {s.priceLabel}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-sky-200 group-hover:text-white">
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-sky-200 group-hover:text-white">
                           ดูรายละเอียดและขั้นตอน
-                          <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          <IconChevron className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                         </span>
                       </div>
                     </div>
@@ -403,7 +403,7 @@ export default function Home() {
                   <Link
                     key={s.slug}
                     href={`/service/${s.slug}`}
-                    className="group grid overflow-hidden rounded-[24px] border border-cyan-200/80 bg-gradient-to-r from-white via-white to-cyan-50/80 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift lg:col-span-12 lg:grid-cols-[1.05fr_1.15fr] lg:items-center"
+                    className="group grid h-full overflow-hidden rounded-[24px] border border-cyan-200/80 bg-gradient-to-r from-white via-white to-cyan-50/80 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift md:col-span-2 lg:col-span-12 lg:grid-cols-[1.05fr_1.15fr] lg:items-center"
                   >
                     <div className="flex flex-col justify-center p-6 sm:p-8">
                       <div className="flex flex-wrap items-center gap-2.5">
@@ -411,7 +411,7 @@ export default function Home() {
                           <Icon className="h-5 w-5" />
                         </span>
                         {tag && (
-                          <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-bold text-cyan-800">
+                          <span className="whitespace-nowrap rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-bold text-cyan-800">
                             {tag}
                           </span>
                         )}
@@ -423,7 +423,7 @@ export default function Home() {
                       <div className="mt-5 flex flex-wrap items-center gap-3">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-brand-700 ring-1 ring-sky-200/80 group-hover:bg-brand-700 group-hover:text-white">
                           {s.priceLabel}
-                          <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          <IconChevron className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                         </span>
                       </div>
                     </div>
@@ -442,12 +442,12 @@ export default function Home() {
                 );
               }
 
-              const spanClass = s.slug === "som-air" ? "lg:col-span-5" : "lg:col-span-4";
+              const spanClass = s.slug === "som-air" ? "md:col-span-1 lg:col-span-5" : "md:col-span-1 lg:col-span-4";
               return (
                 <Link
                   key={s.slug}
                   href={`/service/${s.slug}`}
-                  className={`card group flex flex-col overflow-hidden rounded-[24px] transition-all hover:-translate-y-0.5 hover:shadow-lift ${spanClass}`}
+                  className={`card group flex h-full flex-col overflow-hidden rounded-[24px] transition-all hover:-translate-y-0.5 hover:shadow-lift ${spanClass}`}
                 >
                   <div className="overflow-hidden bg-slate-900">
                     <Image
@@ -456,25 +456,25 @@ export default function Home() {
                       width={1200}
                       height={630}
                       loading="lazy"
-                      sizes="(max-width: 1024px) 100vw, 35vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 35vw"
                       className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-lg font-bold text-ink group-hover:text-brand-700">
                         {s.navLabel ?? `${s.name}เชียงใหม่`}
                       </h3>
                       {tag && (
-                        <span className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-ink-soft">
+                        <span className="shrink-0 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-ink-soft">
                           {tag}
                         </span>
                       )}
                     </div>
                     <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{s.short}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
-                      {s.priceLabel}
-                      <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm leading-snug font-semibold text-brand-700">
+                      <span>{s.priceLabel}</span>
+                      <IconChevron className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
@@ -558,7 +558,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+          <div className="mt-12 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 name: "ล้างแอร์ธรรมดา",
@@ -612,7 +612,7 @@ export default function Home() {
               pkg.popular ? (
                 <div
                   key={pkg.name}
-                  className="relative flex flex-col rounded-[24px] bg-gradient-to-b from-[#0F294A] to-[#0B1E38] p-7 text-white shadow-[0_28px_60px_-15px_rgba(14,116,144,0.35)] ring-2 ring-sky-400 sm:p-8 lg:-my-3"
+                  className="relative flex h-full flex-col rounded-[24px] bg-gradient-to-b from-[#0F294A] to-[#0B1E38] p-7 text-white shadow-[0_28px_60px_-15px_rgba(14,116,144,0.35)] ring-2 ring-sky-400 sm:p-8 md:col-span-2 lg:col-span-1 lg:-my-3"
                 >
                   <span className="mb-4 inline-flex self-start rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 px-3.5 py-1 text-xs font-extrabold text-slate-950">
                     {pkg.tag}
@@ -633,7 +633,7 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-7 flex flex-col gap-2.5">
+                  <div className="mt-auto flex flex-col gap-2.5 pt-7">
                     <a
                       href={site.lineUrl}
                       target="_blank"
@@ -656,7 +656,7 @@ export default function Home() {
               ) : (
                 <div
                   key={pkg.name}
-                  className="relative flex flex-col rounded-[24px] border border-slate-200/90 bg-slate-50/80 p-7 transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                  className="relative flex h-full flex-col rounded-[24px] border border-slate-200/90 bg-slate-50/80 p-7 transition-all hover:-translate-y-0.5 hover:shadow-lift"
                 >
                   <span className="mb-4 inline-flex self-start rounded-full border border-sky-200/80 bg-sky-50 px-3 py-1 text-xs font-bold text-brand-700">
                     {pkg.tag}
@@ -677,7 +677,7 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-6 flex flex-col gap-2.5">
+                  <div className="mt-auto flex flex-col gap-2.5 pt-6">
                     <a
                       href={site.lineUrl}
                       target="_blank"
@@ -730,24 +730,24 @@ export default function Home() {
             <h2 className="h2 mt-4 text-white">4 เรื่องที่ผมให้ความสำคัญเป็นพิเศษ</h2>
           </div>
 
-          <div className="mt-9 grid gap-5 lg:grid-cols-12">
+          <div className="mt-9 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-12">
             {homeEdges.map((e, idx) => {
               const Icon = serviceIcons[e.icon as keyof typeof serviceIcons];
               const span = idx === 0 || idx === 3 ? "lg:col-span-7" : "lg:col-span-5";
               return (
-                <div key={e.title} className={`card-dark-glass flex gap-4 p-6 sm:p-7 ${span}`}>
+                <div key={e.title} className={`card-dark-glass flex h-full gap-4 p-6 sm:p-7 ${span}`}>
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-sky-400/15 text-sky-300 ring-1 ring-sky-300/30">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <div className="flex flex-col">
+                  <div className="flex flex-1 flex-col">
                     <h3 className="font-bold text-white">{e.title}</h3>
                     <p className="mt-1.5 flex-1 text-sm leading-7 text-slate-300">{e.detail}</p>
                     <Link
                       href={e.link.href}
-                      className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-sky-300 hover:text-white hover:underline"
+                      className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold text-sky-300 hover:text-white hover:underline"
                     >
                       {e.link.label}
-                      <IconChevron className="h-4 w-4" />
+                      <IconChevron className="h-4 w-4 shrink-0" />
                     </Link>
                   </div>
                 </div>
@@ -831,21 +831,21 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-9 grid gap-5 sm:grid-cols-3">
+          <div className="grid-auto-cards mt-9">
             {homeTearDown.map((ph) => (
-              <figure key={ph.src} className="card overflow-hidden">
-                <div className="aspect-[3/4] overflow-hidden bg-slate-100">
+              <figure key={ph.src} className="card flex h-full flex-col overflow-hidden">
+                <div className="aspect-[4/3] overflow-hidden bg-slate-100">
                   <Image
                     src={ph.src}
                     alt={ph.alt}
                     width={1108}
                     height={1477}
                     loading="lazy"
-                    sizes="(max-width: 640px) 100vw, 33vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <figcaption className="px-4 py-3 text-sm font-semibold text-ink">{ph.caption}</figcaption>
+                <figcaption className="flex flex-1 items-center px-4 py-3.5 text-sm font-semibold text-ink">{ph.caption}</figcaption>
               </figure>
             ))}
           </div>
@@ -1033,7 +1033,7 @@ export default function Home() {
               รวมบทความยอดนิยมทั้งงานแอร์และงานถอดล้างถังเครื่องซักผ้า อ่านวิธีตรวจเบื้องต้นและเช็กราคาก่อนเรียกช่างได้ครับ
             </p>
           </div>
-          <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid-auto-cards mt-9">
             {[
               "pm25-lang-air-chiangmai",
               "air-mai-yen-sa-het",
@@ -1065,12 +1065,12 @@ export default function Home() {
                     <span className="text-xs font-bold text-brand-600">{a.category}</span>
                     <h3 className="mt-2 font-bold text-ink group-hover:text-brand-700">{a.h1}</h3>
                     <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{a.excerpt}</p>
-                    <span className="mt-3 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
-                      <span className="inline-flex items-center gap-1.5">
-                        <IconClock className="h-4 w-4" />
+                    <span className="mt-auto inline-flex flex-wrap items-center gap-x-3 gap-y-1 pt-4 text-xs text-ink-soft">
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <IconClock className="h-4 w-4 shrink-0" />
                         อ่าน {a.readMins} นาที
                       </span>
-                      <time dateTime={a.updated}>อัปเดต {thaiDate(a.updated)}</time>
+                      <time dateTime={a.updated} className="whitespace-nowrap">อัปเดต {thaiDate(a.updated)}</time>
                     </span>
                   </div>
                 </Link>

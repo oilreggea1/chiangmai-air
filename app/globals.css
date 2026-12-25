@@ -70,18 +70,37 @@
 }
 
 @layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
   html {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
     scroll-behavior: smooth;
     /* กันไม่ให้ sticky header บังหัวข้อเวลากดลิงก์ #anchor */
     scroll-padding-top: 5.5rem;
   }
 
   body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
     background: #fff;
     color: var(--color-ink);
     font-family: var(--font-sans), "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(0.95rem, 0.92rem + 0.16vw, 1.03rem);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+  }
+
+  img, picture, video, svg {
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
   }
 
   /* ภาษาไทยไม่มีเว้นวรรคระหว่างคำ เบราว์เซอร์ตัดบรรทัดเองด้วยพจนานุกรมอยู่แล้ว
@@ -131,8 +150,25 @@
 }
 
 @layer components {
+  /* คอนเทนเนอร์หลักสมดุลเต็มตา 320px–1920px+ เว้นขอบซ้าย-ขวาอัตโนมัติด้วย clamp() */
   .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-6;
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+
+  /* กริดการ์ดยืดหยุ่นอัตโนมัติ ยุบ 3→2→1 คอลัมน์โดยไม่บีบการ์ดแคบจนข้อความตั้งแนวตั้ง */
+  .grid-auto-cards {
+    display: grid;
+    gap: clamp(1rem, 1.8vw, 1.5rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    align-items: stretch;
+  }
+
+  .grid-auto-cards > * {
+    min-width: 0;
+    height: 100%;
   }
 
   /* Tailwind v4: @apply ใช้ได้เฉพาะ utility จริง ไม่รับคลาสที่เรานิยามเอง
@@ -144,7 +180,16 @@
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5.5 py-3.5 text-base font-semibold
            tracking-[-0.01em] select-none;
+    line-height: 1.25;
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+  }
+
+  .btn > svg,
+  .btn-call > svg,
+  .btn-line > svg,
+  .btn-warm > svg,
+  .btn-ghost > svg {
+    flex-shrink: 0;
   }
 
   .btn:hover,
@@ -252,9 +297,10 @@
     @apply grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-200/60;
   }
 
-  /* ระยะห่างระหว่างส่วนแบบโปร่งสบายตา */
+  /* ระยะห่างระหว่างส่วนแบบโปร่งสบายตา พื้นหลังกางเต็ม 100% เสมอ */
   .section {
-    padding-block: clamp(4rem, 7.5vw, 6.75rem);
+    width: 100%;
+    padding-block: clamp(3.5rem, 6.5vw, 6.25rem);
   }
 
   /* แถบสีเข้มสำหรับคั่นหน้า ใช้สลับกับพื้นขาวเพื่อไม่ให้หน้ายาว ๆ เป็นสีเดียวรวด
@@ -289,13 +335,17 @@
 
   /* ไม่บีบระยะตัวอักษรเพิ่มจากฐาน เพราะวรรณยุกต์ไทยจะเบียดพยัญชนะ */
   .h2 {
-    @apply text-[1.55rem] leading-[1.35] font-bold sm:text-[1.95rem] lg:text-[2.25rem];
+    font-size: clamp(1.45rem, 1.12rem + 1.55vw, 2.3rem);
+    line-height: 1.35;
+    font-weight: 700;
     text-wrap: balance;
   }
 
-  /* ข้อความนำ: ไทยอ่านสบายที่ระยะบรรทัดราวสองเท่าของขนาดตัวอักษร ห้ามบีบให้แน่นกว่านี้ */
+  /* ข้อความนำ: ปรับขนาดยืดหยุ่นตามหน้าจอ ระยะบรรทัดโปร่งอ่านสบายทั้งมือถือและจอใหญ่ */
   .lead {
-    @apply text-[1.02rem] leading-[2] text-ink-soft sm:text-[1.13rem] sm:leading-[1.95];
+    font-size: clamp(0.98rem, 0.92rem + 0.32vw, 1.14rem);
+    line-height: 1.72;
+    color: var(--color-ink-soft);
     text-wrap: pretty;
   }
 
@@ -388,19 +438,13 @@ h1 .text-accent, .text-shine {
   }
 
   /* ลิงก์ชวนอ่านต่อที่ยืนเดี่ยว เช่น "ดูตารางราคา" "รายละเอียด..." มีลูกศรต่อท้าย */
-  a.inline-flex,
-  a.inline-block {
+  a.inline-flex {
     min-height: 40px;
     align-items: center;
   }
 
-  a.inline-block {
-    display: inline-flex !important;
-  }
-
   /* ลิงก์ที่อยู่ในเนื้อความย่อหน้าไม่ต้องขยาย เพราะจะดันบรรทัดจนอ่านยาก */
   p a.inline-flex,
-  p a.inline-block,
   li a.inline-flex:not(footer a):not(nav a) {
     min-height: 0;
   }

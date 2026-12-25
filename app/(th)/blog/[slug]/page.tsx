@@ -262,7 +262,7 @@ export default async function ArticlePage({ params }: Props) {
         <section className="section">
           <div className="wrap">
             <h2 className="h2">บทความที่เกี่ยวข้อง</h2>
-            <ul className="mt-7 grid gap-5 sm:grid-cols-3">
+            <ul className="grid-auto-cards mt-7">
               {related.map((r) => (
                 <li key={r.slug}>
                   <Link

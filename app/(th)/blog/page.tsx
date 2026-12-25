@@ -121,7 +121,7 @@ export default function BlogIndex() {
           <section key={cat} className="section pb-0 last:pb-14">
             <div className="wrap">
               <h2 className="h2">{cat}</h2>
-              <ul className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid-auto-cards mt-7">
                 {list.map((a) => (
                   <li key={a.slug}>
                     <Link
@@ -147,8 +147,8 @@ export default function BlogIndex() {
                           {a.h1}
                         </h3>
                         <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{a.excerpt}</p>
-                        <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-ink-soft">
-                          <IconClock className="h-4 w-4" />
+                        <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs whitespace-nowrap text-ink-soft">
+                          <IconClock className="h-4 w-4 shrink-0" />
                           อ่าน {a.readMins} นาที
                         </span>
                       </div>

@@ -306,7 +306,7 @@ export default async function ServicePage({ params }: Props) {
                 height={600}
                 loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className="h-52 w-full object-cover sm:h-60"
+                className="aspect-[16/10] w-full object-cover"
               />
             </div>
           </div>
@@ -959,7 +959,7 @@ export default async function ServicePage({ params }: Props) {
                     width={768}
                     height={1024}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="h-72 w-full object-cover"
+                    className="aspect-[4/3] w-full object-cover"
                   />
                 </figure>
                 );
@@ -1023,12 +1023,12 @@ export default async function ServicePage({ params }: Props) {
             <p className="lead mt-3 max-w-2xl">
               อาการหลายอย่างตรวจเองได้ก่อนเรียกช่าง อ่านวิธีตรวจเบื้องต้นได้ครับ
             </p>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="grid-auto-cards mt-8">
               {guides.map((g) => (
                 <Link
                   key={g.slug}
                   href={`/blog/${g.slug}`}
-                  className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
+                  className="card group flex h-full flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
                 >
                   <div className="overflow-hidden bg-slate-900">
                     <Image
@@ -1045,9 +1045,9 @@ export default async function ServicePage({ params }: Props) {
                     <span className="text-xs font-semibold text-brand-600">{g.category}</span>
                     <h3 className="mt-2 font-bold leading-8 group-hover:text-brand-700">{g.title}</h3>
                     <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{g.excerpt}</p>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand-700">
                       อ่านบทความ
-                      <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <IconChevron className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
@@ -1079,12 +1079,12 @@ export default async function ServicePage({ params }: Props) {
       <section className="section">
         <div className="wrap">
           <h2 className="h2">บริการอื่นที่เกี่ยวข้อง</h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid-auto-cards mt-8">
             {others.map((o) => (
               <Link
                 key={o.slug}
                 href={`/service/${o.slug}`}
-                className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
+                className="card group flex h-full flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
               >
                 <div className="overflow-hidden bg-slate-900">
                   <Image
@@ -1100,9 +1100,9 @@ export default async function ServicePage({ params }: Props) {
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-bold group-hover:text-brand-700">{o.navLabel ?? `${o.name}เชียงใหม่`}</h3>
                   <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{o.short}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand-700">
                     อ่านต่อ
-                    <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <IconChevron className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>
