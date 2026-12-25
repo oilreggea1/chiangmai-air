@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PriceCalculator } from "@/components/PriceCalculator";
 import { calcRows } from "@/lib/calc-rows";
 import Link from "next/link";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     canonical: "/price",
     languages: { "th-TH": "/price", "en-US": "/en/pricing", "zh-CN": "/zh/pricing", "x-default": "/price" },
   },
-  ...share({ title, description, path: `/price` }),
+  ...share({ title, description, path: `/price`, image: { src: "/ad-covers/page-price.webp", alt: title } }),
 };
 
 const trail = [
@@ -43,6 +44,17 @@ export default function PricePage() {
             ราคาที่แสดงคือราคาที่ชำระจริง ไม่มีค่าเดินทางเพิ่มในเขตพื้นที่ให้บริการ
             หากหน้างานมีค่าใช้จ่ายเพิ่มเติม ผมแจ้งและขอความเห็นชอบก่อนเสมอ
           </p>
+          <figure className="mt-7 overflow-hidden rounded-2xl bg-slate-900 shadow-lg ring-1 ring-slate-200/80">
+            <Image
+              src="/ad-covers/page-price.webp"
+              alt="ราคาช่างแอร์และล้างถังเครื่องซักผ้าเชียงใหม่ โปรเฟรชแคร์"
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="aspect-[1200/630] w-full object-cover"
+            />
+          </figure>
         </section>
       </div>
 

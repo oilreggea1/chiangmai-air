@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { site, p, btu, coverage } from "@/lib/site";
 import { marketPrices } from "@/lib/market-prices";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
@@ -55,7 +56,12 @@ export const metadata: Metadata = {
     "ร้านแอร์ เชียงใหม่", "แอร์เชียงใหม่", "ซื้อแอร์ เชียงใหม่", "แอร์อินเวอร์เตอร์ ราคา",
   ],
   alternates: { canonical: "/price/air-install" },
-  ...share({ title, description: clipDesc(description), path: "/price/air-install" }),
+  ...share({
+    title,
+    description: clipDesc(description),
+    path: "/price/air-install",
+    image: { src: "/ad-covers/page-price-air-install.webp", alt: title },
+  }),
 };
 
 const trail = [
@@ -121,6 +127,17 @@ export default function AirInstallPricePage() {
             โดย{site.name} ราคารวมตัวเครื่องและงานติดตั้งแอร์เชียงใหม่มาตรฐานถึงบ้านใน
             <Link href="/area" className="underline underline-offset-2">เขตบริการ {coverage.length} อำเภอ</Link>
           </p>
+          <figure className="mt-7 overflow-hidden rounded-2xl bg-slate-900 shadow-lg ring-1 ring-slate-200/80">
+            <Image
+              src="/ad-covers/page-price-air-install.webp"
+              alt="ราคาแอร์อินเวอร์เตอร์พร้อมติดตั้งเชียงใหม่ โปรเฟรชแคร์"
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="aspect-[1200/630] w-full object-cover"
+            />
+          </figure>
         </section>
       </div>
 

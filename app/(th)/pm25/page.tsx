@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "แอร์กรองฝุ่น PM2.5", "ล้างแอร์ก่อนหน้าเผา เชียงใหม่",
   ],
   alternates: { canonical: "/pm25" },
-  ...share({ title, description, path: `/pm25` }),
+  ...share({ title, description, path: `/pm25`, image: { src: "/ad-covers/page-pm25.webp", alt: title } }),
 };
 
 const trail = [
@@ -381,15 +381,28 @@ export default function Pm25Page() {
               <li key={g.slug}>
                 <Link
                   href={`/blog/${g.slug}`}
-                  className="card group flex h-full flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                  className="card group flex h-full flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
                 >
-                  <span className="text-xs font-bold text-brand-600">{g.category}</span>
-                  <h3 className="mt-2 font-bold group-hover:text-brand-700">{g.h1}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{g.excerpt}</p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-soft">
-                    <IconClock className="h-4 w-4" />
-                    อ่าน {g.readMins} นาที
-                  </span>
+                  <div className="overflow-hidden bg-slate-900">
+                    <Image
+                      src={`/blog-covers/${g.slug}.webp`}
+                      alt={g.h1}
+                      width={1200}
+                      height={630}
+                      loading="lazy"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <span className="text-xs font-bold text-brand-600">{g.category}</span>
+                    <h3 className="mt-2 font-bold group-hover:text-brand-700">{g.h1}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{g.excerpt}</p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-soft">
+                      <IconClock className="h-4 w-4" />
+                      อ่าน {g.readMins} นาที
+                    </span>
+                  </div>
                 </Link>
               </li>
             ))}

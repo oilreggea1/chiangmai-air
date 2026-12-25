@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { site, p, btu, services, coverage, areas } from "@/lib/site";
 import { faqSchema, breadcrumbSchema, videoSchema, jsonLd } from "@/lib/schema";
 import { share, clipDesc } from "@/lib/seo";
@@ -35,7 +36,12 @@ export const metadata: Metadata = {
     "ล้างเครื่องซักผ้าเชียงใหม่ ราคา",
   ],
   alternates: { canonical: "/price/washing-machine" },
-  ...share({ title, description: clipDesc(description), path: "/price/washing-machine" }),
+  ...share({
+    title,
+    description: clipDesc(description),
+    path: "/price/washing-machine",
+    image: { src: "/ad-covers/page-price-washing-machine.webp", alt: title },
+  }),
 };
 
 const trail = [
@@ -146,6 +152,17 @@ export default function WashingMachinePricePage() {
             เครื่องฝาหน้าเริ่ม {p.washer.frontLoad} บาท ถึงบ้านทุกตำบลใน
             <Link href="/area" className="underline underline-offset-2">เขตบริการ {coverage.length} อำเภอ</Link>
           </p>
+          <figure className="mt-7 overflow-hidden rounded-2xl bg-slate-900 shadow-lg ring-1 ring-slate-200/80">
+            <Image
+              src="/ad-covers/page-price-washing-machine.webp"
+              alt="ราคาล้างถังเครื่องซักผ้าเชียงใหม่ ฝาบนและฝาหน้า โปรเฟรชแคร์"
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="aspect-[1200/630] w-full object-cover"
+            />
+          </figure>
         </section>
       </div>
 
@@ -266,14 +283,27 @@ export default function WashingMachinePricePage() {
                 <Link
                   key={c.slug}
                   href={`/service/${c.slug}`}
-                  className="card group flex items-center justify-between gap-4 p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                  className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lift"
                   data-cta={`wm-price-${c.slug}`}
                 >
-                  <span>
-                    <span className="block font-bold">{c.name}เชียงใหม่</span>
-                    <span className="mt-1 block text-sm leading-7 text-ink-soft">{c.short}</span>
-                  </span>
-                  <IconChevron className="h-5 w-5 shrink-0 text-brand-700 transition-transform group-hover:translate-x-1" />
+                  <div className="overflow-hidden bg-slate-900">
+                    <Image
+                      src={`/ad-covers/service-${c.slug}.webp`}
+                      alt={c.h1}
+                      width={1200}
+                      height={630}
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 440px"
+                      className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-4 p-5">
+                    <span>
+                      <span className="block font-bold group-hover:text-brand-700">{c.name}เชียงใหม่</span>
+                      <span className="mt-1 block text-sm leading-7 text-ink-soft">{c.short}</span>
+                    </span>
+                    <IconChevron className="h-5 w-5 shrink-0 text-brand-700 transition-transform group-hover:translate-x-1" />
+                  </div>
                 </Link>
               ))}
               <Link
@@ -345,6 +375,8 @@ export default function WashingMachinePricePage() {
       <CtaBand
         title="ต้องการทราบราคาของเครื่องที่บ้านคุณ"
         subtitle={`ส่งภาพเครื่องและรุ่นมาทาง LINE หรือโทร ${site.phone} ผมประเมินและแจ้งราคาให้ทราบก่อนตัดสินใจ`}
+        lineUrl={site.lineUrl2}
+        lineId={site.lineId2}
       />
     </>
   );

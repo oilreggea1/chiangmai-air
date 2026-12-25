@@ -355,34 +355,44 @@ export default function Home() {
                   <Link
                     key={s.slug}
                     href={`/service/${s.slug}`}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0F294A] via-[#0E3A63] to-[#0C4A6E] p-7 text-white shadow-lift ring-1 ring-sky-400/30 transition-all hover:-translate-y-0.5 sm:p-8 lg:col-span-7"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0F294A] via-[#0E3A63] to-[#0C4A6E] text-white shadow-lift ring-1 ring-sky-400/30 transition-all hover:-translate-y-0.5 lg:col-span-7"
                   >
-                    <div>
-                      <div className="flex items-start justify-between gap-3">
-                        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-400/20 text-sky-200 ring-1 ring-sky-300/30">
-                          <Icon className="h-6 w-6" />
-                        </span>
-                        {tag && (
-                          <span className="rounded-full border border-sky-300/30 bg-sky-400/20 px-3 py-1 text-xs font-bold text-sky-100">
-                            {tag}
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="mt-5 text-2xl font-extrabold text-white">
-                        {s.navLabel ?? `${s.name}เชียงใหม่`}
-                      </h3>
-                      <p className="mt-2.5 max-w-xl text-sm leading-7 text-sky-100/90 sm:text-[15px]">
-                        {s.short}
-                      </p>
+                    <div className="overflow-hidden bg-slate-950">
+                      <Image
+                        src={`/ad-covers/service-${s.slug}.webp`}
+                        alt={s.h1}
+                        width={1200}
+                        height={630}
+                        loading="lazy"
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
                     </div>
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/20 px-4 py-1.5 text-sm font-bold text-sky-100 ring-1 ring-sky-300/30">
-                        {s.priceLabel}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-sky-200 group-hover:text-white">
-                        ดูรายละเอียดและขั้นตอน
-                        <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </span>
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <div className="flex items-center justify-between gap-3">
+                          <h3 className="text-xl font-extrabold text-white sm:text-2xl">
+                            {s.navLabel ?? `${s.name}เชียงใหม่`}
+                          </h3>
+                          {tag && (
+                            <span className="shrink-0 rounded-full border border-sky-300/30 bg-sky-400/20 px-3 py-1 text-xs font-bold text-sky-100">
+                              {tag}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-2.5 max-w-xl text-sm leading-7 text-sky-100/90 sm:text-[15px]">
+                          {s.short}
+                        </p>
+                      </div>
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/20 px-4 py-1.5 text-sm font-bold text-sky-100 ring-1 ring-sky-300/30">
+                          {s.priceLabel}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-sky-200 group-hover:text-white">
+                          ดูรายละเอียดและขั้นตอน
+                          <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      </div>
                     </div>
                   </Link>
                 );
@@ -393,30 +403,41 @@ export default function Home() {
                   <Link
                     key={s.slug}
                     href={`/service/${s.slug}`}
-                    className="group flex flex-col gap-5 rounded-[24px] border border-sky-200/80 bg-gradient-to-r from-white via-white to-sky-50 p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift sm:flex-row sm:items-center sm:justify-between sm:p-7 lg:col-span-12"
+                    className="group grid overflow-hidden rounded-[24px] border border-cyan-200/80 bg-gradient-to-r from-white via-white to-cyan-50/80 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift lg:col-span-12 lg:grid-cols-[1.05fr_1.15fr] lg:items-center"
                   >
-                    <div className="flex items-start gap-4">
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70 transition-colors group-hover:bg-brand-700 group-hover:text-white">
-                        <Icon className="h-6 w-6" />
-                      </span>
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-lg font-bold text-ink group-hover:text-brand-700 sm:text-xl">
-                            {s.navLabel ?? `${s.name}เชียงใหม่`}
-                          </h3>
-                          {tag && (
-                            <span className="rounded-full border border-sky-200/80 bg-sky-50 px-2.5 py-0.5 text-xs font-bold text-brand-700">
-                              {tag}
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-1.5 text-sm leading-7 text-ink-soft">{s.short}</p>
+                    <div className="flex flex-col justify-center p-6 sm:p-8">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-50 text-cyan-700 ring-1 ring-cyan-200/70 transition-colors group-hover:bg-cyan-700 group-hover:text-white">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        {tag && (
+                          <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-bold text-cyan-800">
+                            {tag}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-4 text-xl font-extrabold text-ink group-hover:text-brand-700 sm:text-2xl">
+                        {s.navLabel ?? `${s.name}เชียงใหม่`}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-7 text-ink-soft sm:text-[15px]">{s.short}</p>
+                      <div className="mt-5 flex flex-wrap items-center gap-3">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-brand-700 ring-1 ring-sky-200/80 group-hover:bg-brand-700 group-hover:text-white">
+                          {s.priceLabel}
+                          <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </span>
                       </div>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-brand-700 ring-1 ring-sky-200/80 group-hover:bg-brand-700 group-hover:text-white">
-                      {s.priceLabel}
-                      <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
+                    <div className="overflow-hidden bg-slate-900">
+                      <Image
+                        src={`/ad-covers/service-${s.slug}.webp`}
+                        alt={s.h1}
+                        width={1200}
+                        height={630}
+                        loading="lazy"
+                        sizes="(max-width: 1024px) 100vw, 52vw"
+                        className="aspect-[1200/630] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </div>
                   </Link>
                 );
               }
@@ -426,26 +447,36 @@ export default function Home() {
                 <Link
                   key={s.slug}
                   href={`/service/${s.slug}`}
-                  className={`card group flex flex-col rounded-[24px] p-6 transition-all hover:-translate-y-0.5 hover:shadow-lift ${spanClass}`}
+                  className={`card group flex flex-col overflow-hidden rounded-[24px] transition-all hover:-translate-y-0.5 hover:shadow-lift ${spanClass}`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-50 text-brand-700 ring-1 ring-sky-200/70 transition-colors group-hover:bg-brand-700 group-hover:text-white">
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    {tag && (
-                      <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-ink-soft">
-                        {tag}
-                      </span>
-                    )}
+                  <div className="overflow-hidden bg-slate-900">
+                    <Image
+                      src={`/ad-covers/service-${s.slug}.webp`}
+                      alt={s.h1}
+                      width={1200}
+                      height={630}
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 35vw"
+                      className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-ink group-hover:text-brand-700">
-                    {s.navLabel ?? `${s.name}เชียงใหม่`}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{s.short}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
-                    {s.priceLabel}
-                    <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-lg font-bold text-ink group-hover:text-brand-700">
+                        {s.navLabel ?? `${s.name}เชียงใหม่`}
+                      </h3>
+                      {tag && (
+                        <span className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-ink-soft">
+                          {tag}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{s.short}</p>
+                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                      {s.priceLabel}
+                      <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
                 </Link>
               );
             })}
@@ -997,13 +1028,23 @@ export default function Home() {
               <IconClock className="h-3.5 w-3.5" />
               คลังความรู้
             </p>
-            <h2 className="h2 mt-4">ความรู้เรื่องแอร์ที่ควรทราบก่อนเรียกช่าง</h2>
+            <h2 className="h2 mt-4">ความรู้เรื่องแอร์และเครื่องซักผ้าที่ควรทราบก่อนเรียกช่าง</h2>
             <p className="lead mt-3">
-              อาการหลายอย่างตรวจสอบหรือแก้ไขเองได้ก่อนเรียกช่าง อ่านวิธีตรวจเบื้องต้นได้ครับ
+              รวมบทความยอดนิยมทั้งงานแอร์และงานถอดล้างถังเครื่องซักผ้า อ่านวิธีตรวจเบื้องต้นและเช็กราคาก่อนเรียกช่างได้ครับ
             </p>
           </div>
           <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {articles.slice(0, 3).map((a) => (
+            {[
+              "pm25-lang-air-chiangmai",
+              "air-mai-yen-sa-het",
+              "rakha-lang-air-chiangmai-2569",
+              "lang-khrueang-sak-pha-lae-lang-air-combo",
+              "rakha-lang-thang-sak-pha",
+              "khop-yang-sak-pha-khuen-ra",
+            ]
+              .map((slug) => articles.find((item) => item.slug === slug))
+              .filter((item): item is (typeof articles)[number] => Boolean(item))
+              .map((a) => (
               <li key={a.slug}>
                 <Link
                   href={`/blog/${a.slug}`}

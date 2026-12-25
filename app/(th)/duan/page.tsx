@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { site, p } from "@/lib/site";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
 import { share } from "@/lib/seo";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/duan" },
-  ...share({ title, description, path: `/duan` }),
+  ...share({ title, description, path: `/duan`, image: { src: "/ad-covers/page-duan.webp", alt: title } }),
 };
 
 const faqs = [
@@ -114,6 +115,18 @@ export default function DuanPage() {
             <IconClock className="h-5 w-5 text-brand-600" />
             เวลาทำการ {site.daysLabel} {site.hours} · {site.sundayNote}
           </p>
+
+          <figure className="mt-8 max-w-3xl overflow-hidden rounded-2xl bg-slate-900 shadow-lg ring-1 ring-slate-200/80">
+            <Image
+              src="/ad-covers/page-duan.webp"
+              alt="ช่างแอร์เชียงใหม่ นัดนอกเวลาทำการ ช่วงเย็นและวันอาทิตย์ โปรเฟรชแคร์"
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="aspect-[1200/630] w-full object-cover"
+            />
+          </figure>
 
           <SlotBooking className="mt-9 max-w-2xl" />
         </section>

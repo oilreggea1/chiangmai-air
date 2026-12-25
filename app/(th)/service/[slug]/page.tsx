@@ -160,7 +160,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `/service/${s.slug}`,
       ...(en ? { languages: { "th-TH": `/service/${s.slug}`, "en-US": en, ...(zh ? { "zh-CN": zh } : {}), "x-default": `/service/${s.slug}` } } : {}),
     },
-    ...share({ title: s.title, description: clipDesc(s.description), path: `/service/${s.slug}` }),
+    ...share({
+      title: s.title,
+      description: clipDesc(s.description),
+      path: `/service/${s.slug}`,
+      image: { src: `/ad-covers/service-${s.slug}.webp`, alt: s.h1 },
+    }),
   };
 }
 
@@ -276,21 +281,34 @@ export default async function ServicePage({ params }: Props) {
             </p>
           </div>
 
-          <div className="relative overflow-hidden rounded-3xl shadow-lift ring-1 ring-slate-200">
-            {isWashingMachine && washerPhotoStage[hero.src] && (
-              <span className="absolute z-10 m-4 rounded-full bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white shadow">
-                {washerPhotoStage[hero.src]}
-              </span>
-            )}
-            <Image
-              src={hero.src}
-              alt={hero.alt}
-              width={900}
-              height={1200}
-              priority
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="h-[22rem] w-full object-cover sm:h-[26rem]"
-            />
+          <div className="space-y-4">
+            <div className="overflow-hidden rounded-3xl bg-slate-900 shadow-lift ring-1 ring-slate-200/80">
+              <Image
+                src={`/ad-covers/service-${s.slug}.webp`}
+                alt={s.h1}
+                width={1200}
+                height={630}
+                priority
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="aspect-[1200/630] w-full object-cover"
+              />
+            </div>
+            <div className="relative overflow-hidden rounded-2xl shadow-card ring-1 ring-slate-200">
+              {isWashingMachine && washerPhotoStage[hero.src] && (
+                <span className="absolute z-10 m-3 rounded-full bg-emerald-700 px-3 py-1 text-xs font-bold text-white shadow">
+                  {washerPhotoStage[hero.src]}
+                </span>
+              )}
+              <Image
+                src={hero.src}
+                alt={hero.alt}
+                width={900}
+                height={600}
+                loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="h-52 w-full object-cover sm:h-60"
+              />
+            </div>
           </div>
         </section>
       </div>
@@ -313,15 +331,28 @@ export default async function ServicePage({ params }: Props) {
                   <Link
                     key={child.slug}
                     href={`/service/${child.slug}`}
-                    className="card group flex flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                    className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
                     data-cta={`washer-child-${child.slug}`}
                   >
-                    <h3 className="text-lg font-bold">{child.name}เชียงใหม่</h3>
-                    <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{child.short}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
-                      ดูขั้นตอนและราคา
-                      <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
+                    <div className="overflow-hidden bg-slate-900">
+                      <Image
+                        src={`/ad-covers/service-${child.slug}.webp`}
+                        alt={child.h1}
+                        width={1200}
+                        height={630}
+                        loading="lazy"
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="text-lg font-bold group-hover:text-brand-700">{child.name}เชียงใหม่</h3>
+                      <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{child.short}</p>
+                      <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                        ดูขั้นตอนและราคา
+                        <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
                   </Link>
                 ))}
             </div>
@@ -997,15 +1028,28 @@ export default async function ServicePage({ params }: Props) {
                 <Link
                   key={g.slug}
                   href={`/blog/${g.slug}`}
-                  className="card group flex flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                  className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
                 >
-                  <span className="text-xs font-semibold text-brand-600">{g.category}</span>
-                  <h3 className="mt-2 font-bold leading-8 group-hover:text-brand-700">{g.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{g.excerpt}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
-                    อ่านบทความ
-                    <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
+                  <div className="overflow-hidden bg-slate-900">
+                    <Image
+                      src={`/blog-covers/${g.slug}.webp`}
+                      alt={g.h1}
+                      width={1200}
+                      height={630}
+                      loading="lazy"
+                      sizes="(max-width: 640px) 100vw, 50vw"
+                      className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <span className="text-xs font-semibold text-brand-600">{g.category}</span>
+                    <h3 className="mt-2 font-bold leading-8 group-hover:text-brand-700">{g.title}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{g.excerpt}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                      อ่านบทความ
+                      <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -1036,26 +1080,33 @@ export default async function ServicePage({ params }: Props) {
         <div className="wrap">
           <h2 className="h2">บริการอื่นที่เกี่ยวข้อง</h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {others.map((o) => {
-              const OIcon = serviceIcons[o.icon as keyof typeof serviceIcons];
-              return (
-                <Link
-                  key={o.slug}
-                  href={`/service/${o.slug}`}
-                  className="card group flex flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
-                >
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-200/70 transition-all group-hover:from-brand-600 group-hover:to-brand-800 group-hover:text-white group-hover:ring-brand-700">
-                    <OIcon className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-4 font-bold">{o.navLabel ?? `${o.name}เชียงใหม่`}</h3>
+            {others.map((o) => (
+              <Link
+                key={o.slug}
+                href={`/service/${o.slug}`}
+                className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
+              >
+                <div className="overflow-hidden bg-slate-900">
+                  <Image
+                    src={`/ad-covers/service-${o.slug}.webp`}
+                    alt={o.h1}
+                    width={1200}
+                    height={630}
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-bold group-hover:text-brand-700">{o.navLabel ?? `${o.name}เชียงใหม่`}</h3>
                   <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{o.short}</p>
                   <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
                     อ่านต่อ
                     <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
-                </Link>
-              );
-            })}
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

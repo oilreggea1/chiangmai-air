@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { site, p, coverage } from "@/lib/site";
 import { repairPricing, symptoms } from "@/lib/repair";
 import { getArticle } from "@/content/articles";
@@ -21,7 +22,12 @@ export const metadata: Metadata = {
     "ร้านเติมน้ำยาแอร์ใกล้ฉัน", "เติมน้ำยาแอร์ เชียงใหม่",
   ],
   alternates: { canonical: "/price/repair" },
-  ...share({ title, description: clipDesc(description), path: `/price/repair` }),
+  ...share({
+    title,
+    description: clipDesc(description),
+    path: `/price/repair`,
+    image: { src: "/ad-covers/page-price-repair.webp", alt: title },
+  }),
 };
 
 const trail = [
@@ -109,6 +115,17 @@ export default function RepairPricePage() {
             ค่าตรวจเช็ค {p.repair.diagnostic} บาท และหักคืนให้เมื่อตัดสินใจซ่อม
             เติมน้ำยาแอร์ถึงบ้านทุกตำบลใน<Link href="/area" className="underline underline-offset-2">เขตบริการ {coverage.length} อำเภอ</Link> วัดแรงดันให้ดูก่อนเสมอ
           </p>
+          <figure className="mt-7 overflow-hidden rounded-2xl bg-slate-900 shadow-lg ring-1 ring-slate-200/80">
+            <Image
+              src="/ad-covers/page-price-repair.webp"
+              alt="ราคาซ่อมแอร์และเติมน้ำยาแอร์เชียงใหม่ โปรเฟรชแคร์"
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="aspect-[1200/630] w-full object-cover"
+            />
+          </figure>
         </section>
       </div>
 

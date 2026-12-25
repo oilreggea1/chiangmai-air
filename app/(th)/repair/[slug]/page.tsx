@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { site, p } from "@/lib/site";
 import { repairGuides } from "@/lib/repair-guides";
@@ -23,7 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: guide.title },
     description: guide.description,
     alternates: { canonical: `/repair/${guide.slug}` },
-    ...share({ title: guide.title, description: guide.description, path: `/repair/${guide.slug}` }),
+    ...share({
+      title: guide.title,
+      description: guide.description,
+      path: `/repair/${guide.slug}`,
+      image: { src: `/ad-covers/repair-${guide.slug}.webp`, alt: guide.h1 },
+    }),
   };
 }
 
@@ -48,6 +54,17 @@ export default async function RepairGuidePage({ params }: Props) {
           <p className="eyebrow">ตรวจตามรุ่นจริง · วัดยืนยันก่อนเสนอเปลี่ยนอะไหล่</p>
           <h1 className="mt-5 text-[clamp(2.05rem,1.35rem+2.6vw,3rem)] leading-[1.3] font-extrabold">{guide.h1}</h1>
           <p className="lead mt-5 max-w-3xl">{guide.intro}</p>
+          <figure className="mt-7 overflow-hidden rounded-2xl bg-slate-900 shadow-lg ring-1 ring-slate-200/80">
+            <Image
+              src={`/ad-covers/repair-${guide.slug}.webp`}
+              alt={guide.h1}
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 768px) 100vw, 896px"
+              className="aspect-[1200/630] w-full object-cover"
+            />
+          </figure>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href={`tel:${site.phoneTel}`} className="btn-call px-6 py-3.5"><IconPhone className="h-5 w-5" />โทร {site.phone}</a>
             <a href={site.lineUrl} target="_blank" rel="noopener" data-cta="repair-photo-line" className="btn-line px-6 py-3.5"><IconLine className="h-5 w-5" />ส่งรูปทาง LINE {site.lineId}</a>
