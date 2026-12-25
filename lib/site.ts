@@ -478,7 +478,7 @@ export const services: Service[] = [
     short: "เครื่องใหม่และมือสอง พร้อมติดตั้ง · รับเทิร์นเครื่องเก่า",
     priceFrom: 3000,
     priceNote: `แอร์ใหม่พร้อมติดตั้งมีราคารายรุ่นในตารางบนหน้านี้ ส่วนเครื่องที่ซื้อมาเอง ค่าติดตั้ง ${btu.installSmall} BTU จุดละ ${p.install.small} บาท และ ${btu.installLarge} BTU จุดละ ${p.install.large} บาท`,
-    priceLabel: `ค่าติดตั้งเริ่ม ${p.install.small}.- · แอร์ใหม่พร้อมติดตั้งดูราคารายรุ่น`,
+    priceLabel: `ค่าติดตั้งเริ่ม ${p.install.small}.- · แอร์ใหม่พร้อมติดตั้ง ดูราคารายรุ่น`,
     navLabel: "ร้านแอร์เชียงใหม่ ใหม่และมือสอง",
     navShort: "ร้านแอร์ ใหม่และมือสอง",
     intro:

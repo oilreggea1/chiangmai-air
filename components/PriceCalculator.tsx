@@ -186,7 +186,15 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
                     </span>
                   )}
                 </p>
-                <p className="text-[13px] leading-5 text-ink-soft">{price}{r.hint && <> · {r.hint}</>}</p>
+                <p className="text-[13px] leading-5 text-ink-soft">
+                  {price}
+                  {r.hint && (
+                    <>
+                      <span aria-hidden="true" className="mx-1.5 text-slate-300">|</span>
+                      {r.hint}
+                    </>
+                  )}
+                </p>
               </div>
               <div className="flex shrink-0 items-center" role="group" aria-label={t.qtyAria(r.label)}>
                 <button type="button" onClick={() => step(r.key, -1)} className="h-11 w-11 rounded-xl border border-slate-200 text-lg font-bold text-ink hover:bg-slate-50" aria-label={t.minus}>−</button>

@@ -229,7 +229,9 @@ export default async function ServicePage({ params }: Props) {
               </a>
             </div>
             <p className="mt-4 text-sm text-ink-soft">
-              {s.priceLabel} · {site.daysLabel} {site.hours} · {site.sundayShort}
+              {s.priceLabel}
+              <span aria-hidden="true" className="mx-1.5 text-slate-300">|</span>
+              {site.daysLabel} {site.hours} · {site.sundayShort}
             </p>
             {/* ป้ายเด่นหน้าซ่อม: สามเรื่องที่คนแอร์เสียถามก่อนเสมอ คือ มาเมื่อไร ค่าตรวจเท่าไร น้ำยาคิดอย่างไร */}
             {s.slug === "som-air" && (

@@ -126,8 +126,9 @@ export default function Home() {
             </p>
 
             <h1 className="mt-5 text-[clamp(1.9rem,1.35rem+2.4vw,3.25rem)] leading-[1.28] font-extrabold text-white text-balance">
-              ช่างแอร์เชียงใหม่ ล้างแอร์ ซ่อมแอร์{" "}
-              <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-sky-300 bg-clip-text text-transparent">
+              ช่างแอร์เชียงใหม่ <span className="whitespace-nowrap">ล้างแอร์</span>{" "}
+              <span className="whitespace-nowrap">ซ่อมแอร์</span>{" "}
+              <span className="whitespace-nowrap bg-gradient-to-r from-sky-300 via-cyan-200 to-sky-300 bg-clip-text text-transparent">
                 ถึงบ้าน
               </span>
             </h1>
@@ -140,13 +141,13 @@ export default function Home() {
               ผมช่างอาร์ม ช่างผู้รับผิดชอบงานของโปรเฟรชแคร์ รับล้างแอร์ ซ่อมแอร์{" "}
               <Link
                 href="/service/tid-tang-air"
-                className="font-semibold text-sky-300 underline decoration-sky-400/50 underline-offset-4 hover:text-white"
+                className="font-semibold whitespace-nowrap text-sky-300 underline decoration-sky-400/50 underline-offset-4 hover:text-white"
               >
                 ติดตั้งแอร์
               </Link>{" "}
               <Link
                 href="/service/yai-air"
-                className="font-semibold text-sky-300 underline decoration-sky-400/50 underline-offset-4 hover:text-white"
+                className="font-semibold whitespace-nowrap text-sky-300 underline decoration-sky-400/50 underline-offset-4 hover:text-white"
               >
                 ย้ายแอร์
               </Link>{" "}

@@ -107,7 +107,7 @@ export function MarketPricesGrid({ bands }: { bands: MarketGridBand[] }) {
             id="market-brand-filter"
             value={selectedBrand}
             onChange={(e) => setSelectedBrand(e.target.value)}
-            className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-semibold text-ink focus:border-brand-500 focus:outline-none sm:w-auto"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-0 text-sm leading-normal font-semibold text-ink focus:border-brand-500 focus:outline-none sm:w-auto"
           >
             <option value="all">ทุกยี่ห้อ</option>
             {brands.map((brand) => (
