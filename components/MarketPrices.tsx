@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { IconChevron, IconLine } from "./Icons";
+import { IconChevron } from "./Icons";
+import { MarketPricesGrid, type MarketGridBand } from "./MarketPricesGrid";
 import { marketPrices, marketPricesAsOf } from "@/lib/market-prices";
 import { bookAirPackageUrl } from "@/lib/line-book";
 import { thaiDate } from "@/lib/lastmod";
@@ -15,8 +16,6 @@ import { p, btu } from "@/lib/site";
  *
  * image = รูปประกอบที่ไม่ติดโลโก้ยี่ห้อ (เจ้าของสั่ง) ถ้าไม่ส่งมาจะไม่แสดงรูป
  */
-const fmt = (n: number) => n.toLocaleString("en-US");
-
 export function MarketPrices({
   image,
   shopLink = false,
@@ -28,6 +27,15 @@ export function MarketPrices({
   pageLink?: boolean;
 }) {
   const asOf = thaiDate(marketPricesAsOf);
+  const bands: MarketGridBand[] = marketPrices.map((b) => ({
+    size: b.size,
+    units: [...b.units]
+      .sort((x, y) => x.price - y.price)
+      .map((u) => ({
+        ...u,
+        href: bookAirPackageUrl(u),
+      })),
+  }));
   return (
     <section className="section bg-sand" id="market-price">
       <div className="wrap">
@@ -52,55 +60,7 @@ export function MarketPrices({
           )}
         </div>
 
-        <div className="mt-9 grid gap-5 md:grid-cols-2">
-          {marketPrices.map((b) => {
-            const lo = Math.min(...b.units.map((u) => u.price));
-            const hi = Math.max(...b.units.map((u) => u.price));
-            return (
-              <div key={b.size} className="card p-5 sm:p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-lg font-bold">{b.size} BTU</h3>
-                  <span className="text-sm font-semibold text-brand-700">
-                    {fmt(lo)}–{fmt(hi)} บาท
-                  </span>
-                </div>
-                <ul className="mt-3 divide-y divide-slate-100">
-                  {[...b.units].sort((x, y) => x.price - y.price).map((u) => (
-                    <li key={u.model} className="flex items-center justify-between gap-3 py-2">
-                      <span className="min-w-0">
-                        <span className="block text-[15px] font-semibold text-ink">{u.brand}</span>
-                        <span className="block text-xs text-ink-soft">
-                          {/* ลิงก์หน้าทางการของแบรนด์ให้ลูกค้าดูรูปและสเปกเอง แทนการเอารูปสินค้ามาใช้ (ติดลิขสิทธิ์) */}
-                          {u.url ? (
-                            <a href={u.url} target="_blank" rel="noopener nofollow" className="font-semibold text-brand-700 underline decoration-brand-200 underline-offset-2 hover:decoration-brand-700">
-                              {u.model}
-                            </a>
-                          ) : (
-                            u.model
-                          )}{" "}
-                          · {fmt(u.btu)} BTU
-                        </span>
-                      </span>
-                      <span className="flex shrink-0 items-center gap-2">
-                        <span className="text-[15px] font-bold tabular-nums text-ink">{fmt(u.price)}</span>
-                        <a
-                          href={bookAirPackageUrl(u)}
-                          target="_blank"
-                          rel="noopener"
-                          data-cta="air-package-line"
-                          aria-label={`สั่ง ${u.brand} ${u.model} พร้อมติดตั้งทาง LINE`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#06C755] text-white hover:brightness-95"
-                        >
-                          <IconLine className="h-4 w-4" />
-                        </a>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
+        <MarketPricesGrid bands={bands} />
         <p className="mt-6 text-sm leading-7 text-ink-soft">
           กดที่รหัสรุ่นเพื่อดูรูปและสเปกจากเว็บไซต์ทางการของแต่ละแบรนด์ หน้างานที่ต้องเดินท่อยาวกว่า 4 เมตร
           ผมวัดระยะและแจ้งส่วนเกินให้ทราบก่อนเริ่มงาน รุ่นที่ไม่มีในตารางสอบถามทาง LINE ได้

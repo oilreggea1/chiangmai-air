@@ -134,7 +134,7 @@ function IntlFooter({ lang, year }: { lang: "en" | "zh-CN"; year: number }) {
                     className="inline-flex font-semibold text-brand-700 hover:underline"
                     data-cta="intl-footer-book-evening"
                   >
-                    {en ? "Book an evening slot" : "预约下班后时段"}
+                    {en ? "Evening AC slot" : "晚间空调预约"}
                   </a>
                   <a
                     href={en ? bookSundayUrlEn : bookSundayUrlZh}
@@ -143,7 +143,7 @@ function IntlFooter({ lang, year }: { lang: "en" | "zh-CN"; year: number }) {
                     className="inline-flex font-semibold text-brand-700 hover:underline"
                     data-cta="intl-footer-book-sunday"
                   >
-                    {en ? "Book a Sunday slot" : "提前预约周日"}
+                    {en ? "Sunday AC slot" : "周日空调预约"}
                   </a>
                 </span>
               </span>
@@ -410,7 +410,7 @@ export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
                     className="inline-flex font-semibold text-brand-700 hover:underline"
                     data-cta="footer-book-evening"
                   >
-                    จองคิวเย็นหลังเลิกงาน
+                    จองคิวเย็นงานแอร์
                   </a>
                   <a
                     href={bookSundayUrl}
@@ -419,7 +419,7 @@ export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
                     className="inline-flex font-semibold text-brand-700 hover:underline"
                     data-cta="footer-book-sunday"
                   >
-                    จองคิววันอาทิตย์ล่วงหน้า
+                    จองคิววันอาทิตย์งานแอร์
                   </a>
                 </span>
               </span>

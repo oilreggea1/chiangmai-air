@@ -103,6 +103,7 @@
     "components/JobGallery.tsx": "2026-09-29",
     "components/JobStoryCard.tsx": "2026-12-19",
     "components/MarketPrices.tsx": "2026-12-25",
+    "components/MarketPricesGrid.tsx": "2026-12-25",
     "components/PaymentBox.tsx": "2026-10-11",
     "components/PreSmokeBooking.tsx": "2026-11-11",
     "components/PriceCalculator.tsx": "2026-12-25",

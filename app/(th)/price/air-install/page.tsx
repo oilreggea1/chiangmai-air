@@ -142,7 +142,10 @@ export default function AirInstallPricePage() {
         </div>
       </section>
 
-      <MarketPrices pageLink={false} />
+      <MarketPrices
+        pageLink={false}
+        image={{ src: "/work/market-ref-pexels-38788452.jpg", alt: "แอร์ติดผนังอินเวอร์เตอร์สีขาวในห้อง" }}
+      />
 
       <section className="section">
         <div className="wrap max-w-4xl">
