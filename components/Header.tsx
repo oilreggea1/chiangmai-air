@@ -296,11 +296,19 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
 
-  // ล็อกสกรอลล์พื้นหลังตอนเมนูมือถือเปิด
+  // ล็อกสกรอลล์พื้นหลังตอนเมนูมือถือเปิด (ห้ามตั้ง overflow: hidden บน body เพราะ html มี overflow-x: clip
+  // การตั้ง overflow: hidden บน body จะเปลี่ยน body เป็น scroll container และทำลาย position: sticky ของ header)
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const prevOverflowY = document.documentElement.style.overflowY;
+    document.documentElement.style.overflowY = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflowY = prevOverflowY;
+      document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -334,75 +342,83 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
     const t = intlNav[lang];
     const intlLineUrl = pathname.includes("/washing-machine") ? site.lineUrl2 : site.lineUrl;
     return (
-      <header className="sticky top-0 z-50 border-b border-slate-900/[0.06] bg-white/82 backdrop-blur-md shadow-[0_1px_12px_-4px_rgba(15,23,42,0.06)]">
-        <div className="wrap flex h-16 items-center justify-between gap-1.5 sm:h-[4.5rem] sm:gap-2">
-          <Link href={lang === "en" ? "/en" : "/zh"} onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-1.5 sm:shrink-0 sm:gap-2.5">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/30 sm:h-10 sm:w-10">
-              <IconSnow className="h-5 w-5 sm:h-6 sm:w-6" />
-            </span>
-            <span className="min-w-0 leading-snug">
-              <span className="block truncate text-sm font-extrabold tracking-normal whitespace-nowrap sm:text-base">
-                Pro Fresh Care
+      <>
+        {open && <div aria-hidden="true" className="h-16 sm:h-[4.5rem]" />}
+        <header
+          className={`${open ? "fixed inset-x-0 top-0 z-[60] bg-white" : "sticky top-0 z-50 bg-white/82 backdrop-blur-md"} border-b border-slate-900/[0.06] shadow-[0_1px_12px_-4px_rgba(15,23,42,0.06)]`}
+        >
+          <div className="wrap flex h-16 items-center justify-between gap-1.5 sm:h-[4.5rem] sm:gap-2">
+            <Link href={lang === "en" ? "/en" : "/zh"} onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-1.5 sm:shrink-0 sm:gap-2.5">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/30 sm:h-10 sm:w-10">
+                <IconSnow className="h-5 w-5 sm:h-6 sm:w-6" />
               </span>
-              <span className="hidden truncate text-xs font-medium whitespace-nowrap text-ink-soft min-[380px]:block">
-                {lang === "en" ? "Aircon service · Chiang Mai" : "清迈空调服务"}
+              <span className="min-w-0 leading-snug">
+                <span className="block truncate text-sm font-extrabold tracking-normal whitespace-nowrap sm:text-base">
+                  Pro Fresh Care
+                </span>
+                <span className="hidden truncate text-xs font-medium whitespace-nowrap text-ink-soft min-[380px]:block">
+                  {lang === "en" ? "Aircon service · Chiang Mai" : "清迈空调服务"}
+                </span>
               </span>
-            </span>
-          </Link>
+            </Link>
 
-          <nav className={`hidden items-center gap-0 ${t.inline}`} aria-label={lang === "en" ? "Main menu" : "主菜单"}>
-            {t.links.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                aria-current={isActive(n.href) ? "page" : undefined}
-                className={`rounded-lg px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                  isActive(n.href) ? "bg-brand-50 text-brand-700" : "text-ink-soft hover:bg-slate-50 hover:text-ink"
-                }`}
+            <nav className={`hidden items-center gap-0 ${t.inline}`} aria-label={lang === "en" ? "Main menu" : "主菜单"}>
+              {t.links.map((n) => (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  aria-current={isActive(n.href) ? "page" : undefined}
+                  className={`rounded-lg px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                    isActive(n.href) ? "bg-brand-50 text-brand-700" : "text-ink-soft hover:bg-slate-50 hover:text-ink"
+                  }`}
+                >
+                  {n.label}
+                </Link>
+              ))}
+            </nav>
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              <LangSwitch lang={lang} compact />
+              <a
+                href={intlLineUrl}
+                target="_blank"
+                rel="noopener"
+                className="btn-line hidden px-3 py-2 text-sm whitespace-nowrap sm:inline-flex"
+                data-cta="intl-header-line"
               >
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-1.5">
-            <LangSwitch lang={lang} compact />
-            <a
-              href={intlLineUrl}
-              target="_blank"
-              rel="noopener"
-              className="btn-line hidden px-3 py-2 text-sm whitespace-nowrap sm:inline-flex"
-              data-cta="intl-header-line"
-            >
-              <IconLine className="h-4 w-4 shrink-0" />
-              {t.lineLabel}
-            </a>
-            <a
-              href={`tel:${site.phoneTel}`}
-              title={site.phone}
-              aria-label={`${t.callLabel} ${site.phone}`}
-              className="btn-call hidden px-3 py-2 text-sm whitespace-nowrap sm:inline-flex"
-              data-cta="intl-header-call"
-            >
-              <IconPhone className="h-4 w-4 shrink-0" />
-              <span className="xl:hidden">{site.phone}</span>
-              <span className="hidden xl:inline">{t.callLabel}</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-ink ${t.inlineHideBtn}`}
-              aria-expanded={open}
-              aria-controls="intl-nav"
-              aria-label={open ? t.closeLabel : t.menuLabel}
-            >
-              {open ? <IconClose /> : <IconMenu />}
-            </button>
+                <IconLine className="h-4 w-4 shrink-0" />
+                {t.lineLabel}
+              </a>
+              <a
+                href={`tel:${site.phoneTel}`}
+                title={site.phone}
+                aria-label={`${t.callLabel} ${site.phone}`}
+                className="btn-call hidden px-3 py-2 text-sm whitespace-nowrap sm:inline-flex"
+                data-cta="intl-header-call"
+              >
+                <IconPhone className="h-4 w-4 shrink-0" />
+                <span className="xl:hidden">{site.phone}</span>
+                <span className="hidden xl:inline">{t.callLabel}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-ink ${t.inlineHideBtn}`}
+                aria-expanded={open}
+                aria-controls="intl-nav"
+                aria-label={open ? t.closeLabel : t.menuLabel}
+              >
+                {open ? <IconClose /> : <IconMenu />}
+              </button>
+            </div>
           </div>
-        </div>
+        </header>
 
         {open && (
-          <div id="intl-nav" className={`max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white ${t.inlineHideBtn}`}>
+          <div
+            id="intl-nav"
+            className={`fixed inset-x-0 top-16 bottom-0 z-[55] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white pb-10 sm:top-[4.5rem] ${t.inlineHideBtn}`}
+          >
             <nav className="wrap grid gap-1 py-4" aria-label={lang === "en" ? "Mobile menu" : "移动菜单"}>
               {t.links.map((n) => (
                 <Link
@@ -430,137 +446,142 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
             </nav>
           </div>
         )}
-      </header>
+      </>
     );
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-900/[0.06] bg-white/82 backdrop-blur-md shadow-[0_1px_12px_-4px_rgba(15,23,42,0.06)]">
-      {!open && <LangHint />}
-      <div className="wrap flex h-16 items-center justify-between gap-1.5 sm:h-[4.5rem] sm:gap-3">
-        {/*
-          ไม่ใส่ aria-label ที่ลิงก์นี้ (18 ส.ค. 2569)
+    <>
+      {open && <div aria-hidden="true" className="h-16 sm:h-[4.5rem]" />}
+      <header
+        className={`${open ? "fixed inset-x-0 top-0 z-[60] bg-white" : "sticky top-0 z-50 bg-white/82 backdrop-blur-md"} border-b border-slate-900/[0.06] shadow-[0_1px_12px_-4px_rgba(15,23,42,0.06)]`}
+      >
+        {!open && <LangHint />}
+        <div className="wrap flex h-16 items-center justify-between gap-1.5 sm:h-[4.5rem] sm:gap-3">
+          {/*
+            ไม่ใส่ aria-label ที่ลิงก์นี้ (18 ส.ค. 2569)
 
-          เดิมใส่ `${site.name} หน้าแรก` ซึ่งไม่ครอบข้อความที่มองเห็นจริง
-          ("โปรเฟรชแคร์" + "ช่างแอร์เชียงใหม่ ถึงบ้าน") ผิดเกณฑ์ WCAG 2.5.3
-          Label in Name — Lighthouse จับเป็น label-content-name-mismatch
-          ผลจริงคือคนที่สั่งงานด้วยเสียงพูดตามที่เห็นบนจอแล้วสั่งไม่ติด
+            เดิมใส่ `${site.name} หน้าแรก` ซึ่งไม่ครอบข้อความที่มองเห็นจริง
+            ("โปรเฟรชแคร์" + "ช่างแอร์เชียงใหม่ ถึงบ้าน") ผิดเกณฑ์ WCAG 2.5.3
+            Label in Name — Lighthouse จับเป็น label-content-name-mismatch
+            ผลจริงคือคนที่สั่งงานด้วยเสียงพูดตามที่เห็นบนจอแล้วสั่งไม่ติด
 
-          ปล่อยให้ชื่อที่เข้าถึงได้มาจากข้อความในลิงก์เองจึงตรงกันเสมอ
-          ถ้าจะใส่กลับ ต้องให้ค่ามีข้อความที่มองเห็นครบทุกคำ ไม่ใช่แค่ชื่อร้าน
-        */}
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          className="flex min-w-0 items-center gap-1.5 sm:shrink-0 sm:gap-2.5"
-        >
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/30 sm:h-10 sm:w-10">
-            <IconSnow className="h-5 w-5 sm:h-6 sm:w-6" />
-          </span>
-          <span className="min-w-0 leading-snug">
-            <span className="block truncate text-sm font-extrabold tracking-normal whitespace-nowrap sm:text-base">
-              โปรเฟรชแคร์
+            ปล่อยให้ชื่อที่เข้าถึงได้มาจากข้อความในลิงก์เองจึงตรงกันเสมอ
+            ถ้าจะใส่กลับ ต้องให้ค่ามีข้อความที่มองเห็นครบทุกคำ ไม่ใช่แค่ชื่อร้าน
+          */}
+          <Link
+            href="/"
+            onClick={() => setOpen(false)}
+            className="flex min-w-0 items-center gap-1.5 sm:shrink-0 sm:gap-2.5"
+          >
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/30 sm:h-10 sm:w-10">
+              <IconSnow className="h-5 w-5 sm:h-6 sm:w-6" />
             </span>
-            <span className="hidden truncate text-xs font-medium whitespace-nowrap text-ink-soft min-[360px]:block">
-              ช่างแอร์เชียงใหม่ ถึงบ้าน
+            <span className="min-w-0 leading-snug">
+              <span className="block truncate text-sm font-extrabold tracking-normal whitespace-nowrap sm:text-base">
+                โปรเฟรชแคร์
+              </span>
+              <span className="hidden truncate text-xs font-medium whitespace-nowrap text-ink-soft min-[360px]:block">
+                ช่างแอร์เชียงใหม่ ถึงบ้าน
+              </span>
             </span>
-          </span>
-        </Link>
+          </Link>
 
-        <nav ref={navRef} className="hidden items-center gap-0.5 lg:flex" aria-label="เมนูหลัก">
-          {navGroups.map((g) => {
-            const active = groupActive(g);
-            const isOpen = openGroup === g.id;
-            return (
-              <div
-                key={g.id}
-                className="relative"
-                onMouseEnter={() => setOpenGroup(g.id)}
-                onMouseLeave={() => setOpenGroup((cur) => (cur === g.id ? null : cur))}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenGroup(isOpen ? null : g.id)}
-                  aria-expanded={isOpen}
-                  aria-haspopup="true"
-                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors xl:px-3 ${
-                    active ? "bg-brand-50 text-brand-700" : "text-ink-soft hover:bg-slate-50 hover:text-ink"
-                  }`}
+          <nav ref={navRef} className="hidden items-center gap-0.5 lg:flex" aria-label="เมนูหลัก">
+            {navGroups.map((g) => {
+              const active = groupActive(g);
+              const isOpen = openGroup === g.id;
+              return (
+                <div
+                  key={g.id}
+                  className="relative"
+                  onMouseEnter={() => setOpenGroup(g.id)}
+                  onMouseLeave={() => setOpenGroup((cur) => (cur === g.id ? null : cur))}
                 >
-                  {g.label}
-                  <IconChevron className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-90" : ""}`} />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setOpenGroup(isOpen ? null : g.id)}
+                    aria-expanded={isOpen}
+                    aria-haspopup="true"
+                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors xl:px-3 ${
+                      active ? "bg-brand-50 text-brand-700" : "text-ink-soft hover:bg-slate-50 hover:text-ink"
+                    }`}
+                  >
+                    {g.label}
+                    <IconChevron className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-90" : ""}`} />
+                  </button>
 
-                {isOpen && (
-                  <div className="absolute top-full left-0 w-72 pt-2">
-                    <ul className="card overflow-hidden p-1.5 shadow-lift">
-                      {g.items.map((item) => (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            onClick={() => setOpenGroup(null)}
-                            aria-current={isActive(item.href) ? "page" : undefined}
-                            className={`block rounded-lg px-3 py-2.5 transition-colors ${
-                              isActive(item.href) ? "bg-brand-50 text-brand-700" : "hover:bg-slate-50"
-                            }`}
-                          >
-                            <span className="block text-[15px] font-semibold">{item.label}</span>
-                            {item.hint && (
-                              <span className="mt-0.5 block text-xs text-ink-soft">{item.hint}</span>
-                            )}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                  {isOpen && (
+                    <div className="absolute top-full left-0 w-72 pt-2">
+                      <ul className="card overflow-hidden p-1.5 shadow-lift">
+                        {g.items.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={() => setOpenGroup(null)}
+                              aria-current={isActive(item.href) ? "page" : undefined}
+                              className={`block rounded-lg px-3 py-2.5 transition-colors ${
+                                isActive(item.href) ? "bg-brand-50 text-brand-700" : "hover:bg-slate-50"
+                              }`}
+                            >
+                              <span className="block text-[15px] font-semibold">{item.label}</span>
+                              {item.hint && (
+                                <span className="mt-0.5 block text-xs text-ink-soft">{item.hint}</span>
+                              )}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
 
-          {navLinks.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              onClick={() => setOpenGroup(null)}
-              aria-current={isActive(n.href) ? "page" : undefined}
-              className={`rounded-lg px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors xl:px-3 ${
-                isActive(n.href) ? "bg-brand-50 text-brand-700" : "text-ink-soft hover:bg-slate-50 hover:text-ink"
-              }`}
+            {navLinks.map((n) => (
+              <Link
+                key={n.href}
+                href={n.href}
+                onClick={() => setOpenGroup(null)}
+                aria-current={isActive(n.href) ? "page" : undefined}
+                className={`rounded-lg px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors xl:px-3 ${
+                  isActive(n.href) ? "bg-brand-50 text-brand-700" : "text-ink-soft hover:bg-slate-50 hover:text-ink"
+                }`}
+              >
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <LangSwitch lang="th" />
+            <a
+              href={`tel:${site.phoneTel}`}
+              className="btn-call hidden px-3.5 py-2.5 text-[15px] whitespace-nowrap sm:inline-flex xl:px-4"
+              data-cta="header-call"
             >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
+              <IconPhone className="h-5 w-5 shrink-0" />
+              {site.phone}
+            </a>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <LangSwitch lang="th" />
-          <a
-            href={`tel:${site.phoneTel}`}
-            className="btn-call hidden px-3.5 py-2.5 text-[15px] whitespace-nowrap sm:inline-flex xl:px-4"
-            data-cta="header-call"
-          >
-            <IconPhone className="h-5 w-5 shrink-0" />
-            {site.phone}
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-ink lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "ปิดเมนู" : "เปิดเมนู"}
-          >
-            {open ? <IconClose /> : <IconMenu />}
-          </button>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-ink lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? "ปิดเมนู" : "เปิดเมนู"}
+            >
+              {open ? <IconClose /> : <IconMenu />}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       {open && (
         <div
           id="mobile-nav"
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 z-[55] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white pb-10 sm:top-[4.5rem] lg:hidden"
         >
           <nav className="wrap grid gap-1 py-4" aria-label="เมนูมือถือ">
             {mobileQuick.map((n) => (
@@ -611,6 +632,6 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
