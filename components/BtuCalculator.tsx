@@ -52,10 +52,13 @@ export function BtuCalculator({ lang = "th" }: { lang?: BLang } = {}) {
   const [on, setOn] = useState<Record<string, boolean>>({});
 
   const r = useMemo(() => {
-    const area = Math.max(0, Number(w) || 0) * Math.max(0, Number(l) || 0);
+    const safeW = Math.min(200, Math.max(0, Number(w) || 0));
+    const safeL = Math.min(200, Math.max(0, Number(l) || 0));
+    const safePeople = Math.min(50, Math.max(1, people));
+    const area = safeW * safeL;
     const base = area * (room === "bed" ? 750 : 850);
     const pct = EXTRAS.reduce((s, e) => s + (on[e.key] ? e.pct : 0), 0);
-    const total = base * (1 + pct) + Math.max(0, people - 2) * 600;
+    const total = base * (1 + pct) + Math.max(0, safePeople - 2) * 600;
     const size = SIZES.find((s) => s >= total * 0.97) ?? null;
     return { area, base, pct, total, size };
   }, [w, l, room, people, on]);
@@ -75,7 +78,15 @@ export function BtuCalculator({ lang = "th" }: { lang?: BLang } = {}) {
         </label>
         <label className="text-sm font-semibold text-ink-soft">
           {t.people}
-          <input className={`${input} mt-1.5`} inputMode="numeric" type="number" min={1} max={20} value={people} onChange={(e) => setPeople(Math.max(1, Number(e.target.value) || 1))} />
+          <input
+            className={`${input} mt-1.5`}
+            inputMode="numeric"
+            type="number"
+            min={1}
+            max={50}
+            value={people}
+            onChange={(e) => setPeople(Math.min(50, Math.max(1, Math.trunc(Number(e.target.value) || 1))))}
+          />
         </label>
       </div>
       <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label={t.roomAria}>

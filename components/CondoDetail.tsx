@@ -19,7 +19,6 @@ import { IconCheck, IconChevron, IconLine, IconPhone, IconPin } from "./Icons";
  * จนกว่าจะมีข้อมูลจริงจากระบบร้านหรือช่างยืนยัน
  */
 const NOW = 2026;
-const PRE: Record<CondoLang, string> = { th: "", en: "/en", "zh-CN": "/zh" };
 export { getCondo } from "./CondoPages";
 const firstInt = (f: string | null) => (f ? parseInt(f, 10) : undefined);
 const name = (lang: CondoLang, c: CondoEntry) => (lang === "th" ? c.th ?? c.en : c.en);

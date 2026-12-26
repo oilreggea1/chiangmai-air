@@ -30,15 +30,32 @@ export default function CondoSearch({ placeholder, empty }: { placeholder: strin
 
   return (
     <div className="mt-6">
-      <input
-        type="search"
-        value={q}
-        onChange={(e) => run(e.target.value)}
-        placeholder={placeholder}
-        aria-label={placeholder}
-        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
-      />
-      {none && <p className="mt-3 text-sm text-ink-soft">{empty}</p>}
+      <div className="relative">
+        <input
+          type="search"
+          maxLength={120}
+          value={q}
+          onChange={(e) => run(e.target.value)}
+          placeholder={placeholder}
+          aria-label={placeholder}
+          className="w-full rounded-xl border border-slate-300 bg-white py-3 pr-12 pl-4 text-base shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+        />
+        {q.length > 0 && (
+          <button
+            type="button"
+            onClick={() => run("")}
+            aria-label="Clear"
+            className="absolute top-1/2 right-1.5 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-lg font-bold text-ink-soft hover:bg-slate-100 hover:text-ink"
+          >
+            ×
+          </button>
+        )}
+      </div>
+      {none && (
+        <p role="status" aria-live="polite" className="mt-3 text-sm text-ink-soft">
+          {empty}
+        </p>
+      )}
     </div>
   );
 }

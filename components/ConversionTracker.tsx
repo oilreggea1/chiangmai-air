@@ -5,8 +5,9 @@ import { site } from "@/lib/site-client";
 
 function channelOf(href: string) {
   if (href.startsWith("tel:")) return "phone";
-  if (href.includes(site.lineId2)) return "line_washing_machine";
-  if (href.includes(site.lineId)) return "line_air";
+  // ลิงก์ oaMessage จากเครื่องคิดราคาและจองคิวเข้ารหัส @ เป็น %40 จึงต้องตรวจทั้งรูปแบบปกติและ encoded
+  if (href.includes(site.lineId2) || href.includes(encodeURIComponent(site.lineId2))) return "line_washing_machine";
+  if (href.includes(site.lineId) || href.includes(encodeURIComponent(site.lineId))) return "line_air";
   // ลิงก์ไปหน้าราคา นับแยกเป็นความสนใจ ยังไม่ใช่การติดต่อ (ดู CONTACT_CHANNELS ใน lib/leads.ts)
   // เทียบจาก pathname เพราะ a.href ที่อ่านจาก DOM เป็น URL เต็มเสมอ
   // และเพื่อไม่ให้ลิงก์ภายนอกที่บังเอิญมีคำว่า price ในเส้นทางหลุดเข้ามา

@@ -116,7 +116,7 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
       lines.push(`- ${r.labelTh ?? r.label} ${q} ${r.unitTh ?? th.unit} ≈ ${r.from ? th.from : ""}${thMoney}`);
     }
     return { lo, hi, from, units, lines, items };
-  }, [qty, rows, t]);
+  }, [qty, rows]);
 
   const washerOnly = summary.units > 0 && rows.every((r) => r.group === "washer" || !(qty[r.key] ?? 0));
   const total = money(summary.lo, summary.hi);
@@ -169,7 +169,7 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
       </div>
       )}
 
-      <ul className="mt-2 divide-y divide-slate-100">
+      <ul className="mt-2 divide-y divide-slate-100" role="tabpanel" aria-label={t.tabs[tab]}>
         {rows.filter((r) => r.group === tab).map((r) => {
           const q = qty[r.key] ?? 0;
           const price = r.bulkMin && r.bulkUnit
@@ -197,7 +197,15 @@ export function PriceCalculator({ rows, lineAir, lineWasher, lang = "th" }: { ro
                 </p>
               </div>
               <div className="flex shrink-0 items-center" role="group" aria-label={t.qtyAria(r.label)}>
-                <button type="button" onClick={() => step(r.key, -1)} className="h-11 w-11 rounded-xl border border-slate-200 text-lg font-bold text-ink hover:bg-slate-50" aria-label={t.minus}>−</button>
+                <button
+                  type="button"
+                  onClick={() => step(r.key, -1)}
+                  disabled={q === 0}
+                  className="h-11 w-11 rounded-xl border border-slate-200 text-lg font-bold text-ink hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  aria-label={t.minus}
+                >
+                  −
+                </button>
                 <span className="w-7 text-center text-base font-bold tabular-nums" aria-live="polite">{q}</span>
                 <button type="button" onClick={() => step(r.key, 1)} className="h-11 w-11 rounded-xl border border-slate-200 text-lg font-bold text-ink hover:bg-slate-50" aria-label={t.plus}>+</button>
               </div>

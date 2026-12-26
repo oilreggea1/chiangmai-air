@@ -293,6 +293,7 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
   const [open, setOpen] = useState(false);
   /** id ของดรอปดาวน์ที่เปิดอยู่ เปิดได้ทีละอันเพื่อไม่ให้เมนูซ้อนทับกัน */
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const hoverOpenedRef = useRef<{ id: string; at: number } | null>(null);
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
 
@@ -495,12 +496,27 @@ export default function Header({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
                 <div
                   key={g.id}
                   className="relative"
-                  onMouseEnter={() => setOpenGroup(g.id)}
-                  onMouseLeave={() => setOpenGroup((cur) => (cur === g.id ? null : cur))}
+                  onMouseEnter={() => {
+                    if (openGroup !== g.id) {
+                      hoverOpenedRef.current = { id: g.id, at: Date.now() };
+                      setOpenGroup(g.id);
+                    }
+                  }}
+                  onMouseLeave={() => {
+                    hoverOpenedRef.current = null;
+                    setOpenGroup((cur) => (cur === g.id ? null : cur));
+                  }}
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenGroup(isOpen ? null : g.id)}
+                    onClick={() => {
+                      // ถ้าเพิ่งเปิดด้วย hover ก่อนคลิก (< 400ms) ให้เปิดค้างไว้ ไม่ปิดหนีตอนคลิกครั้งแรก
+                      const freshHover =
+                        hoverOpenedRef.current?.id === g.id && Date.now() - hoverOpenedRef.current.at < 400;
+                      hoverOpenedRef.current = null;
+                      if (isOpen && freshHover) return;
+                      setOpenGroup(isOpen ? null : g.id);
+                    }}
                     aria-expanded={isOpen}
                     aria-haspopup="true"
                     className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors xl:px-3 ${

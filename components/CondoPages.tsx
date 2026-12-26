@@ -301,7 +301,7 @@ export function CondoDirectoryView({ lang }: { lang: CondoLang }) {
                         {lang !== "th" && c.th && <span className="ml-2 text-sm font-normal text-ink-soft" lang="th">{c.th}</span>}
                       </p>
                       <p className="mt-0.5 text-sm leading-6 text-ink-soft">
-                        {(() => { const k = factsOf(c); return [lang === "th" ? c.r : null].filter(Boolean).join(" · "); })()}
+                        {lang === "th" ? (c.r ?? "") : ""}
                       </p>
                     </li>
                   ))}

@@ -7,7 +7,7 @@ import { share } from "@/lib/seo";
 import { IconChevron } from "@/components/Icons";
 import { CtaBand, Breadcrumbs } from "@/components/Blocks";
 import { PhotoGrid } from "./PhotoGrid";
-import { PER_PAGE, pageCount, pageSlice } from "./paging";
+import { pageCount, pageSlice } from "./paging";
 
 /**
  * หน้าผลงานรายหมวด — แยกออกมาจากหน้ารวม เพราะรูปทั้งหมดมีกว่าพันภาพ

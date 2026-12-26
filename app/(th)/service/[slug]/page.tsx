@@ -191,7 +191,7 @@ export default async function ServicePage({ params }: Props) {
   // ภาพหลักกำหนดไว้ต่อบริการ ไม่สุ่มจาก gallery เพราะเคยได้ภาพที่ไม่ตรงหัวข้อ
   const hero = photos?.[0] ??
     heroPhotos.service[s.slug] ?? {
-      src: "/work/pf-lang-premium-01.jpg",
+      src: "/work/lang-air-thammada-005.jpg",
       alt: `${s.name}เชียงใหม่ ผลงานจริงของช่างโปรเฟรชแคร์`,
     };
   const Icon = serviceIcons[s.icon as keyof typeof serviceIcons];
