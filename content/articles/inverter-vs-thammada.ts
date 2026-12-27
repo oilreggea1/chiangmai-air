@@ -19,7 +19,7 @@ export const article: Article = {
   ],
   relatedCases: ["lg-dual-inverter-wash-2569-06", "toshiba-inverter-wash-2569-05", "saraphi-daikin-install-2569-05", "midea-chione-install-2569-06"],
   relatedService: "tid-tang-air",
-  related: ["khamnuan-btu", "kha-tid-tang-air-ruam-arai", "nam-ya-r32-r410a-r22"],
+  related: ["sue-air-mai-phrom-tid-tang-chiangmai", "sue-air-online-check-arai", "khamnuan-btu", "kha-tid-tang-air-ruam-arai"],
   blocks: [
     {
       type: "p",

@@ -39,7 +39,7 @@ export const article: Article = {
   relatedPrice: { href: "/price/air-install", label: "ดูราคาแอร์ใหม่พร้อมติดตั้ง" },
   relatedCases: ["saraphi-daikin-install-2569-05", "midea-chione-install-2569-06"],
   relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
-  related: ["khamnuan-btu", "inverter-vs-thammada", "yai-air-tong-ru-arai"],
+  related: ["sue-air-mai-phrom-tid-tang-chiangmai", "sue-air-online-check-arai", "khamnuan-btu", "inverter-vs-thammada"],
   blocks: [
     {
       type: "p",

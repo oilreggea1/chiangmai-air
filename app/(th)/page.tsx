@@ -22,6 +22,7 @@ import { articles } from "@/content/articles";
 import { workCases } from "@/lib/work-cases";
 import { marketPrices } from "@/lib/market-prices";
 import { faqSchema, jsonLd } from "@/lib/schema";
+import { share } from "@/lib/seo";
 import { thaiDate } from "@/lib/lastmod";
 import {
   serviceIcons,
@@ -82,11 +83,14 @@ const serviceTags: Record<string, string> = {
   "lang-washing-machine": "ถอดถังล้าง 100%",
 };
 
+const homeTitle = `ช่างแอร์เชียงใหม่ ล้างแอร์ ${p.wash.std}.- ประกัน 30 วัน ถึงบ้านด่วน`;
+const homeDescription = `ล้างแอร์ ${p.wash.std}.- (3 เครื่อง เครื่องละ ${p.wash.stdBulk}.-) ซ่อม ติดตั้ง ประกัน 30 วัน ครบ ${districtCoverage.length} อำเภอเชียงใหม่ ไม่มีค่าเดินทาง ทัก LINE ${site.lineId} นัดช่างวันนี้`;
+
 export const metadata: Metadata = {
   // 19 ธ.ค. 2569 (3-AI SEO Council, GSC 10,192 imp / CTR 2.0%): หน้าแรกถือคีย์ "ช่างแอร์เชียงใหม่" คำเดียว
   // ไม่ขึ้นต้นด้วย "ล้างแอร์เริ่ม…" แล้ว เพื่อไม่แย่งคีย์ "ล้างแอร์เชียงใหม่" กับ /service/lang-air (de-cannibalization)
-  title: { absolute: `ช่างแอร์เชียงใหม่ ล้างแอร์ ${p.wash.std}.- ประกัน 30 วัน ถึงบ้านด่วน` },
-  description: `ล้างแอร์ ${p.wash.std}.- (3 เครื่อง เครื่องละ ${p.wash.stdBulk}.-) ซ่อม ติดตั้ง ประกัน 30 วัน ครบ ${districtCoverage.length} อำเภอเชียงใหม่ ไม่มีค่าเดินทาง ทัก LINE ${site.lineId} นัดช่างวันนี้`,
+  title: { absolute: homeTitle },
+  description: homeDescription,
   // ต้องใส่ languages ซ้ำตรงนี้ด้วย เพราะ Next merge alternates แบบตื้น
   // ถ้าใส่แค่ canonical จะไปทับ languages ที่ตั้งไว้ใน layout จนหน้าแรกไม่มี hreflang เลย
   alternates: {
@@ -98,6 +102,7 @@ export const metadata: Metadata = {
       "x-default": "/",
     },
   },
+  ...share({ title: homeTitle, description: homeDescription, path: "/", type: "website" }),
 };
 
 /**

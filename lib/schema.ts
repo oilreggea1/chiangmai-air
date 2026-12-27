@@ -8,22 +8,66 @@ function priceNumber(value: string) {
   return Number.parseInt(value.replaceAll(",", ""), 10);
 }
 
+export type SchemaLang = "th" | "en" | "zh-CN";
+
+const DISTRICT_EN: Record<string, string> = {
+  "อ.เมืองเชียงใหม่": "Mueang Chiang Mai District, Chiang Mai",
+  "อ.สันทราย": "San Sai District, Chiang Mai",
+  "อ.สันกำแพง": "San Kamphaeng District, Chiang Mai",
+  "อ.สารภี": "Saraphi District, Chiang Mai",
+  "อ.ดอยสะเก็ด": "Doi Saket District, Chiang Mai",
+  "อ.หางดง": "Hang Dong District, Chiang Mai",
+  "อ.แม่ออน": "Mae On District, Chiang Mai",
+};
+
+const DISTRICT_ZH: Record<string, string> = {
+  "อ.เมืองเชียงใหม่": "清迈府直辖县 (Mueang Chiang Mai)",
+  "อ.สันทราย": "清迈府山赛县 (San Sai)",
+  "อ.สันกำแพง": "清迈府山甘烹县 (San Kamphaeng)",
+  "อ.สารภี": "清迈府沙拉披县 (Saraphi)",
+  "อ.ดอยสะเก็ด": "清迈府堆沙革县 (Doi Saket)",
+  "อ.หางดง": "清迈府杭东县 (Hang Dong)",
+  "อ.แม่ออน": "清迈府湄安县 (Mae On)",
+};
+
+function districtAreaServed(lang: SchemaLang) {
+  return coverage.map((c) => ({
+    "@type": "AdministrativeArea",
+    name:
+      lang === "en"
+        ? DISTRICT_EN[c.amphoe] ?? `${c.amphoe}, Chiang Mai`
+        : lang === "zh-CN"
+          ? DISTRICT_ZH[c.amphoe] ?? `${c.amphoe}，清迈`
+          : `${c.amphoe} จ.เชียงใหม่`,
+  }));
+}
+
 /** ตัวตนผู้ให้ความรู้และผู้รับผิดชอบงาน ช่วยเชื่อมประสบการณ์จริงกับบทความและธุรกิจ */
-export function personSchema() {
+export function personSchema(lang: SchemaLang = "th") {
+  const isEn = lang === "en";
+  const isZh = lang === "zh-CN";
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": PERSON_ID,
-    name: site.leadTech,
-    alternateName: "ช่างอาร์ม โปรเฟรชแคร์",
-    jobTitle: "ช่างเครื่องปรับอากาศ",
-    description: `ช่าง${site.experience}ด้านงานล้าง ซ่อม ติดตั้ง และย้ายแอร์ ผู้รับผิดชอบงานของ${site.name}`,
-    url: `${site.url}/about`,
+    name: isEn ? "Arm (Lead Technician)" : isZh ? "Arm（主技师）" : site.leadTech,
+    alternateName: isEn || isZh ? "Pro Fresh Care Chiang Mai" : "ช่างอาร์ม โปรเฟรชแคร์",
+    jobTitle: isEn ? "Air Conditioner & Washing Machine Technician" : isZh ? "空调与洗衣机技师" : "ช่างเครื่องปรับอากาศ",
+    description: isEn
+      ? `Experienced aircon and washing machine technician at Pro Fresh Care (${site.legalNameEn}) serving Chiang Mai.`
+      : isZh
+        ? `清迈 Pro Fresh Care（${site.legalNameEn}）资深空调与洗衣机技师，亲自上门服务。`
+        : `ช่าง${site.experience}ด้านงานล้าง ซ่อม ติดตั้ง และย้ายแอร์ ผู้รับผิดชอบงานของ${site.name}`,
+    url: isEn ? `${site.url}/en/about` : isZh ? `${site.url}/zh/about` : `${site.url}/about`,
     // ดึงจาก heroPhotos.about ที่เดียว เพราะ Person schema ชี้ url ไปหน้า /about
     // ถ้าภาพใน schema กับภาพที่คนเห็นบนหน้าเป็นคนละใบ Google ถือว่าข้อมูลไม่ตรงกัน
     image: `${site.url}${heroPhotos.about.src}`,
     worksFor: { "@id": ID },
-    knowsAbout: services.map((service) => service.name),
+    knowsAbout: isEn
+      ? ["Aircon cleaning", "AC repair", "AC installation", "AC relocation", "Washing machine drum cleaning"]
+      : isZh
+        ? ["空调清洗", "空调维修", "空调安装", "空调移机", "洗衣机拆桶清洗"]
+        : services.map((service) => service.name),
   };
 }
 
@@ -78,21 +122,30 @@ function offerPrice(s: (typeof services)[number]) {
 
 
 /** LocalBusiness หลัก — ต้องตรงกับ Google Business Profile เป๊ะ ๆ (NAP consistency) */
-export function localBusinessSchema() {
+export function localBusinessSchema(lang: SchemaLang = "th") {
+  const isEn = lang === "en";
+  const isZh = lang === "zh-CN";
   return {
     "@context": "https://schema.org",
     "@type": ["HVACBusiness", "LocalBusiness"],
     "@id": ID,
-    name: site.name,
-    legalName: site.legalName,
-    alternateName: [site.legalNameEn, "โปรเฟรชแคร์ ช่างแอร์เชียงใหม่", "ช่างแอร์เชียงใหม่"],
+    name: isEn || isZh ? "Pro Fresh Care" : site.name,
+    legalName: isEn || isZh ? site.legalNameEn : site.legalName,
+    alternateName: isEn
+      ? [site.legalNameEn, "Pro Fresh Care Chiang Mai Aircon Service"]
+      : isZh
+        ? [site.legalNameEn, "清迈 Pro Fresh Care 空调清洗维修"]
+        : [site.legalNameEn, "โปรเฟรชแคร์ ช่างแอร์เชียงใหม่", "ช่างแอร์เชียงใหม่"],
     // เลขทะเบียนนิติบุคคล 13 หลัก
     taxID: site.taxId,
     // จดทะเบียนภาษีมูลค่าเพิ่มแล้ว 24 ก.ย. 2569 เลขเดียวกับเลขประจำตัวผู้เสียภาษี
     ...(site.taxInvoice ? { vatID: site.taxId } : {}),
-    description:
-      "ช่างแอร์เชียงใหม่ รับล้างแอร์ ซ่อมแอร์ ติดตั้งแอร์ ย้ายแอร์ และล้างเครื่องซักผ้าถึงบ้าน ครอบคลุมอำเภอเมืองเชียงใหม่และสันทรายทุกตำบล หางดงฝั่งเหนือ สันกำแพง แม่ออน สารภี และดอยสะเก็ด แจ้งราคาก่อนเริ่มงาน รับประกันผลงาน ออกใบกำกับภาษีในนามบริษัทได้",
-    url: site.url,
+    description: isEn
+      ? "Home aircon cleaning, AC repair, installation, relocation, and full washing machine drum cleaning across 7 districts of Chiang Mai with published prices, no travel fee, and 30-day warranty."
+      : isZh
+        ? "清迈 7 县上门空调清洗、维修、安装、移机及洗衣机全拆桶清洗服务，明码标价、无路费、保修 30 天，可开具公司增值税发票。"
+        : "ช่างแอร์เชียงใหม่ รับล้างแอร์ ซ่อมแอร์ ติดตั้งแอร์ ย้ายแอร์ และล้างเครื่องซักผ้าถึงบ้าน ครอบคลุมอำเภอเมืองเชียงใหม่และสันทรายทุกตำบล หางดงฝั่งเหนือ สันกำแพง แม่ออน สารภี และดอยสะเก็ด แจ้งราคาก่อนเริ่มงาน รับประกันผลงาน ออกใบกำกับภาษีในนามบริษัทได้",
+    url: isEn ? `${site.url}/en` : isZh ? `${site.url}/zh` : site.url,
     // เบอร์หลักไว้ใน telephone ให้ตรงกับ Google Business Profile เบอร์สำรองแยกไว้ใน contactPoint
     telephone: site.phoneRaw,
     contactPoint: [
@@ -111,7 +164,11 @@ export function localBusinessSchema() {
         availableLanguage: ["th", "en", "zh"],
       },
     ],
-    knowsAbout: services.map((s) => s.name),
+    knowsAbout: isEn
+      ? ["Aircon cleaning", "AC repair", "AC installation", "AC relocation", "Washing machine drum cleaning"]
+      : isZh
+        ? ["空调清洗", "空调维修", "空调安装", "空调移机", "洗衣机拆桶清洗"]
+        : services.map((s) => s.name),
     priceRange: site.priceRange,
     // Google อยากได้รูปหน้างานจริง ไม่ใช่กราฟิก OG
     image: [
@@ -122,9 +179,9 @@ export function localBusinessSchema() {
     logo: `${site.url}/icon`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${site.address.street} ${site.address.subDistrict}`,
-      addressLocality: site.address.district,
-      addressRegion: site.address.province,
+      streetAddress: isEn || isZh ? "168/14 Moo 12, San Kamphaeng" : `${site.address.street} ${site.address.subDistrict}`,
+      addressLocality: isEn || isZh ? "San Kamphaeng" : site.address.district,
+      addressRegion: isEn || isZh ? "Chiang Mai" : site.address.province,
       postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     },
@@ -150,20 +207,21 @@ export function localBusinessSchema() {
     // ถ้าปล่อยสตริงว่างเข้าไป Rich Results Test จะฟ้องว่า URL ไม่ถูกต้องทั้งก้อน
     sameAs: [site.facebook, site.facebook2, site.lineUrl, site.lineUrl2, site.googleBusinessUrl].filter(Boolean),
     employee: { "@id": PERSON_ID },
-    areaServed: areas.map((a) => ({
-      "@type": "City",
-      name: `${a.full} จ.เชียงใหม่`,
-    })),
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "บริการช่างแอร์เชียงใหม่",
-      itemListElement: services.map((s) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.name, description: s.short },
-        priceSpecification: offerPrice(s),
-        url: `${site.url}/service/${s.slug}`,
-      })),
-    },
+    areaServed: districtAreaServed(lang),
+    ...(lang === "th"
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "บริการช่างแอร์เชียงใหม่",
+            itemListElement: services.map((s) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: s.name, description: s.short },
+              priceSpecification: offerPrice(s),
+              url: `${site.url}/service/${s.slug}`,
+            })),
+          },
+        }
+      : {}),
   };
 }
 
@@ -179,10 +237,7 @@ export function serviceSchema(slug: string) {
     description: s.description,
     url: `${site.url}/service/${s.slug}`,
     provider: { "@id": ID },
-    areaServed: areas.map((a) => ({
-      "@type": "City",
-      name: `${a.full} จ.เชียงใหม่`,
-    })),
+    areaServed: districtAreaServed("th"),
     offers: {
       "@type": "Offer",
       priceSpecification: offerPrice(s),
@@ -546,14 +601,15 @@ export function breadcrumbSchema(trail: { name: string; path: string }[]) {
   };
 }
 
-export function websiteSchema() {
+export function websiteSchema(lang: SchemaLang = "th") {
+  const inLanguage = lang === "en" ? "en" : lang === "zh-CN" ? "zh-CN" : "th-TH";
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${site.url}/#website`,
-    url: site.url,
-    name: site.name,
-    inLanguage: "th-TH",
+    url: lang === "en" ? `${site.url}/en` : lang === "zh-CN" ? `${site.url}/zh` : site.url,
+    name: lang === "th" ? site.name : "Pro Fresh Care",
+    inLanguage,
     publisher: { "@id": ID },
   };
 }

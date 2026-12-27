@@ -19,7 +19,7 @@ export const article: Article = {
   ],
   relatedCases: ["toshiba-inverter-wash-2569-05", "haier-outdoor-coil-wash-2569-05", "wall-air-filter-heavy-dust", "mueang-four-units-wash-2569-06"],
   relatedService: "lang-air",
-  related: ["pm25-lang-air-chiangmai", "lang-air-thammada-vs-premium", "chek-chang-lang-air"],
+  related: ["lang-air-eng-dai-mai", "pm25-lang-air-chiangmai", "lang-air-thammada-vs-premium", "chek-chang-lang-air"],
   blocks: [
     {
       type: "p",

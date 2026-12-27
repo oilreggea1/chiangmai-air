@@ -21,7 +21,7 @@ export const article: Article = {
   relatedPrice: { href: "/price/repair", label: "ดูตารางราคาซ่อมแอร์" },
   relatedCases: ["mueang-sharp-gauge-check-wash-2569-05", "mueang-samsung-wash-2569-05"],
   relatedDistricts: ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraphi", "doi-saket", "hang-dong", "mae-on"],
-  related: ["air-tat-boi", "pm25-lang-air-chiangmai", "nam-ya-r32-r410a-r22"],
+  related: ["air-pen-nam-khaeng", "air-tat-boi", "pm25-lang-air-chiangmai", "nam-ya-r32-r410a-r22"],
   blocks: [
     {
       type: "p",

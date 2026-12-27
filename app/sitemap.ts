@@ -136,7 +136,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastmodOf(SRC.site, SRC.servicePage),
       changeFrequency: "monthly" as const,
       priority: 0.9,
-      images: heroPhotos.service[s.slug] ? [`${site.url}${heroPhotos.service[s.slug].src}`] : undefined,
+      images: [
+        `${site.url}/ad-covers/service-${s.slug}.webp`,
+        ...(heroPhotos.service[s.slug] ? [`${site.url}${heroPhotos.service[s.slug].src}`] : []),
+      ],
     })),
     ...repairGuides.map((guide) => ({
       url: `${site.url}/repair/${guide.slug}`,
@@ -161,7 +164,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ทำเนียบคอนโดและหน้าแบรนด์ 3 ภาษา (29 ก.ย. 2569)
     ...["/condo", "/en/condo/directory", "/zh/condo/directory", ...condoBrands.flatMap((b) => [`/condo/${b.slug}`, `/en/condo/${b.slug}`, `/zh/condo/${b.slug}`]), ...condoDirectory.filter((c) => condoIndexable(c)).map((c) => `/condo/${c.s}`)].map((path) => ({
       url: `${site.url}${path}`,
-      lastModified: new Date("2026-09-29"),
+      lastModified: lastmodOf("lib/condo-directory.ts", "components/CondoDetail.tsx"),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
@@ -212,7 +215,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date([a.updated, lastmodOf(`content/articles/${a.slug}.ts`).toISOString().slice(0, 10)].sort().at(-1)!),
       changeFrequency: "yearly" as const,
       priority: 0.6,
-      images: a.image ? [`${site.url}${a.image.src}`] : undefined,
+      images: [
+        `${site.url}/blog-covers/${a.slug}.webp`,
+        ...(a.image ? [`${site.url}${a.image.src}`] : []),
+      ],
     })),
   ];
 }

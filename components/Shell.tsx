@@ -67,9 +67,9 @@ export function Shell({ lang, children }: { lang: "th" | "en" | "zh-CN"; childre
   return (
     <html lang={lang} className={ibmPlexSansThai.variable}>
       <body className="font-sans antialiased">
-        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(localBusinessSchema())} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personSchema())} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(websiteSchema())} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(localBusinessSchema(lang))} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personSchema(lang))} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(websiteSchema(lang))} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white"

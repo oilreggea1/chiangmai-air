@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site, p, btu, coverage, coverageTotal } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
-import { share } from "@/lib/seo";
+import { clipDesc, share } from "@/lib/seo";
 import { Breadcrumbs, CtaBand } from "./Blocks";
 import { IconCheck, IconChevron, IconLine, IconPhone } from "./Icons";
 
@@ -201,12 +201,13 @@ const T = {
 
 export function serviceTermsMetadata(lang: TermsLang): Metadata {
   const t = T[lang];
+  const desc = clipDesc(t.desc);
   const locale = lang === "th" ? undefined : lang === "en" ? "en_US" : "zh_CN";
   return {
     title: { absolute: t.title },
-    description: t.desc,
+    description: desc,
     alternates: { canonical: PATH[lang], languages },
-    ...share({ title: t.title, description: t.desc, path: PATH[lang], ...(locale ? { locale } : {}) }),
+    ...share({ title: t.title, description: desc, path: PATH[lang], ...(locale ? { locale } : {}) }),
   };
 }
 
