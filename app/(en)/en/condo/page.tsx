@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { condoBrands } from "@/lib/condo-brands";
 import Image from "next/image";
-import { site, heroPhotos, p, btu } from "@/lib/site";
+import { site, p, btu } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
 import { share } from "@/lib/seo";
 import { IconPhone, IconLine, IconCheck, IconChevron, IconSnow, IconShield, IconClock } from "@/components/Icons";
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     canonical: "/en/condo",
     languages: { "th-TH": "/customer/condo", "en-US": "/en/condo", "zh-CN": "/zh/condo", "x-default": "/customer/condo" },
   },
-  ...share({ title, description, path: `/en/condo`, locale: "en_US", image: heroPhotos.en }),
+  ...share({ title, description, path: `/en/condo`, locale: "en_US", image: { src: "/ad-covers-en/condo.webp", alt: title } }),
 };
 
 const trail = [
@@ -130,13 +130,13 @@ export default function EnCondoPage() {
           </div>
           <div className="overflow-hidden rounded-3xl shadow-lift ring-1 ring-slate-200">
             <Image
-              src={heroPhotos.en.src}
-              alt={heroPhotos.en.alt}
-              width={900}
-              height={1200}
+              src="/ad-covers-en/condo.webp"
+              alt="Condo aircon cleaning in Chiang Mai — no balcony needed, juristic friendly"
+              width={1200}
+              height={630}
               priority
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="h-[22rem] w-full object-cover sm:h-[27rem]"
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              className="aspect-[1200/630] w-full bg-slate-900 object-cover"
             />
           </div>
         </section>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { site, heroPhotos, p, btu, coverage } from "@/lib/site";
+import { site, p, btu, coverage } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { areaText } from "@/content/areas-intl";
@@ -33,11 +33,11 @@ export const metadata: Metadata = {
     canonical: "/en/installation",
     languages: { "th-TH": "/service/tid-tang-air", "en-US": "/en/installation", "zh-CN": "/zh/installation", "x-default": "/service/tid-tang-air" },
   },
-  ...share({ title, description, path: `/en/installation`, locale: "en_US", image: heroPhotos.enInstall }),
+  ...share({ title, description, path: `/en/installation`, locale: "en_US", image: { src: "/ad-covers-en/installation.webp", alt: title } }),
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "Home", path: "/" },
   { name: "English", path: "/en" },
   { name: "Installation", path: "/en/installation" },
 ];
@@ -135,13 +135,13 @@ export default function EnInstallationPage() {
           </div>
           <div className="overflow-hidden rounded-3xl shadow-lift ring-1 ring-slate-200">
             <Image
-              src={heroPhotos.enInstall.src}
-              alt={heroPhotos.enInstall.alt}
-              width={900}
-              height={1200}
+              src="/ad-covers-en/installation.webp"
+              alt="Aircon installation in Chiang Mai with full vacuum pull"
+              width={1200}
+              height={630}
               priority
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="h-[22rem] w-full object-cover sm:h-[27rem]"
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              className="aspect-[1200/630] w-full bg-slate-900 object-cover"
             />
           </div>
         </section>

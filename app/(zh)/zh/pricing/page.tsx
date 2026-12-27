@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { site, pricing, p, btu } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     canonical: "/zh/pricing",
     languages: { "th-TH": "/price", "en-US": "/en/pricing", "zh-CN": "/zh/pricing", "x-default": "/price" },
   },
-  ...share({ title, description, path: `/zh/pricing`, locale: "zh_CN" }),
+  ...share({ title, description, path: `/zh/pricing`, locale: "zh_CN", image: { src: "/ad-covers-zh/pricing.webp", alt: title } }),
 };
 
 const trail = [
@@ -79,6 +80,17 @@ export default function ZhPricingPage() {
               <IconPhone className="h-5 w-5" />
               {site.phone}
             </a>
+          </div>
+          <div className="mt-8 overflow-hidden rounded-3xl shadow-lift ring-1 ring-slate-200">
+            <Image
+              src="/ad-covers-zh/pricing.webp"
+              alt="2027 清迈空调与洗衣机清洗公开价目表"
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 768px) 100vw, 720px"
+              className="aspect-[1200/630] w-full bg-slate-900 object-cover"
+            />
           </div>
         </section>
       </div>

@@ -59,6 +59,7 @@ const trail = [
 const servicesEn = [
   {
     icon: IconSnow,
+    cover: "/ad-covers-en/cleaning.webp",
     tag: "Most Popular",
     name: "Aircon cleaning",
     price: `${p.wash.std} THB · ${p.wash.stdBulk} for 3+`,
@@ -68,6 +69,7 @@ const servicesEn = [
   },
   {
     icon: IconWrench,
+    cover: "/ad-covers-en/repair.webp",
     tag: "Within 24h",
     name: "AC repair",
     price: `${p.repair.diagnostic} THB diagnostic`,
@@ -77,6 +79,7 @@ const servicesEn = [
   },
   {
     icon: IconInstall,
+    cover: "/ad-covers-en/installation.webp",
     tag: "Up to 1-Yr Warranty",
     name: "New installation",
     price: `from ${p.install.small} THB`,
@@ -86,6 +89,7 @@ const servicesEn = [
   },
   {
     icon: IconMove,
+    cover: "/ad-covers-en/relocation.webp",
     tag: "Gas Recovered",
     name: "Relocation",
     price: `${p.install.relocate} THB`,
@@ -95,6 +99,7 @@ const servicesEn = [
   },
   {
     icon: IconSnow,
+    cover: "/ad-covers-en/commercial.webp",
     tag: "Cafés & Offices",
     name: "Suspended and ceiling units",
     price: `from ${p.wash.suspended} THB`,
@@ -104,6 +109,7 @@ const servicesEn = [
   },
   {
     icon: IconInstall,
+    cover: "/ad-covers-en/buy-ac.webp",
     tag: "Supply + Fit",
     name: "Buying a unit and trade-ins",
     price: `from ${airPackageFrom} THB fitted`,
@@ -113,6 +119,7 @@ const servicesEn = [
   },
   {
     icon: IconWasher,
+    cover: "/ad-covers-en/washing-machine.webp",
     tag: "Full Drum Out",
     name: "Washing machine drum clean",
     price: `from ${p.washer.topLoad} THB`,
@@ -370,25 +377,38 @@ export default function EnglishPage() {
 
           <div className="grid-auto-cards mt-10">
             {servicesEn.map((s) => (
-              <div key={s.name} className="card flex h-full flex-col p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-200/70">
-                    <s.icon className="h-6 w-6" />
-                  </span>
-                  <span className="rounded-full border border-sky-200/80 bg-sky-50 px-3 py-1 text-xs font-bold text-brand-700">
-                    {s.tag}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-lg font-bold text-ink">{s.name}</h3>
-                <p className="mt-1 text-sm font-extrabold text-brand-700">{s.price}</p>
-                <p className="mt-3 flex-1 text-[15px] leading-7 text-ink-soft">{s.desc}</p>
-                <Link
-                  href={s.href}
-                  className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-brand-700 hover:underline"
-                >
-                  {s.linkLabel}
-                  <IconChevron className="h-4 w-4" />
+              <div key={s.name} className="card group flex h-full flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift">
+                <Link href={s.href} className="block overflow-hidden bg-slate-900">
+                  <Image
+                    src={s.cover}
+                    alt={`${s.name} in Chiang Mai — ${s.price}`}
+                    width={1200}
+                    height={630}
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
                 </Link>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-200/70">
+                      <s.icon className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full border border-sky-200/80 bg-sky-50 px-3 py-1 text-xs font-bold text-brand-700">
+                      {s.tag}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-lg font-bold text-ink">{s.name}</h3>
+                  <p className="mt-1 text-sm font-extrabold text-brand-700">{s.price}</p>
+                  <p className="mt-3 flex-1 text-[15px] leading-7 text-ink-soft">{s.desc}</p>
+                  <Link
+                    href={s.href}
+                    className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-brand-700 hover:underline"
+                  >
+                    {s.linkLabel}
+                    <IconChevron className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             ))}
           </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { site, heroPhotos, p, btu, coverage } from "@/lib/site";
+import { site, p, btu, coverage } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { areaText } from "@/content/areas-intl";
@@ -28,11 +28,11 @@ export const metadata: Metadata = {
     canonical: "/zh/installation",
     languages: { "th-TH": "/service/tid-tang-air", "en-US": "/en/installation", "zh-CN": "/zh/installation", "x-default": "/service/tid-tang-air" },
   },
-  ...share({ title, description, path: `/zh/installation`, locale: "zh_CN", image: heroPhotos.enInstall }),
+  ...share({ title, description, path: `/zh/installation`, locale: "zh_CN", image: { src: "/ad-covers-zh/installation.webp", alt: title } }),
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "首页", path: "/" },
   { name: "中文", path: "/zh" },
   { name: "安装", path: "/zh/installation" },
 ];
@@ -126,7 +126,15 @@ export default function ZhInstallationPage() {
             <p className="mt-4 text-sm text-ink-soft">请用 LINE 文字联系，我用翻译软件回复 · 周一至周六 8:00–18:00，其他时间可预约，另收附加费</p>
           </div>
           <div className="overflow-hidden rounded-3xl shadow-lift ring-1 ring-slate-200">
-            <Image src={heroPhotos.enInstall.src} alt="拆封中的全新 Daikin 室内机放在铺好防尘布的地面上，准备安装" width={900} height={1200} priority sizes="(max-width: 1024px) 100vw, 45vw" className="h-[22rem] w-full object-cover sm:h-[27rem]" />
+            <Image
+              src="/ad-covers-zh/installation.webp"
+              alt="清迈新空调标准安装与移机 — 含支架、4 米铜管与完整抽真空"
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              className="aspect-[1200/630] w-full bg-slate-900 object-cover"
+            />
           </div>
         </section>
       </div>

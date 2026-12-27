@@ -112,12 +112,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/zh/case-study", priority: 0.6, freq: "monthly" as const },
   ];
 
+  const intlPageCovers: Record<string, string> = {
+    "/en/pricing": "/ad-covers-en/pricing.webp",
+    "/en/condo": "/ad-covers-en/condo.webp",
+    "/en/airbnb": "/ad-covers-en/airbnb.webp",
+    "/en/installation": "/ad-covers-en/installation.webp",
+    "/en/washing-machine": "/ad-covers-en/washing-machine.webp",
+    "/en/cleaning": "/ad-covers-en/cleaning.webp",
+    "/en/repair": "/ad-covers-en/repair.webp",
+    "/zh/pricing": "/ad-covers-zh/pricing.webp",
+    "/zh/installation": "/ad-covers-zh/installation.webp",
+    "/zh/washing-machine": "/ad-covers-zh/washing-machine.webp",
+    "/zh/repair": "/ad-covers-zh/repair.webp",
+    "/zh/condo": "/ad-covers-zh/condo.webp",
+  };
+
   return [
     ...staticPages.map((p) => ({
       url: `${site.url}${p.path}`,
       lastModified: p.path === "/blog" ? new Date(latestArticle) : staticLastmod(p.path),
       changeFrequency: p.freq,
       priority: p.priority,
+      ...(intlPageCovers[p.path] ? { images: [`${site.url}${intlPageCovers[p.path]}`] } : {}),
     })),
     ...brands.map((b) => ({
       url: `${site.url}/brand/${b.slug}`,

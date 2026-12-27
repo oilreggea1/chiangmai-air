@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { site, p, btu } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
 import { share } from "@/lib/seo";
@@ -17,11 +18,11 @@ export const metadata: Metadata = {
     canonical: "/en/airbnb",
     languages: { "en-US": "/en/airbnb", "x-default": "/en/airbnb" },
   },
-  ...share({ title, description, path: `/en/airbnb`, locale: "en_US" }),
+  ...share({ title, description, path: `/en/airbnb`, locale: "en_US", image: { src: "/ad-covers-en/airbnb.webp", alt: title } }),
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "Home", path: "/" },
   { name: "English", path: "/en" },
   { name: "Airbnb & rentals", path: "/en/airbnb" },
 ];
@@ -78,6 +79,17 @@ export default function EnAirbnbPage() {
               <IconPhone className="h-5 w-5" />
               {site.phone}
             </a>
+          </div>
+          <div className="mt-8 overflow-hidden rounded-3xl shadow-lift ring-1 ring-slate-200">
+            <Image
+              src="/ad-covers-en/airbnb.webp"
+              alt="Aircon cleaning for Airbnb and rental turnovers in Chiang Mai"
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 768px) 100vw, 720px"
+              className="aspect-[1200/630] w-full bg-slate-900 object-cover"
+            />
           </div>
         </section>
       </div>

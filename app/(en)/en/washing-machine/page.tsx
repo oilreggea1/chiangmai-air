@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { site, heroPhotos, p, btu, coverage } from "@/lib/site";
+import { site, p, btu, coverage } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { areaText } from "@/content/areas-intl";
@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     canonical: "/en/washing-machine",
     languages: { "th-TH": "/service/lang-washing-machine", "en-US": "/en/washing-machine", "zh-CN": "/zh/washing-machine", "x-default": "/service/lang-washing-machine" },
   },
-  ...share({ title, description, path: `/en/washing-machine`, locale: "en_US", image: heroPhotos.enWasher }),
+  ...share({ title, description, path: `/en/washing-machine`, locale: "en_US", image: { src: "/ad-covers-en/washing-machine.webp", alt: title } }),
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "Home", path: "/" },
   { name: "English", path: "/en" },
   { name: "Washing machines", path: "/en/washing-machine" },
 ];
@@ -139,13 +139,13 @@ export default function EnWashingMachinePage() {
           </div>
           <div className="overflow-hidden rounded-3xl shadow-lift ring-1 ring-slate-200">
             <Image
-              src={heroPhotos.enWasher.src}
-              alt={heroPhotos.enWasher.alt}
-              width={900}
-              height={1200}
+              src="/ad-covers-en/washing-machine.webp"
+              alt="Washing machine drum disassembly and deep clean in Chiang Mai"
+              width={1200}
+              height={630}
               priority
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="h-[22rem] w-full object-cover sm:h-[27rem]"
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              className="aspect-[1200/630] w-full bg-slate-900 object-cover"
             />
           </div>
         </section>
