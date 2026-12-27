@@ -461,7 +461,7 @@ export default function ChinesePage() {
                 unit: "泰铢 / 台",
                 href: "/zh/pricing",
                 linkLabel: "对比常规洗与全拆洗",
-                note: `100% 拆件刷洗 · ${p.wash.premiumNote} · 保修 60 天`,
+                note: "100% 拆件刷洗 · 按 BTU 大小计价 · 保修 60 天",
                 feats: [
                   "全部可拆部件取下逐件深层刷洗",
                   "彻底拆出风轮清除背面顽固黑霉",

@@ -443,7 +443,7 @@ export default function EnglishPage() {
                 unit: "THB / unit",
                 href: "/en/cleaning",
                 linkLabel: "Standard vs full strip-down",
-                note: `100% disassembled · ${p.wash.premiumNote} · 60-day warranty`,
+                note: "100% disassembled · depending on BTU size · 60-day warranty",
                 feats: [
                   "Every removable part taken out & washed separately",
                   "Blower wheel fully removed to clear deep mould",
