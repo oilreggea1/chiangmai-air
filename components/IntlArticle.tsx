@@ -62,6 +62,10 @@ const langs = (slug?: string) => ({
   "x-default": slug ? `/blog/${slug}` : "/blog",
 });
 
+export function intlBlogCover(lang: IntlLang, slug: string): string {
+  return lang === "en" ? `/blog-covers-en/${slug}.webp` : `/blog-covers-zh/${slug}.webp`;
+}
+
 export function intlBlogHubMetadata(lang: IntlLang): Metadata {
   const t = T[lang];
   const title = clipTitle(t.hubTitle, 64);
@@ -78,38 +82,56 @@ export function IntlBlogHub({ lang }: { lang: IntlLang }) {
   const t = T[lang];
   const list = intlArticles(lang);
   const trail = [
-    { name: "หน้าแรก", path: "/" },
+    { name: lang === "en" ? "Home" : "首页", path: "/" },
     { name: t.homeName, path: t.home },
     { name: t.hub, path: t.base },
   ];
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(trail))} />
-      <div className="bg-gradient-to-b from-brand-50 to-white" lang={lang}>
-        <section className="wrap max-w-4xl pt-12 pb-10">
-          <p className="eyebrow">{t.hub}</p>
-          <h1 className="mt-5 text-[clamp(2.05rem,1.35rem+2.6vw,3rem)] leading-[1.3] font-extrabold">{t.hubH1}</h1>
-          <p className="lead mt-5">{t.hubLead}</p>
-        </section>
-      </div>
-      <section className="section pt-2" lang={lang}>
-        <div className="wrap max-w-4xl grid gap-5 sm:grid-cols-2">
-          {list.map((a) => (
-            <Link key={a.slug} href={`${t.base}/${a.slug}`} className="card group flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift">
-              {a.image && (
-                <Image src={a.image.src} alt={a.image.alt} width={640} height={420} loading="lazy" sizes="(max-width: 640px) 100vw, 50vw" className="aspect-[3/2] w-full object-cover" />
-              )}
-              <div className="flex flex-1 flex-col p-5">
-                <p className="text-xs font-bold text-accent">{a.category}</p>
-                <h2 className="mt-2 text-lg leading-[1.45] font-bold text-ink">{a.h1}</h2>
-                <p className="mt-2 flex-1 text-[15px] leading-7 text-ink-soft">{a.excerpt}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
-                  {t.read_more}
-                  <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </div>
-            </Link>
-          ))}
+      <section className="hero-navy relative overflow-hidden text-white" lang={lang}>
+        <div className="wrap relative py-12 sm:py-16">
+          <div className="max-w-3xl">
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-sky-100 backdrop-blur-md">
+              {t.hub} · {list.length} {lang === "en" ? "articles" : "篇指南"}
+            </p>
+            <h1 className="mt-5 text-[clamp(2rem,1.35rem+2.5vw,3rem)] leading-[1.28] font-extrabold text-white text-balance">
+              {t.hubH1}
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-[1.8] text-slate-200 sm:text-lg">{t.hubLead}</p>
+          </div>
+        </div>
+      </section>
+      <section className="section bg-sand" lang={lang}>
+        <div className="wrap">
+          <div className="grid-auto-cards">
+            {list.map((a) => (
+              <Link
+                key={a.slug}
+                href={`${t.base}/${a.slug}`}
+                className="card group flex h-full flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
+              >
+                <Image
+                  src={intlBlogCover(lang, a.slug)}
+                  alt={a.image?.alt ?? a.h1}
+                  width={1200}
+                  height={630}
+                  loading="lazy"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="aspect-[1200/630] w-full bg-slate-900 object-cover"
+                />
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <p className="text-xs font-bold text-accent">{a.category}</p>
+                  <h2 className="mt-2 text-lg leading-[1.45] font-bold text-ink group-hover:text-brand-700">{a.h1}</h2>
+                  <p className="mt-2 flex-1 text-[15px] leading-7 text-ink-soft">{a.excerpt}</p>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand-700">
+                    {t.read_more}
+                    <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </>
@@ -137,12 +159,21 @@ export function intlArticleMetadata(a: IntlArticle, lang: IntlLang): Metadata {
   const t = T[lang];
   const title = clipTitle(a.title, 64);
   const description = clipDesc(a.description);
+  const coverSrc = intlBlogCover(lang, a.slug);
   return {
     title: { absolute: title },
     description,
     keywords: a.keywords,
     alternates: { canonical: `${t.base}/${a.slug}`, languages: langs(a.slug) },
-    ...share({ title, description, path: `${t.base}/${a.slug}`, locale: t.locale, publishedTime: a.updated, modifiedTime: a.updated, image: a.image }),
+    ...share({
+      title,
+      description,
+      path: `${t.base}/${a.slug}`,
+      locale: t.locale,
+      publishedTime: a.updated,
+      modifiedTime: a.updated,
+      image: { src: coverSrc, alt: a.image?.alt ?? a.h1 },
+    }),
   };
 }
 
@@ -180,8 +211,9 @@ export function IntlArticleView({ a, lang }: { a: IntlArticle; lang: IntlLang })
     })
     .filter((x): x is { slug: string; name: string } => Boolean(x));
   const isWasher = a.relatedService === "lang-washing-machine";
+  const coverSrc = intlBlogCover(lang, a.slug);
   const trail = [
-    { name: "หน้าแรก", path: "/" },
+    { name: lang === "en" ? "Home" : "首页", path: "/" },
     { name: t.homeName, path: t.home },
     { name: t.hub, path: t.base },
     { name: a.h1, path: `${t.base}/${a.slug}` },
@@ -204,7 +236,7 @@ export function IntlArticleView({ a, lang }: { a: IntlArticle; lang: IntlLang })
           inLanguage: t.inLang,
           keywords: a.keywords.join(", "),
           articleSection: a.category,
-          ...(a.image ? { image: `${site.url}${a.image.src}` } : {}),
+          image: `${site.url}${coverSrc}`,
           author: { "@id": PERSON_ID },
           publisher: { "@id": `${site.url}/#business` },
         })}
@@ -214,12 +246,20 @@ export function IntlArticleView({ a, lang }: { a: IntlArticle; lang: IntlLang })
           <p className="eyebrow">{a.category}</p>
           <h1 className="mt-5 text-[clamp(1.95rem,1.3rem+2.4vw,2.85rem)] leading-[1.32] font-extrabold">{a.h1}</h1>
           <p className="lead mt-5">{a.excerpt}</p>
-          {a.image && (
-            <figure className="mt-7 overflow-hidden rounded-2xl ring-1 ring-slate-200">
-              <Image src={a.image.src} alt={a.image.alt} width={1200} height={800} priority sizes="(max-width: 768px) 100vw, 720px" className="aspect-[3/2] w-full bg-slate-100 object-cover" />
+          <figure className="mt-7 overflow-hidden rounded-2xl shadow-lift ring-1 ring-slate-200">
+            <Image
+              src={coverSrc}
+              alt={a.image?.alt ?? a.h1}
+              width={1200}
+              height={630}
+              priority
+              sizes="(max-width: 768px) 100vw, 720px"
+              className="aspect-[1200/630] w-full bg-slate-900 object-cover"
+            />
+            {a.image?.alt && (
               <figcaption className="bg-white px-4 py-2.5 text-xs leading-5 text-ink-soft">{a.image.alt}</figcaption>
-            </figure>
-          )}
+            )}
+          </figure>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-soft">
             <span className="inline-flex items-center gap-1.5">
               <IconEngineer className="h-4 w-4 text-brand-600" />
@@ -333,18 +373,35 @@ export function IntlArticleView({ a, lang }: { a: IntlArticle; lang: IntlLang })
 
       {others.length > 0 && (
         <section className="section" lang={lang}>
-          <div className="wrap max-w-3xl">
+          <div className="wrap max-w-5xl">
             <h2 className="h2">{t.more}</h2>
-            <ul className="mt-6 space-y-3">
+            <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((o) => (
-                <li key={o.slug}>
-                  <Link href={`${t.base}/${o.slug}`} className="card group flex items-center justify-between gap-3 p-5 transition-all hover:shadow-lift">
-                    <span className="font-semibold text-ink group-hover:text-brand-700">{o.h1}</span>
-                    <IconChevron className="h-4 w-4 shrink-0 text-brand-700" />
-                  </Link>
-                </li>
+                <Link
+                  key={o.slug}
+                  href={`${t.base}/${o.slug}`}
+                  className="card group flex h-full flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lift"
+                >
+                  <Image
+                    src={intlBlogCover(lang, o.slug)}
+                    alt={o.image?.alt ?? o.h1}
+                    width={1200}
+                    height={630}
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="aspect-[1200/630] w-full bg-slate-900 object-cover"
+                  />
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-xs font-bold text-accent">{o.category}</p>
+                    <h3 className="mt-2 text-base leading-[1.45] font-bold text-ink group-hover:text-brand-700">{o.h1}</h3>
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand-700">
+                      {t.read_more}
+                      <IconChevron className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
       )}

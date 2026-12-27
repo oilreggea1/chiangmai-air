@@ -154,12 +154,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       images: item.images.map((image) => `${site.url}${image.src}`),
     })),
-    // บทความแปลอังกฤษ/จีน (29 ก.ย. 2569)
-    ...[...enArticles.map((a) => ({ a, base: "/en/blog" })), ...zhArticles.map((a) => ({ a, base: "/zh/blog" }))].map(({ a, base }) => ({
+    // บทความแปลอังกฤษ/จีน (29 ก.ย. 2569) + ภาพปก 1200x630 WebP ครบทุกภาษา
+    ...[
+      ...enArticles.map((a) => ({ a, base: "/en/blog", cover: `/blog-covers-en/${a.slug}.webp` })),
+      ...zhArticles.map((a) => ({ a, base: "/zh/blog", cover: `/blog-covers-zh/${a.slug}.webp` })),
+    ].map(({ a, base, cover }) => ({
       url: `${site.url}${base}/${a.slug}`,
       lastModified: new Date(a.updated),
       changeFrequency: "monthly" as const,
       priority: 0.6,
+      images: [
+        `${site.url}${cover}`,
+        ...(a.image ? [`${site.url}${a.image.src}`] : []),
+      ],
     })),
     // ทำเนียบคอนโดและหน้าแบรนด์ 3 ภาษา (29 ก.ย. 2569)
     ...["/condo", "/en/condo/directory", "/zh/condo/directory", ...condoBrands.flatMap((b) => [`/condo/${b.slug}`, `/en/condo/${b.slug}`, `/zh/condo/${b.slug}`]), ...condoDirectory.filter((c) => condoIndexable(c)).map((c) => `/condo/${c.s}`)].map((path) => ({
