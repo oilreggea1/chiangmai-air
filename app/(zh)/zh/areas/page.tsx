@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "首页", path: "/" },
   { name: "中文", path: "/zh" },
   { name: "服务范围", path: "/zh/areas" },
 ];

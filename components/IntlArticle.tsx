@@ -45,7 +45,7 @@ const T = {
     by: "作者", read: (n: number) => `阅读约 ${n} 分钟`, updated: "更新于",
     faq: "常见问题", more: "更多文章", intent: "需要技师上门检查？",
     line: "用 LINE 发照片或视频", locale: "zh_CN", inLang: "zh-CN",
-    svc: { "som-air": ["/zh/repair", "清迈空调维修"], "lang-air": ["/zh/pricing", "空调清洗价格"], "lang-air-khwaen-cassette": ["/zh/pricing", "嵌入式与吊顶式空调清洗价格"], "lang-washing-machine": ["/zh/washing-machine", "洗衣机清洗"], "tid-tang-air": ["/zh/installation", "空调安装"], "yai-air": ["/zh/installation", "安装与移机"] } as Record<string, [string, string]>,
+    svc: { "som-air": ["/zh/repair", "清迈空调维修"], "lang-air": ["/zh/cleaning", "清迈空调清洗"], "lang-air-khwaen-cassette": ["/zh/pricing", "嵌入式与吊顶式空调清洗价格"], "lang-washing-machine": ["/zh/washing-machine", "洗衣机清洗"], "tid-tang-air": ["/zh/installation", "空调安装"], "yai-air": ["/zh/installation", "安装与移机"] } as Record<string, [string, string]>,
     areaBase: "/zh/areas", caseBase: "/zh/case-study",
     areasH: "相关服务区域",
     areasLead: "以下清迈服务区域采用统一公开价格，不另收路费。",
@@ -179,14 +179,24 @@ export function intlArticleMetadata(a: IntlArticle, lang: IntlLang): Metadata {
 
 export function IntlArticleView({ a, lang }: { a: IntlArticle; lang: IntlLang }) {
   const t = T[lang];
+  const allLang = intlArticles(lang);
+  const selfIdx = allLang.findIndex((x) => x.slug === a.slug);
+  const neighbors =
+    selfIdx >= 0 && allLang.length > 2
+      ? [allLang[(selfIdx + 1) % allLang.length], allLang[(selfIdx - 1 + allLang.length) % allLang.length]]
+      : [];
   const matchedRelated = (a.related ?? [])
     .map((s) => getIntlArticle(lang, s))
     .filter((x): x is IntlArticle => Boolean(x))
     .filter((x) => x.slug !== a.slug);
-  const others =
-    matchedRelated.length > 0
-      ? matchedRelated
-      : intlArticles(lang).filter((x) => x.slug !== a.slug).slice(0, 4);
+  const seen = new Set<string>([a.slug]);
+  const others: IntlArticle[] = [];
+  for (const cand of [...matchedRelated, ...neighbors, ...allLang]) {
+    if (seen.has(cand.slug)) continue;
+    seen.add(cand.slug);
+    others.push(cand);
+    if (others.length >= 6) break;
+  }
   const svc = a.relatedService ? t.svc[a.relatedService] : undefined;
   const priceLink = a.relatedPrice
     ? {

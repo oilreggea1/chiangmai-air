@@ -106,7 +106,7 @@ function CaseCard({ c, lang, small = false }: { c: WorkCase; lang: IntlLang; sma
 export function IntlCaseHub({ lang }: { lang: IntlLang }) {
   const t = T[lang];
   const trail = [
-    { name: "หน้าแรก", path: "/" },
+    { name: lang === "en" ? "Home" : "首页", path: "/" },
     { name: t.homeName, path: t.home },
     { name: t.hub, path: t.base },
   ];
@@ -156,7 +156,7 @@ export function IntlCaseView({ c, lang }: { c: WorkCase; lang: IntlLang }) {
   const ct = caseText(lang, c.slug)!;
   const isWasher = c.serviceSlug === "lang-washing-machine";
   const trail = [
-    { name: "หน้าแรก", path: "/" },
+    { name: lang === "en" ? "Home" : "首页", path: "/" },
     { name: t.homeName, path: t.home },
     { name: t.hub, path: t.base },
     { name: ct.title.split(":")[0], path: `${t.base}/${c.slug}` },
@@ -182,11 +182,20 @@ export function IntlCaseView({ c, lang }: { c: WorkCase; lang: IntlLang }) {
   const job = getJob(caseToJob[c.slug] ?? caseRelatedJob[c.slug] ?? "");
   const workBase = lang === "en" ? "/en/work" : "/zh/work";
 
-  // เคสใกล้เคียง หมุนเวียนตามตำแหน่งเคสปัจจุบัน เหมือนหน้าไทย
-  const pool = workCases.filter((x) => x.slug !== c.slug && caseText(lang, x.slug));
-  const ordered = [...pool.filter((x) => x.serviceSlug === c.serviceSlug), ...pool.filter((x) => x.serviceSlug !== c.serviceSlug)];
-  const start = workCases.findIndex((x) => x.slug === c.slug);
-  const related = ordered.length <= 3 ? ordered : Array.from({ length: 3 }, (_, k) => ordered[(start + 1 + k) % ordered.length]);
+  // เคสใกล้เคียงแบบหมุนเวียนครบทุกเคส (prev + next + เคสบริการเดียวกัน) เพื่อไม่ให้มีเคสไหนได้ลิงก์น้อยกว่า 3 เส้น
+  const allLangCases = workCases.filter((x) => Boolean(caseText(lang, x.slug)));
+  const selfIdx = allLangCases.findIndex((x) => x.slug === c.slug);
+  const nextCase = selfIdx >= 0 ? allLangCases[(selfIdx + 1) % allLangCases.length] : undefined;
+  const prevCase = selfIdx >= 0 ? allLangCases[(selfIdx - 1 + allLangCases.length) % allLangCases.length] : undefined;
+  const sameSvc = allLangCases.filter((x) => x.slug !== c.slug && x.serviceSlug === c.serviceSlug);
+  const seenCase = new Set<string>([c.slug]);
+  const related: WorkCase[] = [];
+  for (const cand of [nextCase, prevCase, ...sameSvc, ...allLangCases]) {
+    if (!cand || seenCase.has(cand.slug)) continue;
+    seenCase.add(cand.slug);
+    related.push(cand);
+    if (related.length >= 3) break;
+  }
 
   return (
     <>

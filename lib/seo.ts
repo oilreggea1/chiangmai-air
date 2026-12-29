@@ -38,6 +38,26 @@ export const shareImage = {
   alt: "ช่างแอร์เชียงใหม่ โปรเฟรชแคร์ ล้างแอร์ ซ่อมแอร์ ถึงบ้าน",
 } as const;
 
+const shareImageEn = {
+  url: `${site.url}/ad-covers-en/cleaning.webp`,
+  width: 1200,
+  height: 630,
+  alt: "Pro Fresh Care Chiang Mai — Aircon Cleaning, AC Repair & Installation",
+} as const;
+
+const shareImageZh = {
+  url: `${site.url}/ad-covers-zh/cleaning.webp`,
+  width: 1200,
+  height: 630,
+  alt: "清迈 Pro Fresh Care — 上门空调清洗、维修与安装",
+} as const;
+
+function fallbackShareImage(locale: string) {
+  if (locale.startsWith("en")) return shareImageEn;
+  if (locale.startsWith("zh")) return shareImageZh;
+  return shareImage;
+}
+
 type ShareInput = {
   /** ใช้ทั้งกับ og:title และ twitter:title จึงควรเป็นข้อความเดียวกับ <title> ของหน้า */
   title: string;
@@ -53,7 +73,7 @@ type ShareInput = {
   /**
    * ภาพหน้างานจริงของหน้านั้น ใส่เฉพาะหน้าที่มีภาพเป็นของตัวเอง
    * เช่น บทความ หน้าผลงาน และ case study ซึ่งภาพสื่อเนื้อหาได้ตรงกว่าการ์ดกลาง
-   * ภาพหน้างานจะถูกวางเป็นตัวแรก และคงการ์ดกลางไว้เป็นตัวสำรอง
+   * ภาพหน้างานจะถูกวางเป็นตัวแรก และคงการ์ดกลางของภาษานั้นไว้เป็นตัวสำรอง
    * เพราะภาพหน้างานเป็นแนวตั้งบ้างแนวนอนบ้าง แอปที่ครอปไม่สวยยังมีตัวสำรองให้ใช้
    */
   image?: { src: string; alt: string };
@@ -69,9 +89,14 @@ export function share({
   modifiedTime,
   image,
 }: ShareInput): Pick<Metadata, "openGraph" | "twitter"> {
-  const images = image
-    ? [{ url: `${site.url}${image.src}`, alt: image.alt }, shareImage]
-    : [shareImage];
+  const fallback = fallbackShareImage(locale);
+  const primaryUrl = image ? `${site.url}${image.src}` : fallback.url;
+  const images =
+    image && primaryUrl !== fallback.url
+      ? [{ url: primaryUrl, alt: image.alt }, fallback]
+      : image
+        ? [{ url: primaryUrl, width: fallback.width, height: fallback.height, alt: image.alt }]
+        : [fallback];
 
   const common = {
     title,

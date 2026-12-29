@@ -82,7 +82,7 @@ export function workHubMetadata(lang: Lang): Metadata {
 export function WorkHub({ lang }: { lang: Lang }) {
   const t = T[lang];
   const trail = [
-    { name: "หน้าแรก", path: "/" },
+    { name: lang === "en" ? "Home" : "首页", path: "/" },
     { name: t.homeName, path: t.home },
     { name: t.hubName, path: t.base },
   ];
@@ -163,7 +163,7 @@ export function WorkDetail({ job, lang }: { job: Job; lang: Lang }) {
   const older = at < list.length - 1 ? list[at + 1] : undefined;
   const svcKey = job.serviceSlug === "tid-tang-air" ? "install" : g;
   const trail = [
-    { name: "หน้าแรก", path: "/" },
+    { name: lang === "en" ? "Home" : "首页", path: "/" },
     { name: t.homeName, path: t.home },
     { name: t.hubName, path: t.base },
     { name: jobTitle(job, lang), path: `${t.base}/${job.id}` },

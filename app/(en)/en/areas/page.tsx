@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const trail = [
-  { name: "หน้าแรก", path: "/" },
+  { name: "Home", path: "/" },
   { name: "English", path: "/en" },
   { name: "Areas", path: "/en/areas" },
 ];

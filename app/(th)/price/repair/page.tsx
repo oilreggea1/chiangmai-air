@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { site, p, coverage } from "@/lib/site";
 import { repairPricing, symptoms } from "@/lib/repair";
+import { repairGuides } from "@/lib/repair-guides";
 import { getArticle } from "@/content/articles";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
 import { share, clipDesc } from "@/lib/seo";
@@ -253,6 +254,25 @@ export default function RepairPricePage() {
               ดูแนวทางตรวจและซ่อมแอร์อินเวอร์เตอร์เชียงใหม่
               <IconChevron className="h-4 w-4" />
             </Link>
+          </div>
+
+          <div className="card mt-6 p-6">
+            <h3 className="text-base font-bold text-ink">คู่มือรหัสไฟกระพริบ (Error Code) และงานซ่อมเฉพาะยี่ห้อ</h3>
+            <p className="mt-1.5 text-sm leading-7 text-ink-soft">
+              หากแอร์ขึ้นรหัสผิดพลาดหรือไฟกระพริบ ตรวจแนวทางเบื้องต้นก่อนเรียกช่างได้ตามยี่ห้อเครื่องของคุณ
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {repairGuides.map((g) => (
+                <li key={g.slug}>
+                  <Link
+                    href={`/repair/${g.slug}`}
+                    className="inline-flex items-center rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-800 transition-colors hover:border-brand-400 hover:bg-brand-50"
+                  >
+                    {g.brand ? `Error Code แอร์ ${g.brand}` : "ซ่อมแอร์อินเวอร์เตอร์เชียงใหม่"}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

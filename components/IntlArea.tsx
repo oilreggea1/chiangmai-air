@@ -236,7 +236,7 @@ export function IntlAreaView({ slug, lang }: { slug: string; lang: IntlLang }) {
   const groups = pricing;
   const others = areas.filter((o) => o.slug !== slug && areaTexts(lang)[o.slug]);
   const trail = [
-    { name: "หน้าแรก", path: "/" },
+    { name: lang === "en" ? "Home" : "首页", path: "/" },
     { name: t.homeName, path: t.home },
     { name: t.hub, path: t.base },
     { name: x.name, path: `${t.base}/${slug}` },

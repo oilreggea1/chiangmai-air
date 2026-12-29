@@ -1010,6 +1010,22 @@ export default function Home() {
             </p>
           </div>
 
+          <dl className="card mt-7 divide-y divide-slate-100 text-[15px]">
+            {([
+              ["ชื่อร้าน / นิติบุคคล", `${site.name} (Pro Fresh Care) · ${site.legalName} (${site.legalNameEn}) เลขประจำตัวผู้เสียภาษี ${site.taxId}`],
+              ["ช่างผู้รับผิดชอบ", `${site.leadTech} เข้าหน้างานเอง · เวลาทำการ ${site.daysLabel} ${site.hours} (${site.sundayNote})`],
+              ["บริการและราคา", `ล้างแอร์ติดผนัง ${p.wash.std} บาท (3 เครื่องขึ้นไป ${p.wash.stdBulk} บาท) · ถอดล้าง 100% ${p.wash.premium} บาท · ซ่อมแอร์ค่าตรวจเช็ค ${p.repair.diagnostic} บาท (หักคืนเมื่อซ่อม) · ติดตั้งแอร์เริ่ม ${p.install.small} บาท · ย้ายแอร์ ${p.install.relocate} บาท · ล้างถังเครื่องซักผ้าเริ่ม ${p.washer.topLoad} บาท`],
+              ["พื้นที่ให้บริการ", `ครบ ${districtCoverage.length} อำเภอ ${coverageTotal} ตำบลในเชียงใหม่ (อ.เมืองเชียงใหม่ สันทราย สันกำแพง สารภี ดอยสะเก็ด หางดง แม่ออน) ไม่มีค่าเดินทางเพิ่ม`],
+              ["การรับประกัน / เอกสาร", "รับประกันน้ำหยด 30–60 วัน · งานซ่อม 30 วัน · งานติดตั้งสูงสุด 1 ปี · ออกใบกำกับภาษีเต็มรูปในนามบริษัทได้"],
+              ["ช่องทางติดต่อ", <>โทร {site.phone} / {site.phone2} · LINE งานแอร์ {site.lineId} · LINE ล้างเครื่องซักผ้า {site.lineId2}</>],
+            ] as [string, React.ReactNode][]).map(([k, v]) => (
+              <div key={String(k)} className="grid gap-1 px-4 py-3 sm:grid-cols-[10.5rem_1fr] sm:gap-4">
+                <dt className="font-bold text-ink">{k}</dt>
+                <dd className="leading-7 text-ink-soft">{v}</dd>
+              </div>
+            ))}
+          </dl>
+
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href={`tel:${site.phoneTel}`} className="btn-call" data-cta="seo-call">
               <IconPhone className="h-5 w-5" />

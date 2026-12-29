@@ -182,7 +182,7 @@ export function CondoDetailView({ c, lang }: { c: CondoEntry; lang: CondoLang })
   const faqs = t.faqs(n, tt);
   const htmlLang = lang === "th" ? undefined : lang;
   const trail = [
-    { name: "หน้าแรก", path: "/" },
+    { name: lang === "th" ? "หน้าแรก" : lang === "en" ? "Home" : "首页", path: "/" },
     ...(lang === "th" ? [] : [{ name: t.home, path: t.homePath }]),
     { name: t.hub, path: directoryPath(lang) },
     { name: n, path: condoPath(lang, c.s) },

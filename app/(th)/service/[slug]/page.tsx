@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { site, services, areas, reviews, heroPhotos, servicePhotos, caseStudies, p, btu, coverage, coverageTotal, areaForTambon } from "@/lib/site";
+import { site, services, areas, reviews, heroPhotos, servicePhotos, caseStudies, p, btu, airPackageFrom, coverage, coverageTotal, areaForTambon } from "@/lib/site";
 import { articles } from "@/content/articles";
 import { repairGuides } from "@/lib/repair-guides";
 import { serviceSchema, faqSchema, breadcrumbSchema, howToSchema, videoSchema, jsonLd } from "@/lib/schema";
@@ -263,6 +263,23 @@ export default async function ServicePage({ params }: Props) {
                   ["ราคา", `ติดผนัง ${btu.washStd} BTU เครื่องละ ${p.wash.std} บาท (3 เครื่องขึ้นไป ${p.wash.stdBulk} บาท) · ${btu.washBig} BTU ${p.wash.big} บาท (2 เครื่องขึ้นไป ${p.wash.bigBulk} บาท) · ถอดล้าง 100% ${p.wash.premium} บาท (${p.wash.premiumNote})`],
                   ["ที่รวมในราคา", "ปูผ้าใบ 2 ชั้น ล้างคอยล์เย็น คอยล์ร้อน ใบพัดกรงกระรอก ฉีดน้ำยาฆ่าเชื้อ ตรวจแรงดันน้ำยาฟรี รับประกันน้ำหยด 30 วัน (ถอดล้าง 60 วัน) ออกใบกำกับภาษีได้"],
                   ["ติดต่อ", <>โทร {site.phone} · LINE {bookingLineId} · <a href={site.facebook} target="_blank" rel="noopener" className="font-semibold text-brand-700 hover:underline">เพจ Facebook งานแอร์</a></>],
+                ] as [string, React.ReactNode][]).map(([k, v]) => (
+                  <div key={String(k)} className="grid gap-1 px-4 py-3 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+                    <dt className="font-bold text-ink">{k}</dt>
+                    <dd className="leading-7 text-ink-soft">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {/* กล่องสรุปบริการร้านแอร์เชียงใหม่ (AEO Entity Summary) เชื่อมชื่อโปรเฟรชแคร์กับคีย์ "ร้านแอร์ เชียงใหม่" */}
+            {s.slug === "khai-air" && (
+              <dl className="card mt-6 divide-y divide-slate-100 text-[15px]">
+                {([
+                  ["ร้านแอร์", `${site.name} (${site.legalName}) โดย${site.leadTech} จำหน่ายแอร์ใหม่–มือสองพร้อมติดตั้งในเชียงใหม่`],
+                  ["ราคาเริ่มต้น", `แอร์อินเวอร์เตอร์ใหม่พร้อมติดตั้งเริ่ม ${airPackageFrom} บาท · ค่าติดตั้งเฉพาะแรงพร้อมท่อไม่เกิน 4 เมตร เริ่ม ${p.install.small} บาท (${btu.installSmall} BTU) · แอร์มือสองตรวจสภาพแล้วแจ้งราคาตามรุ่น`],
+                  ["การรับประกัน", "ซื้อเครื่องกับร้านรับประกันงานติดตั้ง 1 ปี (เครื่องลูกค้าเอง 6 เดือน) · แอร์มือสองรับประกันตัวเครื่อง 1 เดือน · ออกใบกำกับภาษีเต็มรูปในนามบริษัทได้"],
+                  ["พื้นที่บริการ", `${[...coverage].sort((a, b) => Number("all" in b) - Number("all" in a)).map((c) => c.amphoe).join(" ")} ไม่คิดค่าเดินทาง`],
+                  ["ติดต่อ / ดูรุ่น", <>โทร {site.phone} · LINE {bookingLineId} · <Link href="/price/air-install" className="font-semibold text-brand-700 hover:underline">ดูตารางราคาแอร์ใหม่พร้อมติดตั้งทุกรุ่น</Link></>],
                 ] as [string, React.ReactNode][]).map(([k, v]) => (
                   <div key={String(k)} className="grid gap-1 px-4 py-3 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
                     <dt className="font-bold text-ink">{k}</dt>

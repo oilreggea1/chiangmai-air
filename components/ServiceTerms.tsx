@@ -120,7 +120,7 @@ const T = {
   en: {
     title: "Aircon Service Terms, Warranty & Travel Fees | Pro Fresh Care",
     desc: `Service terms in one table: price, what each job includes, warranty, extra costs that can apply, and no travel fee across ${area} districts and ${coverageTotal} sub-districts of Chiang Mai.`,
-    crumbs: [{ name: "หน้าแรก", path: "/" }, { name: "English", path: "/en" }, { name: "Service terms", path: PATH.en }],
+    crumbs: [{ name: "Home", path: "/" }, { name: "English", path: "/en" }, { name: "Service terms", path: PATH.en }],
     eyebrow: "Straight from the provider",
     h1: "What each job includes, how long the warranty runs, and what can cost extra",
     lead: `Cleaning, repair, installation, relocation and washing machine jobs in one table. Prices are what you pay, with no travel fee inside the service area of ${area} districts and ${coverageTotal} sub-districts.`,
@@ -160,7 +160,7 @@ const T = {
   zh: {
     title: "清迈空调服务包含什么、保修多久、有无上门费 | 服务条款",
     desc: `一张表看清价格、服务包含内容、保修期、可能增加的费用，清迈 ${area} 个县 ${coverageTotal} 个分区内上门不收路费。`,
-    crumbs: [{ name: "หน้าแรก", path: "/" }, { name: "中文", path: "/zh" }, { name: "服务条款", path: PATH.zh }],
+    crumbs: [{ name: "首页", path: "/" }, { name: "中文", path: "/zh" }, { name: "服务条款", path: PATH.zh }],
     eyebrow: "服务商直接提供的信息",
     h1: "每项服务包含什么、保修多久、哪些情况会加费",
     lead: `清洗、维修、安装、移机和洗衣机拆洗的条款汇总在一张表里。价格即实付价格，服务范围 ${area} 个县 ${coverageTotal} 个分区内不收路费。`,

@@ -243,7 +243,7 @@ function groupsByTambon() {
 export function CondoDirectoryView({ lang }: { lang: CondoLang }) {
   const t = T[lang];
   const trail = [
-    { name: "หน้าแรก", path: "/" },
+    { name: lang === "th" ? "หน้าแรก" : lang === "en" ? "Home" : "首页", path: "/" },
     ...(lang === "th" ? [] : [{ name: t.home, path: t.homePath }]),
     { name: t.hub, path: directoryPath(lang) },
   ];
@@ -340,7 +340,7 @@ export function CondoBrandView({ b, lang }: { b: CondoBrand; lang: CondoLang }) 
   const faqs = t.faqs(b);
   const htmlLang = lang === "th" ? undefined : lang;
   const trail = [
-    { name: "หน้าแรก", path: "/" },
+    { name: lang === "th" ? "หน้าแรก" : lang === "en" ? "Home" : "首页", path: "/" },
     ...(lang === "th" ? [] : [{ name: t.home, path: t.homePath }]),
     { name: t.hub, path: directoryPath(lang) },
     { name: lang === "th" ? b.th : b.en, path: brandPath(lang, b.slug) },

@@ -59,7 +59,19 @@ export default async function ArticlePage({ params }: Props) {
   const a = getArticle(slug);
   if (!a) notFound();
 
-  const related = relatedArticles(a);
+  const selfIdx = articles.findIndex((x) => x.slug === a.slug);
+  const neighbors =
+    selfIdx >= 0 && articles.length > 2
+      ? [articles[(selfIdx + 1) % articles.length], articles[(selfIdx - 1 + articles.length) % articles.length]]
+      : [];
+  const seenRel = new Set<string>([a.slug]);
+  const related: (typeof articles)[number][] = [];
+  for (const cand of [...relatedArticles(a), ...neighbors]) {
+    if (seenRel.has(cand.slug)) continue;
+    seenRel.add(cand.slug);
+    related.push(cand);
+    if (related.length >= 6) break;
+  }
   const svc = a.relatedService ? services.find((s) => s.slug === a.relatedService) : undefined;
   const isWashingMachine = a.relatedService === "lang-washing-machine";
   const bookingLineUrl = isWashingMachine ? site.lineUrl2 : site.lineUrl;
