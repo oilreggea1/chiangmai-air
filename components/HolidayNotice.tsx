@@ -77,8 +77,8 @@ export default function HolidayNotice({ lang }: { lang: Lang }) {
         lang={lang}
         className="relative z-40 border-b border-amber-300/80 bg-gradient-to-r from-amber-50 via-orange-50/95 to-amber-50 text-slate-900"
       >
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5 text-xs sm:text-sm">
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 pr-6 sm:pr-0">
+        <div className="wrap flex flex-col items-start gap-2.5 py-2.5 text-xs sm:text-sm lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+          <div className="flex w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-1 pr-8 lg:w-auto lg:flex-1 lg:pr-0">
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-600 px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs sm:text-xs">
               <IconClock className="h-3.5 w-3.5" />
               {c.badge}
@@ -97,7 +97,7 @@ export default function HolidayNotice({ lang }: { lang: Lang }) {
               target="_blank"
               rel="noopener"
               data-cta={`holiday-ac-line-${lang}`}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#06C755] px-2.5 py-1 text-xs font-bold whitespace-nowrap text-white shadow-xs transition-colors hover:bg-[#05b34c]"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#06C755] px-2.5 py-1.5 text-xs font-bold whitespace-nowrap text-white shadow-xs transition-colors hover:bg-[#05b34c]"
             >
               <IconLine className="h-3.5 w-3.5" />
               {c.acBtn}
@@ -107,7 +107,7 @@ export default function HolidayNotice({ lang }: { lang: Lang }) {
               target="_blank"
               rel="noopener"
               data-cta={`holiday-washer-line-${lang}`}
-              className="inline-flex items-center gap-1 rounded-lg border border-amber-400/80 bg-white px-2.5 py-1 text-xs font-bold whitespace-nowrap text-slate-800 shadow-xs transition-colors hover:bg-amber-100/70"
+              className="inline-flex items-center gap-1 rounded-lg border border-amber-400/80 bg-white px-2.5 py-1.5 text-xs font-bold whitespace-nowrap text-slate-800 shadow-xs transition-colors hover:bg-amber-100/70"
             >
               <IconLine className="h-3.5 w-3.5 text-[#06C755]" />
               {c.washerBtn}
@@ -116,7 +116,7 @@ export default function HolidayNotice({ lang }: { lang: Lang }) {
               type="button"
               onClick={() => setDismissed(true)}
               aria-label={c.closeLabel}
-              className="absolute top-2 right-2 grid h-7 w-7 place-items-center rounded-full text-slate-500 transition-colors hover:bg-amber-200/70 hover:text-slate-900 sm:static"
+              className="absolute top-2 right-2 grid h-7 w-7 place-items-center rounded-full text-slate-500 transition-colors hover:bg-amber-200/70 hover:text-slate-900 lg:static"
             >
               <IconClose className="h-4 w-4" />
             </button>
