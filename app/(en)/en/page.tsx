@@ -48,7 +48,14 @@ export const metadata: Metadata = {
     canonical: "/en",
     languages: { "th-TH": "/", "en-US": "/en", "zh-CN": "/zh", "x-default": "/" },
   },
-  ...share({ title, description, path: "/en", type: "website", locale: "en_US" }),
+  ...share({
+    title,
+    description,
+    path: "/en",
+    type: "website",
+    locale: "en_US",
+    image: { src: "/ad-covers-en/cleaning.webp", alt: title },
+  }),
 };
 
 const trail = [

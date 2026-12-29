@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { site, p, btu, coverage } from "@/lib/site";
-import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, intlServiceSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { IconPhone, IconLine, IconCheck, IconChevron, IconShield, IconClock, IconPin } from "@/components/Icons";
 import { RecentJobs } from "@/components/RecentJobs";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/en/cleaning",
-    languages: { "th-TH": "/service/lang-air", "en-US": "/en/cleaning", "x-default": "/service/lang-air" },
+    languages: { "th-TH": "/service/lang-air", "en-US": "/en/cleaning", "zh-CN": "/zh/cleaning", "x-default": "/service/lang-air" },
   },
   ...share({ title, description, path: "/en/cleaning", locale: "en_US", image: { src: "/ad-covers-en/cleaning.webp", alt: title } }),
 };
@@ -102,6 +102,7 @@ const faqs = [
 export default function EnCleaningPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(intlServiceSchema("en", "cleaning"))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(trail))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(faqs))} />
 

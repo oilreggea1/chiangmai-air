@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { site, p, coverage } from "@/lib/site";
-import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, intlServiceSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { areaText } from "@/content/areas-intl";
 import { IconPhone, IconLine, IconCheck, IconChevron, IconWrench, IconShield, IconClock, IconPin } from "@/components/Icons";
@@ -123,6 +123,7 @@ const DISTRICT_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraph
 export default function EnRepairPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(intlServiceSchema("en", "repair"))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(trail))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(faqs))} />
 

@@ -18,6 +18,7 @@ function IntlFooter({ lang, year }: { lang: "en" | "zh-CN"; year: number }) {
     ? [
         { href: "/en", label: "Home" },
         { href: "/en/pricing", label: "Full price list" },
+        { href: "/en/service-terms", label: "Service terms & warranty" },
         { href: "/en/cleaning", label: "Aircon cleaning" },
         { href: "/en/repair", label: "Air conditioner repair" },
         { href: "/en/installation", label: "Installation and relocation" },
@@ -34,6 +35,8 @@ function IntlFooter({ lang, year }: { lang: "en" | "zh-CN"; year: number }) {
     : [
         { href: "/zh", label: "首页" },
         { href: "/zh/pricing", label: "完整价目表" },
+        { href: "/zh/service-terms", label: "服务条款与保修" },
+        { href: "/zh/cleaning", label: "空调清洗" },
         { href: "/zh/repair", label: "空调维修" },
         { href: "/zh/condo", label: "公寓空调清洗" },
         { href: "/zh/condo/directory", label: "清迈公寓名录" },
@@ -248,6 +251,11 @@ export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
             <li>
               <Link href="/price/repair" className="text-ink-soft hover:text-brand-700 hover:underline">
                 ราคาซ่อมแอร์แยกตามอาการ
+              </Link>
+            </li>
+            <li>
+              <Link href="/repair/inverter-air-chiangmai" className="text-ink-soft hover:text-brand-700 hover:underline">
+                ซ่อมแอร์อินเวอร์เตอร์
               </Link>
             </li>
             <li>

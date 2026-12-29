@@ -150,7 +150,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!s) return {};
   // หน้าบริการที่มีฉบับอังกฤษ (24 ก.ย. 2569) ประกาศ hreflang คู่กัน ที่เหลือมีแค่ไทย
   const enPath: Record<string, string> = { "lang-air": "/en/cleaning", "tid-tang-air": "/en/installation", "lang-washing-machine": "/en/washing-machine", "som-air": "/en/repair" };
-  const zhPath: Record<string, string> = { "tid-tang-air": "/zh/installation", "lang-washing-machine": "/zh/washing-machine", "som-air": "/zh/repair" };
+  const zhPath: Record<string, string> = { "lang-air": "/zh/cleaning", "tid-tang-air": "/zh/installation", "lang-washing-machine": "/zh/washing-machine", "som-air": "/zh/repair" };
   const en = enPath[s.slug];
   const zh = zhPath[s.slug];
   return {
@@ -252,6 +252,24 @@ export default async function ServicePage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+            )}
+            {/* กล่องสรุปบริการล้างแอร์ (AEO Entity Summary) เชื่อมชื่อร้านโปรเฟรชแคร์กับราคาล้างแอร์ 500/450/2,300–2,500
+                และช่องทางติดต่อไว้ใกล้หัวหน้า เหมือนกล่องสรุปหน้าเครื่องซักผ้า */}
+            {s.slug === "lang-air" && (
+              <dl className="card mt-6 divide-y divide-slate-100 text-[15px]">
+                {([
+                  ["ร้าน", `${site.name} (${site.legalName}) โดย${site.leadTech} เข้าล้างถึงบ้าน`],
+                  ["พื้นที่", `${[...coverage].sort((a, b) => Number("all" in b) - Number("all" in a)).map((c) => c.amphoe).join(" ")} ไม่คิดค่าเดินทาง`],
+                  ["ราคา", `ติดผนัง ${btu.washStd} BTU เครื่องละ ${p.wash.std} บาท (3 เครื่องขึ้นไป ${p.wash.stdBulk} บาท) · ${btu.washBig} BTU ${p.wash.big} บาท (2 เครื่องขึ้นไป ${p.wash.bigBulk} บาท) · ถอดล้าง 100% ${p.wash.premium} บาท (${p.wash.premiumNote})`],
+                  ["ที่รวมในราคา", "ปูผ้าใบ 2 ชั้น ล้างคอยล์เย็น คอยล์ร้อน ใบพัดกรงกระรอก ฉีดน้ำยาฆ่าเชื้อ ตรวจแรงดันน้ำยาฟรี รับประกันน้ำหยด 30 วัน (ถอดล้าง 60 วัน) ออกใบกำกับภาษีได้"],
+                  ["ติดต่อ", <>โทร {site.phone} · LINE {bookingLineId} · <a href={site.facebook} target="_blank" rel="noopener" className="font-semibold text-brand-700 hover:underline">เพจ Facebook งานแอร์</a></>],
+                ] as [string, React.ReactNode][]).map(([k, v]) => (
+                  <div key={String(k)} className="grid gap-1 px-4 py-3 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+                    <dt className="font-bold text-ink">{k}</dt>
+                    <dd className="leading-7 text-ink-soft">{v}</dd>
+                  </div>
+                ))}
+              </dl>
             )}
             {/* กล่องสรุปบริการล้างเครื่องซักผ้า (16 ต.ค. 2569)
                 ผลค้นหา "ล้างเครื่องซักผ้า เชียงใหม่" มีกล่องสรุปจาก AI ของ Google ขึ้นบนสุด ลิสต์ร้านเป็นรายการ

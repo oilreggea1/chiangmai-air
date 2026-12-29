@@ -323,7 +323,7 @@ export const services: Service[] = [
     slug: "som-air",
     name: "ซ่อมแอร์",
     h1: "ซ่อมแอร์เชียงใหม่ ปกติเข้าหน้างานภายใน 24 ชม.",
-    title: `ช่างซ่อมแอร์เชียงใหม่ ถึงบ้าน ตรวจเช็ค ${p.repair.diagnostic} หักคืน`,
+    title: `ช่างซ่อมแอร์เชียงใหม่ ตรวจเช็ค ${p.repair.diagnostic} หักคืน | โปรเฟรชแคร์`,
     description:
       `แอร์ไม่เย็น น้ำหยด เสียงดัง ไฟกระพริบ ค่าตรวจเช็ค ${p.repair.diagnostic} บาท หักคืนเต็มจำนวนเมื่อตัดสินใจซ่อม แจ้งราคาอะไหล่ก่อนลงมือ ถ้าไม่คุ้มกับอายุเครื่องบอกตามจริง`,
     icon: "wrench",
@@ -427,7 +427,7 @@ export const services: Service[] = [
     slug: "lang-air-khwaen-cassette",
     name: "ล้างแอร์แขวนและแอร์ 4 ทิศทาง",
     h1: `ล้างแอร์แขวนและแอร์ 4 ทิศทางเชียงใหม่ แขวนเริ่ม ${p.wash.suspended} สี่ทิศทางเริ่ม ${p.wash.cassette} บาท`,
-    title: `ล้างแอร์แขวน ${p.wash.suspended} · 4 ทิศทาง ${p.wash.cassette} เชียงใหม่`,
+    title: `ล้างแอร์แขวน ${p.wash.suspended} · 4 ทิศทาง ${p.wash.cassette} เชียงใหม่ | โปรเฟรชแคร์`,
     description:
       `ล้างแอร์แขวนใต้ฝ้าและแอร์ 4 ทิศทางเชียงใหม่ โทร 065-365-7673 แขวนเริ่ม ${p.wash.suspended} บาท สี่ทิศทางเริ่ม ${p.wash.cassette} บาท สำหรับร้านอาหาร คาเฟ่ และออฟฟิศ`,
     icon: "snow",
@@ -511,7 +511,7 @@ export const services: Service[] = [
     slug: "lang-washing-machine",
     name: "ล้างเครื่องซักผ้า",
     h1: `รับล้างเครื่องซักผ้าเชียงใหม่ ถอดล้างถังทุกชิ้น ฝาบนเริ่ม ${p.washer.topLoad} ฝาหน้าเริ่ม ${p.washer.frontLoad} บาท`,
-    title: `รับล้างเครื่องซักผ้าเชียงใหม่ ถึงบ้าน เริ่ม ${p.washer.topLoad} บาท`,
+    title: `รับล้างเครื่องซักผ้าเชียงใหม่ เริ่ม ${p.washer.topLoad} บาท | โปรเฟรชแคร์`,
     description:
       `ถอดถังออกมาล้างทุกชิ้น ไม่ใช่เทน้ำยาลงไปแล้วปั่น ฝาบนเริ่ม ${p.washer.topLoad} บาท ฝาหน้าเริ่ม ${p.washer.frontLoad} บาท ใช้เวลาราว 3 ชั่วโมงต่อเครื่อง รับประกัน 30 วัน`,
     icon: "washer",

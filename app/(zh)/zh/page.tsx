@@ -45,7 +45,14 @@ export const metadata: Metadata = {
     canonical: "/zh",
     languages: { "th-TH": "/", "en-US": "/en", "zh-CN": "/zh", "x-default": "/" },
   },
-  ...share({ title, description, path: "/zh", type: "website", locale: "zh_CN" }),
+  ...share({
+    title,
+    description,
+    path: "/zh",
+    type: "website",
+    locale: "zh_CN",
+    image: { src: "/ad-covers-zh/cleaning.webp", alt: title },
+  }),
 };
 
 const trail = [
@@ -60,8 +67,8 @@ const servicesZh = [
     tag: "最受欢迎",
     name: "空调清洗",
     price: `${p.wash.std} 泰铢 · 三台以上 ${p.wash.stdBulk}`,
-    href: "/zh/pricing",
-    linkLabel: "查看清洗价目与保修",
+    href: "/zh/cleaning",
+    linkLabel: "查看清洗详情与保修",
     desc: `壁挂机常规清洗每台 ${p.wash.std} 泰铢，三台以上每台 ${p.wash.stdBulk} 泰铢。深度拆洗 ${p.wash.premium} 泰铢，按机型大小计价，会把风轮和所有可拆部件取下单独清洗。两种清洗最后都会喷洒消毒剂，漏水保修常规清洗 30 天、深度拆洗 60 天。`,
   },
   {
@@ -225,7 +232,7 @@ export default function ChinesePage() {
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-[1.85] text-slate-200 sm:text-[1.08rem]">
-              我是 Arm，所有工作都由我本人上门完成。每项收费都公开标价，开工前先把总价报给您确认，
+              我是清迈 Pro Fresh Care 的主技师 Arm，所有工作都由我本人上门完成。每项收费都公开标价，开工前先把总价报给您确认，
               施工前地面和家具铺两层防尘布，收工前把现场清理干净。用 LINE 发照片给我，当天就能给您报价。
             </p>
 
@@ -514,7 +521,7 @@ export default function ChinesePage() {
                 tag: "高性价比首选",
                 price: p.wash.std,
                 unit: "泰铢 / 台",
-                href: "/zh/pricing",
+                href: "/zh/cleaning",
                 linkLabel: "查看清洗流程与说明",
                 note: `${btu.washStd} BTU · 30 天不滴水质保`,
                 feats: [
@@ -530,7 +537,7 @@ export default function ChinesePage() {
                 tag: "彻底去霉去异味",
                 price: p.wash.premium,
                 unit: "泰铢 / 台",
-                href: "/zh/pricing",
+                href: "/zh/cleaning",
                 linkLabel: "对比常规洗与全拆洗",
                 note: "100% 拆件刷洗 · 按 BTU 大小计价 · 保修 60 天",
                 feats: [

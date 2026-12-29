@@ -246,6 +246,13 @@ export default function RepairPricePage() {
               แอร์อินเวอร์เตอร์ไม่มีคาปาซิเตอร์คอมเพรสเซอร์และไม่มีแมกเนติก
               เพราะใช้แผงวงจรควบคุมความเร็วคอมเพรสเซอร์แทน
             </p>
+            <Link
+              href="/repair/inverter-air-chiangmai"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline"
+            >
+              ดูแนวทางตรวจและซ่อมแอร์อินเวอร์เตอร์เชียงใหม่
+              <IconChevron className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>

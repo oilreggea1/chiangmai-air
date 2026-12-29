@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { site, p, coverage } from "@/lib/site";
-import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, intlServiceSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { areaText } from "@/content/areas-intl";
 import { IconPhone, IconLine, IconCheck, IconChevron, IconWrench, IconShield, IconClock, IconPin } from "@/components/Icons";
@@ -74,6 +74,7 @@ const DISTRICT_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraph
 export default function ZhRepairPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(intlServiceSchema("zh-CN", "repair"))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(trail))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(faqs))} />
 
@@ -88,7 +89,7 @@ export default function ZhRepairPage() {
               清迈空调维修
             </h1>
             <p className="lead mt-5">
-              我是 Arm，据点在清迈东侧的 San Kamphaeng，上门的就是我本人，不是派单给别人。
+              我是清迈 Pro Fresh Care 的主技师 Arm，据点在清迈东侧的 San Kamphaeng，上门的就是我本人，不是派单给别人。
               到现场我会先测冷媒压力和运行电流，把数据给您看，再报价格。
               如果修下来不划算，我也会直接告诉您，而不是先修了再说。
             </p>

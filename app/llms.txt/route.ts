@@ -65,7 +65,7 @@ function body() {
 - [Washing machine drum clean](${U}/en/washing-machine)
 - [About Arm and the company](${U}/en/about): registered company details, who does the work
 - [Areas covered](${U}/en/areas) · [Airbnb and rentals](${U}/en/airbnb)
-- 中文: [首页](${U}/zh) · [价目表](${U}/zh/pricing) · [安装与移机](${U}/zh/installation) · [洗衣机清洗](${U}/zh/washing-machine) · [关于](${U}/zh/about)
+- 中文: [首页](${U}/zh) · [空调清洗](${U}/zh/cleaning) · [空调维修](${U}/zh/repair) · [价目表](${U}/zh/pricing) · [安装与移机](${U}/zh/installation) · [洗衣机清洗](${U}/zh/washing-machine) · [公寓清洗](${U}/zh/condo) · [服务范围](${U}/zh/areas) · [关于](${U}/zh/about)
 
 ## ราคาที่ประกาศ
 

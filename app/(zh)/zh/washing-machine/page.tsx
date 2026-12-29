@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { site, p, btu, coverage } from "@/lib/site";
-import { breadcrumbSchema, faqSchema, jsonLd } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, intlServiceSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { areaText } from "@/content/areas-intl";
 import { IconPhone, IconLine, IconCheck, IconChevron, IconWasher, IconClock, IconPin } from "@/components/Icons";
@@ -80,6 +80,7 @@ const DISTRICT_SLUGS = ["mueang-chiang-mai", "san-sai", "san-kamphaeng", "saraph
 export default function ZhWashingMachinePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(intlServiceSchema("zh-CN", "washing-machine"))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(trail))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(faqs))} />
 
@@ -92,7 +93,7 @@ export default function ZhWashingMachinePage() {
             </p>
             <h1 className="mt-5 text-[clamp(2.05rem,1.35rem+2.6vw,3rem)] leading-[1.32] font-extrabold">清迈洗衣机深度清洗</h1>
             <p className="lead mt-5">
-              洗涤剂残留、柔顺剂和棉絮都积在内桶外壁，您看不到，清洁片也碰不到。时间久了长霉，洗好的衣服反而有霉味。
+              清迈 Pro Fresh Care（技师 Arm）提供上门洗衣机全拆清洗。洗涤剂残留、柔顺剂和棉絮都积在内桶外壁，您看不到，清洁片也碰不到。时间久了长霉，洗好的衣服反而有霉味。
               我把内桶拆出来，逐件清洗，再装回去试机。
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

@@ -158,11 +158,11 @@ const intlNav: Record<
   "zh-CN": {
     links: [
       { href: "/zh/pricing", label: "价目表" },
+      { href: "/zh/cleaning", label: "清洗" },
       { href: "/zh/repair", label: "维修" },
-      { href: "/zh/condo", label: "公寓清洗" },
       { href: "/zh/installation", label: "安装" },
       { href: "/zh/washing-machine", label: "洗衣机" },
-      { href: "/zh/work", label: "实拍" },
+      { href: "/zh/condo", label: "公寓清洗" },
       { href: "/zh/blog", label: "空调知识" },
       { href: "/zh/areas", label: "服务范围" },
       { href: "/zh/about", label: "关于" },

@@ -5,7 +5,7 @@ import { jobs, jobPhotoCount, type Job } from "@/lib/jobs";
 import { jobGroup, jobsIn, coverOf, type JobGroup } from "@/lib/job-stories";
 import { type Lang, intlDate, jobTitle } from "@/lib/intl";
 import { breadcrumbSchema, jsonLd } from "@/lib/schema";
-import { clipDesc, share } from "@/lib/seo";
+import { clipDesc, clipTitle, share } from "@/lib/seo";
 import { JobStoryCard } from "./JobStoryCard";
 import { JobGallery } from "./JobGallery";
 import { IconChevron, IconLine } from "./Icons";
@@ -141,8 +141,9 @@ export function workDetailMetadata(job: Job, lang: Lang): Metadata {
   const same = jobs.filter((j) => j.summary === job.summary && j.date === job.date);
   const nth = same.length > 1 ? (lang === "en" ? ` (${same.findIndex((j) => j.id === job.id) + 1})` : `（${same.findIndex((j) => j.id === job.id) + 1}）`) : "";
   const zh = lang === "zh-CN";
-  const title = `${jobTitle(job, lang)}${zh ? "，" : ", "}${intlDate(job.date, lang)}${nth}`;
-  const description = clipDesc(`${title}${zh ? "。" : ". "}${t.detailLead(jobPhotoCount(job))}`, 170);
+  const rawTitle = `${jobTitle(job, lang)}${zh ? "，" : ", "}${intlDate(job.date, lang)}${nth}`;
+  const title = clipTitle(rawTitle, 62);
+  const description = clipDesc(`${rawTitle}${zh ? "。" : ". "}${t.detailLead(jobPhotoCount(job))}`, 170);
   return {
     title: { absolute: title },
     description,
