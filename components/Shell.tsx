@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Thai } from "next/font/google";
 import Header from "@/components/Header";
+import HolidayNotice from "@/components/HolidayNotice";
 import Footer from "@/components/Footer";
 import StickyCta from "@/components/StickyCta";
 import ConversionTracker from "@/components/ConversionTracker";
@@ -77,6 +78,7 @@ export function Shell({ lang, children }: { lang: "th" | "en" | "zh-CN"; childre
           {SKIP[lang]}
         </a>
         <Header lang={lang} />
+        <HolidayNotice lang={lang} />
         <div className="relative isolate">
           <div aria-hidden="true" className="aurora pointer-events-none absolute inset-x-0 top-0 -z-10 h-[36rem]" />
           <main id="main-content" className="relative z-[1]">

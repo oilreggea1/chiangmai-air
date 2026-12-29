@@ -6,6 +6,7 @@ import { share, clipDesc } from "@/lib/seo";
 import { IconPhone, IconLine, IconPin, IconClock, IconChevron, IconShield } from "@/components/Icons";
 import { FaqList, Breadcrumbs } from "@/components/Blocks";
 import { SlotBooking } from "@/components/SlotBooking";
+import PromoWindow from "@/components/PromoWindow";
 
 const title = "ติดต่อช่างแอร์เชียงใหม่ | โปรเฟรชแคร์";
 const description =
@@ -46,6 +47,52 @@ export default function Contact() {
       </div>
 
       <section className="section pt-4">
+        <PromoWindow until="2027-01-03T23:59:59+07:00">
+          <div className="wrap mb-8">
+            <div className="card rounded-2xl border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50/90 to-amber-50 p-6 sm:p-7">
+              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div className="max-w-2xl">
+                  <p className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1 text-xs font-extrabold text-white">
+                    <IconClock className="h-3.5 w-3.5" />
+                    แจ้งวันหยุดเทศกาลปีใหม่ 2570
+                  </p>
+                  <h2 className="mt-3 text-lg font-extrabold text-slate-900 sm:text-xl">
+                    หยุดทำการ{" "}
+                    <span className="whitespace-nowrap">31 ธันวาคม 2569 – 3 มกราคม 2570</span>{" "}
+                    ทั้งบริการแอร์และล้างเครื่องซักผ้า
+                  </h2>
+                  <p className="mt-2 text-sm leading-7 text-slate-700">
+                    เปิดให้บริการตามปกติ{" "}
+                    <strong className="whitespace-nowrap text-emerald-800">วันจันทร์ที่ 4 มกราคม 2570</strong>{" "}
+                    ระหว่างวันหยุดสามารถส่งข้อความทาง LINE ฝากจองคิวล่วงหน้าไว้ได้ครับ
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-wrap gap-2.5">
+                  <a
+                    href={site.lineUrl}
+                    target="_blank"
+                    rel="noopener"
+                    className="btn-line px-5 py-3 text-sm whitespace-nowrap"
+                    data-cta="contact-holiday-ac-line"
+                  >
+                    <IconLine className="h-4 w-4" />
+                    จองคิวแอร์ 4 ม.ค. ({site.lineId})
+                  </a>
+                  <a
+                    href={site.lineUrl2}
+                    target="_blank"
+                    rel="noopener"
+                    className="btn-ghost bg-white px-5 py-3 text-sm whitespace-nowrap"
+                    data-cta="contact-holiday-washer-line"
+                  >
+                    <IconLine className="h-4 w-4 text-[#06C755]" />
+                    จองคิวล้างเครื่องซักผ้า ({site.lineId2})
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </PromoWindow>
         <div className="wrap grid gap-6 lg:grid-cols-3">
           <a
             href={`tel:${site.phoneTel}`}
