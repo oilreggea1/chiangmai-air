@@ -37,7 +37,7 @@
     "app/(th)/customer/[slug]/page.tsx": "2026-09-29",
     "app/(th)/customer/page.tsx": "2026-09-29",
     "app/(th)/duan/page.tsx": "2026-12-26",
-    "app/(th)/kon-lang/[id]/page.tsx": "2026-09-29",
+    "app/(th)/kon-lang/[id]/page.tsx": "2026-12-30",
     "app/(th)/kon-lang/page.tsx": "2026-09-29",
     "app/(th)/layout.tsx": "2026-12-19",
     "app/(th)/leads/page.tsx": "2026-09-13",

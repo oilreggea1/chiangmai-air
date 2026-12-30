@@ -321,6 +321,11 @@ export default function Footer({ lang = "th" }: { lang?: "th" | "en" | "zh-CN" }
               </Link>
             </li>
             <li>
+              <Link href="/kon-lang" className="text-ink-soft hover:text-brand-700 hover:underline">
+                รูปงานก่อน–หลัง
+              </Link>
+            </li>
+            <li>
               <Link href="/case-study" className="text-ink-soft hover:text-brand-700 hover:underline">
                 รีวิวงานจริง ก่อน–หลัง
               </Link>
