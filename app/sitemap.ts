@@ -3,7 +3,6 @@ import { site, services, areas, portfolio, heroPhotos } from "@/lib/site";
 import { articles } from "@/content/articles";
 import { repairGuides } from "@/lib/repair-guides";
 import { workCases } from "@/lib/work-cases";
-import { jobs } from "@/lib/jobs";
 import { enArticles, zhArticles } from "@/content/articles-intl";
 import { intlAreaSlugs } from "@/components/IntlArea";
 import { intlCaseSlugs } from "@/components/IntlCase";
@@ -212,14 +211,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         })),
       ];
     }),
-    // หน้าเรื่องของแต่ละงาน รูปครบทุกใบ (29 ก.ย. 2569)
-    ...jobs.map((j) => ({
-      url: `${site.url}/kon-lang/${j.id}`,
-      lastModified: lastmodOf(SRC.jobs, thPage("/kon-lang/[id]")),
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
-      images: [...j.before, ...j.during, ...j.after].map((x) => `${site.url}${x.src}`),
-    })),
+    // หน้าอัลบั้มรูปล้วน /kon-lang/[id] (59 หน้า) ตั้ง noindex เหมือน /en/work/[id] และ /zh/work/[id]
+    // ไม่ใส่ใน sitemap เพื่อลด Index Bloat (GSC พบ 247 Discovered + 53 Crawled not indexed) โดยคงหน้ารวม /kon-lang ไว้
     // หน้าหมวดผลงาน ประกาศรูปในหน้าให้ Google Images เก็บ index ได้ตรงหน้า
     // หน้าแรกของหมวดแสดง 96 ภาพ จึงประกาศเท่าที่แสดงจริง ไม่ประกาศเกินสิ่งที่อยู่บนหน้า
     ...portfolio.map((c) => ({

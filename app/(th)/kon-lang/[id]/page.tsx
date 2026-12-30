@@ -29,6 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: `${title} | รูปงานจริง` },
     description: clipDesc(description),
+    // ตั้ง noindex,follow เหมือน /en/work/[id] และ /zh/work/[id] เพื่อลด Index Bloat (59 หน้าอัลบั้มรูปล้วน)
+    // ให้ Google โฟกัส Crawl Budget ไปที่หน้ารวม /kon-lang, หน้าบริการ และบทความทำเงินแทน
+    robots: { index: false, follow: true },
     alternates: { canonical: `/kon-lang/${job.id}` },
     ...share({ title, description, path: `/kon-lang/${job.id}`, image: cover }),
   };

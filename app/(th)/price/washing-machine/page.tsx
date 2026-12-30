@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { site, p, btu, services, coverage, areas } from "@/lib/site";
-import { faqSchema, breadcrumbSchema, videoSchema, jsonLd } from "@/lib/schema";
+import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
 import { share, clipDesc } from "@/lib/seo";
 import { IconChevron, IconCheck, IconShield, IconWasher, IconPin, IconLine } from "@/components/Icons";
 import { CtaBand, FaqList, Breadcrumbs, CheckList } from "@/components/Blocks";
@@ -321,7 +321,6 @@ export default function WashingMachinePricePage() {
 
       {priceReels.length > 0 && (
         <section className="section">
-          <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(videoSchema(priceReels))} />
           <div className="wrap">
             <div className="mx-auto max-w-2xl text-center">
               <p className="eyebrow">คลิปจากหน้างาน</p>

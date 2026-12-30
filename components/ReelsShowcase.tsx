@@ -1,5 +1,4 @@
 import { site, p } from "@/lib/site";
-import { jsonLd, videoSchema } from "@/lib/schema";
 import { IconChevron } from "./Icons";
 import Link from "next/link";
 import { ReelCard } from "./ReelCard";
@@ -70,7 +69,6 @@ export function IntlReels({
   const named = items.map((r) => ({ id: r.id, title: reelTitle(r, lang), desc: reelTitle(r, lang) }));
   return (
     <section className="section bg-sand" lang={lang}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(videoSchema(named))} />
       <div className="wrap">
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">{eyebrow}</p>

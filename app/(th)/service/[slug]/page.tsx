@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { site, services, areas, reviews, heroPhotos, servicePhotos, caseStudies, p, btu, airPackageFrom, coverage, coverageTotal, areaForTambon } from "@/lib/site";
 import { articles } from "@/content/articles";
 import { repairGuides } from "@/lib/repair-guides";
-import { serviceSchema, faqSchema, breadcrumbSchema, howToSchema, videoSchema, jsonLd } from "@/lib/schema";
+import { serviceSchema, faqSchema, breadcrumbSchema, howToSchema, jsonLd } from "@/lib/schema";
 import { clipDesc, share } from "@/lib/seo";
 import { serviceIcons, IconPhone, IconLine, IconChevron, IconPin, IconCheck } from "@/components/Icons";
 import { CtaBand, FaqList, Breadcrumbs, CheckList, Steps, CaseStudies, ReviewCard } from "@/components/Blocks";
@@ -484,7 +484,6 @@ export default async function ServicePage({ params }: Props) {
       {/* คลิปหน้างานของบริการนี้ — หน้าอื่นไม่มีชุดเดียวกัน จึงเป็นเนื้อหาเฉพาะของหน้านี้ */}
       {serviceReels.length > 0 && (
         <section className="section bg-sand">
-          <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(videoSchema(serviceReels))} />
           <div className="wrap">
             <div className="mx-auto max-w-2xl text-center">
               <p className="eyebrow">คลิปจากหน้างาน</p>
